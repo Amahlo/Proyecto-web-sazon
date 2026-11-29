@@ -24,4 +24,23 @@ export const despensaService = {
       throw error
     }
   },  
+
+  async obtenerSugerenciasRecetas(ingredientes = []) {
+    try {
+      const ids = ingredientes
+        .map((item) => item.idIngrediente ?? item.id)
+        .filter(Boolean)
+  
+      const response = await axiosClient.get("/despensa/sugerencias", {
+        params: {
+          ingredientes: ids.join(","),
+        },
+      })
+      return response.data
+    } catch (error) {
+      console.error("Error consultando sugerencias de recetas", error)
+      throw error
+    }
+  },
+  
 }
