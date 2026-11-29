@@ -27,6 +27,12 @@ function DespensaPage() {
         </p>
       ) : null}
 
+      {isLoading ? (
+        <article className={styles.statusCard}>
+          Cargando ingredientes de tu despensa...
+        </article>
+      ) : null }
+
       {empty ? (
         <article className={styles.statusCard}>
           Tu despensa está vacía. Agrega ingredientes para comenzar.
@@ -39,9 +45,9 @@ function DespensaPage() {
             <IngredienteChip
               key={item.id}
               id={item.id}
-              nombre={item.nombre ?? item.name ?? ""}
-              cantidad={item.cantidad ?? item.quantity ?? ""}
-              isEliminado={eliminandoId === item.id}
+              nombre={item.nombreItem ?? item.nombre ?? item.name ?? ''}
+              cantidad={item.cantidad ?? item.quantity ?? ''}
+              isEliminando={eliminandoId === item.id}
               onEliminar={eliminarIngrediente}
             />
           ))}
