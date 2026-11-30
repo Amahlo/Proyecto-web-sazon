@@ -5,12 +5,17 @@ import { useDespensa } from '@/features/despensa/hooks/useDespensa'
 import styles from './DespensaPage.module.css'
 
 function DespensaPage() {
-  const { ingredientes, isLoading, error, empty, agregarIngrediente } = useDespensa()
+  const { ingredientes, isLoading, error, empty, agregarIngrediente, limpiarError } =
+    useDespensa()
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const hayIngredientes = !isLoading && !error && !empty
+  const hayIngredientes = ingredientes.length > 0
 
   const abrirModal = () => setIsModalOpen(true)
-  const cerrarModal = () => setIsModalOpen(false)
+
+  const cerrarModal = () => {
+    limpiarError()
+    setIsModalOpen(false)
+  }
 
   return (
     <section className={styles.module} aria-labelledby="despensa-titulo">
@@ -33,7 +38,7 @@ function DespensaPage() {
         </p>
       )}
 
-      {error && (
+      {error && !isModalOpen && (
         <p className={`${styles.status} ${styles.statusError}`} role="alert">
           {error}
         </p>
@@ -48,7 +53,11 @@ function DespensaPage() {
       {hayIngredientes && <IngredienteChipList ingredientes={ingredientes} />}
 
       {isModalOpen && (
-        <AgregarIngredienteModal onSubmit={agregarIngrediente} onClose={cerrarModal} />
+        <AgregarIngredienteModal
+          error={error}
+          onSubmit={agregarIngrediente}
+          onClose={cerrarModal}
+        />
       )}
     </section>
   )

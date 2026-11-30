@@ -7,10 +7,11 @@ const FORM_INICIAL = { idIngrediente: '', nombreItem: '' }
  * Modal con formulario controlado para agregar un ingrediente a la despensa.
  * @param {{
  *   onSubmit: (datos: { idIngrediente: string, nombreItem: string }) => Promise<boolean>,
- *   onClose: () => void
+ *   onClose: () => void,
+ *   error?: string | null
  * }} props
  */
-function AgregarIngredienteModal({ onSubmit, onClose }) {
+function AgregarIngredienteModal({ onSubmit, onClose, error = null }) {
   const [formState, setFormState] = useState(FORM_INICIAL)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -26,6 +27,7 @@ function AgregarIngredienteModal({ onSubmit, onClose }) {
     setIsSubmitting(false)
 
     if (guardado) {
+      setFormState(FORM_INICIAL)
       onClose()
     }
   }
@@ -74,6 +76,12 @@ function AgregarIngredienteModal({ onSubmit, onClose }) {
               className={styles.input}
             />
           </fieldset>
+
+          {error && (
+            <p className={styles.alert} role="alert">
+              {error}
+            </p>
+          )}
 
           <div className={styles.actions}>
             <button
