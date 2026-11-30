@@ -1,16 +1,65 @@
+/* Base: móvil 320px–480px */
 .module {
   display: grid;
   gap: var(--space-sm);
 }
 
-.module p {
-  color: var(--color-text-muted);
+.title {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
 }
 
-.placeholderCard {
-  margin-top: var(--space-sm);
-  background: var(--color-surface);
-  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+.description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.status {
+  margin: 0;
+  padding: var(--space-md);
   border-radius: var(--radius-md);
-  padding: var(--space-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.statusError {
+  border-left: 4px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .module {
+    gap: var(--space-md);
+  }
+
+  .title {
+    font-size: var(--text-2xl);
+  }
+
+  .description {
+    font-size: var(--text-base);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .module {
+    gap: var(--space-lg);
+  }
+
+  .title {
+    font-size: var(--text-3xl);
+  }
+}
+
+/* Wide */
+@media (min-width: 1280px) {
+  .module {
+    gap: var(--space-xl);
+  }
 }
