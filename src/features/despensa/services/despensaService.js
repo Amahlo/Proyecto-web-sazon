@@ -12,4 +12,14 @@ export const despensaService = {
       throw error
     }
   },
+
+  async agregarItem(payload) {
+    try {
+      const response = await axiosClient.post(DESPENSA_ENDPOINT, payload)
+      return response.data
+    } catch (error) {
+      console.error('Error agregando el ingrediente a la despensa', error)
+      throw error
+    }
+  },
 }
