@@ -35,7 +35,21 @@ export function useDespensa() {
     }
   }, [])
 
+  const agregarIngrediente = async ({ idIngrediente, nombreItem }) => {
+    const payload = {
+      idIngrediente: Number(idIngrediente),
+      nombreItem: nombreItem.trim(),
+    }
+
+    try {
+      await despensaService.agregarItem(payload)
+      return true
+    } catch {
+      return false
+    }
+  }
+
   const empty = !isLoading && !error && ingredientes.length === 0
 
-  return { ingredientes, isLoading, error, empty }
+  return { ingredientes, isLoading, error, empty, agregarIngrediente }
 }
