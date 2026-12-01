@@ -1,5 +1,7 @@
 import IngredienteChip from "@/features/despensa/components/IngredienteChip.jsx"
+import SugerenciasRecetasPanel from "@/features/despensa/components/SugerenciasRecetasPanel"
 import { useDespensa } from "@/features/despensa/hooks/useDespensa"
+import { useSugerenciasRecetas } from "@/features/despensa/hooks/useSugerenciasRecetas"
 import styles from './DespensaPage.module.css'
 
 function DespensaPage() {
@@ -12,12 +14,19 @@ function DespensaPage() {
     eliminarIngrediente
   } = useDespensa()
 
+  const {
+    sugerencias,
+    isLoading: isLoadingSugerencias,
+    error: errorSugerencias,
+    empty: emptySugerencias
+  } = useSugerenciasRecetas(ingredientes)
+
   return (
     <section className={styles.module}>
       <div className={styles.header}>
         <h1>Despensa Virtual</h1>
         <p className={styles.subtitle}>
-          Organiza ingredientes, controla existencias y recibe alertas de reposición.
+          Organiza ingredientes, controla existencias y elimina los que ya no tengas disponibles.
         </p>
       </div>
 
@@ -52,7 +61,16 @@ function DespensaPage() {
             />
           ))}
         </div>
-      ) : null}      
+      ) : null}
+
+      <SugerenciasRecetasPanel 
+        sugerencias={sugerencias}
+        isLoading={isLoadingSugerencias}
+        error={errorSugerencias}
+        empty={emptySugerencias}
+        despensaVacia={empty}
+      />
+
     </section>
   )
 }
