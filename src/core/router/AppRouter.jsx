@@ -10,13 +10,13 @@ const HomeLandingPage = lazy(() => import('@/features/auth/pages/HomeLandingPage
 const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'))
 const PerfilPage = lazy(() => import('@/features/auth/pages/PerfilPage'))
 
-const CatalogoPage = lazy(() => import('@/features/catalogo/CatalogoPage'))
-const RecetarioPage = lazy(() => import('@/features/recetario/RecetarioPage'))
-const DespensaPage = lazy(() => import('@/features/despensa/DespensaPage'))
-const NutricionPage = lazy(() => import('@/features/nutricion/NutricionPage'))
-const PlanificacionPage = lazy(() => import('@/features/planificacion/PlanificacionPage'))
-const ComunidadPage = lazy(() => import('@/features/comunidad/ComunidadPage'))
-const MercadeoPage = lazy(() => import('@/features/mercadeo/MercadeoPage'))
+const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage'))
+const RecetarioPage = lazy(() => import('@/features/recetario/pages/RecetarioPage'))
+const DespensaPage = lazy(() => import('@/features/despensa/pages/DespensaPage'))
+const NutricionPage = lazy(() => import('@/features/nutricion/pages/NutricionPage'))
+const PlanificacionPage = lazy(() => import('@/features/planificacion/pages/PlanificacionPage'))
+const ComunidadPage = lazy(() => import('@/features/comunidad/pages/ComunidadPage'))
+const MercadeoPage = lazy(() => import('@/features/mercadeo/pages/MercadeoPage'))
 
 function AppRouter() {
   return (
