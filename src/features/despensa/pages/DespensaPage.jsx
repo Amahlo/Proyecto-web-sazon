@@ -22,9 +22,9 @@ function DespensaPage() {
   } = useSugerenciasRecetas(ingredientes)
 
   return (
-    <section className={styles.module}>
+    <section className={styles.module} aria-labelledby="despensa-titulo">
       <div className={styles.header}>
-        <h1>Despensa Virtual</h1>
+        <h1 id="despensa-titulo">Despensa Virtual</h1>
         <p className={styles.subtitle}>
           Organiza ingredientes, controla existencias y elimina los que ya no tengas disponibles.
         </p>
@@ -37,7 +37,7 @@ function DespensaPage() {
       ) : null}
 
       {isLoading ? (
-        <article className={styles.statusCard}>
+        <article className={styles.statusCard} role="status">
           Cargando ingredientes de tu despensa...
         </article>
       ) : null }

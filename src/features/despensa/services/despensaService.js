@@ -15,6 +15,10 @@ export const despensaService = {
     }
   },
 
+  async listarDespensa() {
+    return this.getDespensa()
+  },
+
   async eliminarItem(id) {
     if (id === undefined || id === null || id === "") {
       throw new Error('El ID del ingrediente es obligatorio para eliminarlo')
@@ -47,7 +51,7 @@ export const despensaService = {
     }
   },
 
-async sembrarDespensa(escenario = 'completa') {
+  async sembrarDespensa(escenario = 'completa') {
     const registros = DESPENSA_ESCENARIOS[escenario] ?? DESPENSA_ESCENARIOS.completa
 
     if (registros.length > 0) {
@@ -71,5 +75,4 @@ async sembrarDespensa(escenario = 'completa') {
       throw error
     }
   },
-  
 }

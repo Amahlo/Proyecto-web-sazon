@@ -8,19 +8,32 @@ export function useDespensa() {
     const [eliminandoId, setEliminandoId] = useState(null)
 
     useEffect(() => {
+        let isActive = true
+
         const cargarDespensa = async () => {
             try {
                 setIsLoading(true)
                 setError(null)
                 const data = await despensaService.getDespensa()
-                setIngredientes(Array.isArray(data) ? data : [])
+                if (isActive) {
+                  setIngredientes(Array.isArray(data) ? data : [])
+                }
             } catch {
+              if (isActive) {
                 setError("No se pudieron cargar los ingredientes de tu despensa.")
+              }
             } finally {
+              if (isActive) {
                 setIsLoading(false)
+              }
             }
         }
+
         cargarDespensa()
+
+        return () => {
+          isActive = false
+        }
     }, [])
 
     const eliminarIngrediente = useCallback(async (id) => {
