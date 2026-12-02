@@ -1,3 +1,5 @@
+import { useState } from "react"
+import AgregarIngredienteModal from "@/features/despensa/components/AgregarIngredienteModal/AgregarIngredienteModal"
 import IngredienteChip from "@/features/despensa/components/IngredienteChip.jsx"
 import SugerenciasRecetasPanel from "@/features/despensa/components/SugerenciasRecetasPanel"
 import { useDespensa } from "@/features/despensa/hooks/useDespensa"
@@ -11,6 +13,7 @@ function DespensaPage() {
     error,
     empty,
     eliminandoId,
+    agregarIngrediente,
     eliminarIngrediente
   } = useDespensa()
 
@@ -21,10 +24,20 @@ function DespensaPage() {
     empty: emptySugerencias
   } = useSugerenciasRecetas(ingredientes)
 
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const abrirModal = () => setIsModalOpen(true)
+  const cerrarModal = () => setIsModalOpen(false)
+
   return (
     <section className={styles.module} aria-labelledby="despensa-titulo">
       <div className={styles.header}>
-        <h1 id="despensa-titulo">Despensa Virtual</h1>
+        <div className={styles.heading}> 
+          <h1 id="despensa-titulo">Despensa Virtual</h1>
+          <button type="button" className={styles.addButton} onClick={abrirModal}>
+            + Agregar
+          </button>
+        </div>
         <p className={styles.subtitle}>
           Organiza ingredientes, controla existencias y elimina los que ya no tengas disponibles.
         </p>
@@ -71,6 +84,9 @@ function DespensaPage() {
         despensaVacia={empty}
       />
 
+      {isModalOpen && (
+        <AgregarIngredienteModal onSubmit={agregarIngrediente} onClose={cerrarModal}/>
+      )}
     </section>
   )
 }

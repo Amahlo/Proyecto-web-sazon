@@ -36,6 +36,23 @@ export function useDespensa() {
         }
     }, [])
 
+    const agregarIngrediente = useCallback (async ({ idIngrediente, nombreItem }) => {
+      const payload = {
+        idIngrediente: Number(idIngrediente),
+        nombreItem: nombreItem.trim(),
+      }
+    
+      try {
+        setError(null)
+        const nuevoItem = await despensaService.agregarItem(payload)
+        setIngredientes((prev) => [...prev, nuevoItem ?? { ...payload, id: String(Date.now()) }])
+        return true
+      } catch {
+        setError("No se pudo agregar el ingrediente. Intenta de nuevo.")
+        return false
+      }
+    }, [])
+
     const eliminarIngrediente = useCallback(async (id) => {
         try {
             setError(null)
@@ -57,6 +74,7 @@ export function useDespensa() {
         error,
         empty,
         eliminandoId,
+        agregarIngrediente,
         eliminarIngrediente
     }
 }

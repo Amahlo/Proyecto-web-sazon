@@ -14,9 +14,19 @@ export const despensaService = {
       throw error
     }
   },
-
+  
   async listarDespensa() {
     return this.getDespensa()
+  },
+  
+  async agregarItem(payload) {
+    try {
+      const response = await axiosClient.post("/despensa", payload)
+      return response.data
+    } catch (error) {
+      console.error('Error agregando el ingrediente a la despensa', error)
+      throw error
+    }
   },
 
   async eliminarItem(id) {
@@ -51,7 +61,7 @@ export const despensaService = {
     }
   },
 
-  async sembrarDespensa(escenario = 'completa') {
+  async sembrarDespensa(escenario = "completa") {
     const registros = DESPENSA_ESCENARIOS[escenario] ?? DESPENSA_ESCENARIOS.completa
 
     if (registros.length > 0) {
@@ -66,7 +76,7 @@ export const despensaService = {
     try {
       const creados = []
       for (const item of registros) {
-        const response = await axiosClient.post('/despensa', item)
+        const response = await axiosClient.post("/despensa", item)
         creados.push(response.data)
       }
       return creados

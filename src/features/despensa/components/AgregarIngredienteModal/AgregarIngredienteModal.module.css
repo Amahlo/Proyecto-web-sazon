@@ -1,0 +1,135 @@
+/* Base: móvil 320px–480px (el modal sale desde abajo) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  align-items: end;
+  padding: var(--space-sm);
+  background: color-mix(in srgb, var(--color-dark-brown) 55%, transparent);
+}
+
+.modal {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+.label {
+  margin-top: var(--space-sm);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 40%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-main);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.buttonPrimary,
+.buttonSecondary {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.buttonPrimary {
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.buttonSecondary {
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.buttonPrimary:disabled,
+.buttonSecondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tablet: el modal se centra */
+@media (min-width: 768px) {
+  .overlay {
+    align-items: center;
+    justify-items: center;
+  }
+
+  .modal {
+    max-width: 28rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .modal {
+    padding: var(--space-xl);
+  }
+}
+
+/* Wide */
+@media (min-width: 1280px) {
+  .modal {
+    max-width: 32rem;
+  }
+}
