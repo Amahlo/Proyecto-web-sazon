@@ -1,53 +1,57 @@
-import { useEffect, useState } from "react";
-import { despensaService } from "@/features/despensa/services/despensaService";
+import { useEffect, useState } from 'react'
+import { despensaService } from '@/features/despensa/services/despensaService'
+
+const MENSAJE_ERROR_SUGERENCIAS = 'No se pudieron recalcular las recetas sugeridas.'
 
 export function useSugerenciasRecetas(ingredientes = []) {
-    const [sugerencias, setSugerencias] = useState([])
-    const [isLoading, setIsLoading] = useState(false)
-    const [error, setError] = useState(null)
+  const [sugerencias, setSugerencias] = useState([])
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState(null)
 
-    useEffect(() => {
-        let isActivo = true
+  useEffect(() => {
+    let isActivo = true
 
-        const sincronizarSugerencias = async () => {
-            if (!Array.isArray(ingredientes) || ingredientes.length === 0) {
-                setSugerencias([])
-                setError(null)
-                setIsLoading(false)
-                return
-            }
+    const sincronizarSugerencias = async () => {
+      if (!Array.isArray(ingredientes) || ingredientes.length === 0) {
+        setSugerencias([])
+        setError(null)
+        setIsLoading(false)
+        return
+      }
 
-            try {
-                setIsLoading(true)
-                setError(null)
-                const data = await despensaService.obtenerSugerenciasRecetas(ingredientes)
-                if (isActivo) {
-                    setSugerencias(Array.isArray(data) ? data : [])
-                }
-            } catch {
-                if (isActivo) {
-                    setError("No se pudieron recalcular las recetas sugeridas.")
-                }
-            } finally {
-                if (isActivo) {
-                    setIsLoading(false)
-                }
-            }
+      try {
+        setIsLoading(true)
+        setError(null)
+        const data = await despensaService.obtenerSugerenciasRecetas(ingredientes)
+        if (isActivo) {
+          setSugerencias(Array.isArray(data) ? data : [])
         }
-
-        sincronizarSugerencias()
-
-        return () => {
-            isActivo = false
+      } catch {
+        if (isActivo) {
+          setError(MENSAJE_ERROR_SUGERENCIAS)
         }
-    }, [ingredientes])
-
-    const empty = !isLoading && !error && sugerencias.length === 0
-
-    return {
-        sugerencias,
-        isLoading,
-        error,
-        empty
+      } finally {
+        if (isActivo) {
+          setIsLoading(false)
+        }
+      }
     }
+
+    sincronizarSugerencias()
+
+    return () => {
+      isActivo = false
+    }
+  }, [ingredientes])
+
+  const totalSugerencias = sugerencias.length
+  const empty = !isLoading && !error && totalSugerencias === 0
+
+  return {
+    sugerencias,
+    totalSugerencias,
+    isLoading,
+    error,
+    empty,
+  }
 }
