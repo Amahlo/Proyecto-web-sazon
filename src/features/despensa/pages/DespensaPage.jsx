@@ -1,7 +1,9 @@
-import IngredienteChip from "@/features/despensa/components/IngredienteChip.jsx"
-import SugerenciasRecetasPanel from "@/features/despensa/components/SugerenciasRecetasPanel"
-import { useDespensa } from "@/features/despensa/hooks/useDespensa"
-import { useSugerenciasRecetas } from "@/features/despensa/hooks/useSugerenciasRecetas"
+import { useState } from 'react'
+import AgregarIngredienteModal from '@/features/despensa/components/AgregarIngredienteModal/AgregarIngredienteModal'
+import IngredienteChip from '@/features/despensa/components/IngredienteChip.jsx'
+import SugerenciasRecetasPanel from '@/features/despensa/components/SugerenciasRecetasPanel'
+import { useDespensa } from '@/features/despensa/hooks/useDespensa'
+import { useSugerenciasRecetas } from '@/features/despensa/hooks/useSugerenciasRecetas'
 import styles from './DespensaPage.module.css'
 
 function DespensaPage() {
@@ -11,36 +13,52 @@ function DespensaPage() {
     error,
     empty,
     eliminandoId,
-    eliminarIngrediente
+    agregarIngrediente,
+    eliminarIngrediente,
+    limpiarError,
   } = useDespensa()
 
   const {
     sugerencias,
     isLoading: isLoadingSugerencias,
     error: errorSugerencias,
-    empty: emptySugerencias
+    empty: emptySugerencias,
   } = useSugerenciasRecetas(ingredientes)
 
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const abrirModal = () => setIsModalOpen(true)
+
+  const cerrarModal = () => {
+    limpiarError()
+    setIsModalOpen(false)
+  }
+
   return (
-    <section className={styles.module}>
+    <section className={styles.module} aria-labelledby="despensa-titulo">
       <div className={styles.header}>
-        <h1>Despensa Virtual</h1>
+        <div className={styles.heading}>
+          <h1 id="despensa-titulo">Despensa Virtual</h1>
+          <button type="button" className={styles.addButton} onClick={abrirModal}>
+            + Agregar
+          </button>
+        </div>
         <p className={styles.subtitle}>
           Organiza ingredientes, controla existencias y elimina los que ya no tengas disponibles.
         </p>
       </div>
 
-      {error ? (
+      {error && !isModalOpen ? (
         <p className={styles.errorBanner} role="alert">
           {error}
         </p>
       ) : null}
 
       {isLoading ? (
-        <article className={styles.statusCard}>
+        <article className={styles.statusCard} role="status">
           Cargando ingredientes de tu despensa...
         </article>
-      ) : null }
+      ) : null}
 
       {empty ? (
         <article className={styles.statusCard}>
@@ -63,7 +81,7 @@ function DespensaPage() {
         </div>
       ) : null}
 
-      <SugerenciasRecetasPanel 
+      <SugerenciasRecetasPanel
         sugerencias={sugerencias}
         isLoading={isLoadingSugerencias}
         error={errorSugerencias}
@@ -71,7 +89,15 @@ function DespensaPage() {
         despensaVacia={empty}
       />
 
+      {isModalOpen && (
+        <AgregarIngredienteModal
+          error={error}
+          onSubmit={agregarIngrediente}
+          onClose={cerrarModal}
+        />
+      )}
     </section>
   )
 }
+
 export default DespensaPage

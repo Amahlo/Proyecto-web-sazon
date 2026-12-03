@@ -1,0 +1,40 @@
+/* Base: móvil 320px–480px */
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .chipList {
+    gap: var(--space-sm);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .chip {
+    font-size: var(--text-base);
+  }
+}
+
+/* Wide */
+@media (min-width: 1280px) {
+  .chipList {
+    gap: var(--space-md);
+  }
+}
