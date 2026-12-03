@@ -1,16 +1,8 @@
 import { useState } from 'react'
 import styles from './AgregarIngredienteModal.module.css'
 
-const FORM_INICIAL = { idIngrediente: '', nombreItem: '' }
+const FORM_INICIAL = { nombreItem: '', cantidad: '' }
 
-/**
- * Modal con formulario controlado para agregar un ingrediente a la despensa.
- * @param {{
- *   onSubmit: (datos: { idIngrediente: string, nombreItem: string }) => Promise<boolean>,
- *   onClose: () => void,
- *   error?: string | null
- * }} props
- */
 function AgregarIngredienteModal({ onSubmit, onClose, error = null }) {
   const [formState, setFormState] = useState(FORM_INICIAL)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -48,20 +40,6 @@ function AgregarIngredienteModal({ onSubmit, onClose, error = null }) {
           <fieldset className={styles.fieldset} disabled={isSubmitting}>
             <legend className={styles.legend}>Datos del ingrediente</legend>
 
-            <label htmlFor="idIngrediente" className={styles.label}>
-              Código del ingrediente
-            </label>
-            <input
-              id="idIngrediente"
-              name="idIngrediente"
-              type="number"
-              min="1"
-              required
-              value={formState.idIngrediente}
-              onChange={handleChange}
-              className={styles.input}
-            />
-
             <label htmlFor="nombreItem" className={styles.label}>
               Nombre del ingrediente
             </label>
@@ -69,9 +47,24 @@ function AgregarIngredienteModal({ onSubmit, onClose, error = null }) {
               id="nombreItem"
               name="nombreItem"
               type="text"
+              placeholder="Ej. Pechuga de pollo"
               maxLength={60}
               required
               value={formState.nombreItem}
+              onChange={handleChange}
+              className={styles.input}
+            />
+
+            <label htmlFor="cantidad" className={styles.label}>
+              Cantidad (opcional)
+            </label>
+            <input
+              id="cantidad"
+              name="cantidad"
+              type="text"
+              placeholder="Ej. 500 g, 2 und"
+              maxLength={30}
+              value={formState.cantidad}
               onChange={handleChange}
               className={styles.input}
             />

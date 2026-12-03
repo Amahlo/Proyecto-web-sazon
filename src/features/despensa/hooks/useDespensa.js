@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { despensaService } from "@/features/despensa/services/despensaService"
-import { detectarDuplicado } from "@/features/despensa/utils/despensaValidaciones"
+import { detectarDuplicado, generarSiguienteIdIngrediente } from "@/features/despensa/utils/despensaValidaciones"
 
 const MENSAJE_ERROR_CARGA = 'No pudimos cargar tu despensa. Intenta de nuevo más tarde.'
 const MENSAJE_ERROR_GUARDAR = 'No pudimos guardar el ingrediente. Intenta de nuevo.'
@@ -43,11 +43,11 @@ export function useDespensa() {
     }, [])
 
     const agregarIngrediente = useCallback(
-      async ({ idIngrediente, nombreItem, cantidad }) => {
+      async ({ nombreItem, cantidad }) => {
         const payload = {
-          idIngrediente: typeof idIngrediente === "string" ? idIngrediente : Number(idIngrediente),
-          nombreItem: nombreItem.trim(),
-          ...(cantidad?.trim() ? { cantidad : cantidad.trim() } : {}),
+          idIngrediente: generarSiguienteIdIngrediente(ingredientes),
+          nombreItem: String(nombreItem ?? '').trim(),
+          cantidad: String(cantidad ?? '').trim() || '1 unidad',
       }
 
       if (!payload.nombreItem) {
@@ -60,7 +60,7 @@ export function useDespensa() {
         setError(
           motivoDuplicado === "codigo"
             ? MENSAJE_CODIGO_REPETIDO
-            : `"${payload.nombreItem} ya está en tu despensa."`
+            : `"${payload.nombreItem}" ya está en tu despensa.`
         )
         return false
       }
