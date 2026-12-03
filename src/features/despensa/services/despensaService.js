@@ -43,20 +43,37 @@ export const despensaService = {
     }
   },  
 
-  async obtenerSugerenciasRecetas(ingredientes = []) {
+async obtenerSugerenciasRecetas(ingredientes = []) {
     try {
       const ids = ingredientes
         .map((item) => item.idIngrediente ?? item.id)
         .filter(Boolean)
-  
-      const response = await axiosClient.get("/despensa/sugerencias", {
+
+      const response = await axiosClient.get('/despensa/sugerencias', {
         params: {
-          ingredientes: ids.join(","),
+          ingredientes: ids.join(','),
         },
       })
-      return response.data
+
+      const listaCruda = Array.isArray(response.data) ? response.data : []
+
+      return listaCruda
+        .map((receta, index) => ({
+          ...receta,
+          id: receta.id ?? `receta-${index + 1}`,
+          titulo: receta.titulo ?? receta.nombre ?? 'Receta sugerida',
+          matchPorcentaje: Math.round(
+            Number(
+              receta.matchPorcentaje ??
+                receta.porcentajeCoincidencia ??
+                receta.matchPercentage ??
+                0,
+            ),
+          ),
+        }))
+        .sort((a, b) => b.matchPorcentaje - a.matchPorcentaje)
     } catch (error) {
-      console.error("Error consultando sugerencias de recetas", error)
+      console.error('Error consultando sugerencias de recetas', error)
       throw error
     }
   },
