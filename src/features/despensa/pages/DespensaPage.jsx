@@ -90,7 +90,6 @@ function DespensaPage() {
         </div>
       ) : null}
 
-<<<<<<< HEAD
       <HistorialBusquedasPanel
         historial={historial}
         busquedaSeleccionada={busquedaSeleccionada}
@@ -98,10 +97,7 @@ function DespensaPage() {
         onLimpiar={limpiarHistorial}
       />
 
-      <SugerenciasRecetasPanel
-=======
       <PanelSugerenciasRecetas
->>>>>>> pr-7-veronica
         sugerencias={sugerencias}
         isLoading={isLoadingSugerencias}
         error={errorSugerencias}
