@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { despensaService } from '@/features/despensa/services/despensaService'
 import { obtenerIngredientesFaltantes } from '@/features/despensa/utils/faltantesUtils'
 
+const MENSAJE_ERROR_SUGERENCIAS = 'No se pudieron recalcular las recetas sugeridas.'
+
 export function useSugerenciasRecetas(ingredientes = []) {
   const [sugerencias, setSugerencias] = useState([])
   const [isLoading, setIsLoading] = useState(false)
@@ -36,7 +38,7 @@ export function useSugerenciasRecetas(ingredientes = []) {
         }
       } catch {
         if (isActivo) {
-          setError('No se pudieron recalcular las recetas sugeridas.')
+          setError(MENSAJE_ERROR_SUGERENCIAS)
         }
       } finally {
         if (isActivo) {
@@ -52,10 +54,12 @@ export function useSugerenciasRecetas(ingredientes = []) {
     }
   }, [ingredientes])
 
-  const empty = !isLoading && !error && sugerencias.length === 0
+  const totalSugerencias = sugerencias.length
+  const empty = !isLoading && !error && totalSugerencias === 0
 
   return {
     sugerencias,
+    totalSugerencias,
     isLoading,
     error,
     empty,

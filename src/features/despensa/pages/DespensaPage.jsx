@@ -2,7 +2,7 @@ import { useState } from 'react'
 import AgregarIngredienteModal from '@/features/despensa/components/AgregarIngredienteModal/AgregarIngredienteModal'
 import HistorialBusquedasPanel from '@/features/despensa/components/HistorialBusquedasPanel/HistorialBusquedasPanel'
 import IngredienteChip from '@/features/despensa/components/IngredienteChip.jsx'
-import SugerenciasRecetasPanel from '@/features/despensa/components/SugerenciasRecetasPanel'
+import PanelSugerenciasRecetas from '@/features/despensa/components/PanelSugerenciasRecetas'
 import { useDespensa } from '@/features/despensa/hooks/useDespensa'
 import { useHistorialDespensa } from '@/features/despensa/hooks/useHistorialDespensa'
 import { useSugerenciasRecetas } from '@/features/despensa/hooks/useSugerenciasRecetas'
@@ -90,6 +90,7 @@ function DespensaPage() {
         </div>
       ) : null}
 
+<<<<<<< HEAD
       <HistorialBusquedasPanel
         historial={historial}
         busquedaSeleccionada={busquedaSeleccionada}
@@ -98,6 +99,9 @@ function DespensaPage() {
       />
 
       <SugerenciasRecetasPanel
+=======
+      <PanelSugerenciasRecetas
+>>>>>>> pr-7-veronica
         sugerencias={sugerencias}
         isLoading={isLoadingSugerencias}
         error={errorSugerencias}
