@@ -1,8 +1,8 @@
 import axiosClient from '@/core/api/axiosClient'
 import { ordenarRecetasPorMatch } from '@/features/despensa/utils/matchCalculator'
-
 import {
   DESPENSA_ESCENARIOS,
+  RECETAS_SUGERIDAS_CATALOGO,
   validarIntegridadDespensaSeed,
 } from '@/features/despensa/services/despensaSeed'
 import {
@@ -11,6 +11,13 @@ import {
 } from '@/features/despensa/utils/historialUtils'
 
 const HISTORIAL_DESPENSA_KEY = 'sazon.despensa.historial'
+
+const normalizarTexto = (valor = '') =>
+  String(valor)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
 
 export const despensaService = {
   async getDespensa() {
@@ -51,27 +58,68 @@ export const despensaService = {
     }
   },
 
-async obtenerSugerenciasRecetas(ingredientes = []) {
-    try {
-      const ids = ingredientes
-        .map((item) => item.idIngrediente ?? item.id)
-        .filter(Boolean)
-
-      const response = await axiosClient.get('/despensa/sugerencias', {
-        params: {
-          ingredientes: ids.join(','),
-        },
-      })
-
-      const listaCruda = Array.isArray(response.data) ? response.data : []
-
-     return ordenarRecetasPorMatch(listaCruda)
-         
-     
-    } catch (error) {
-      console.error('Error consultando sugerencias de recetas', error)
-      throw error
+  async obtenerSugerenciasRecetas(ingredientes = []) {
+    if (!Array.isArray(ingredientes) || ingredientes.length === 0) {
+      return []
     }
+
+    let catalogoRecetas = RECETAS_SUGERIDAS_CATALOGO
+
+    try {
+      const response = await axiosClient.get('/recetario')
+      if (Array.isArray(response.data) && response.data.length > 0) {
+        catalogoRecetas = response.data
+      }
+    } catch {
+      // Si /recetario aún no existe en MockAPI (404), se usa el catálogo local de recetas.
+    }
+
+    const idsDisponibles = new Set(
+      ingredientes.map((item) => String(item.idIngrediente ?? '').trim()).filter(Boolean),
+    )
+    const nombresDisponibles = new Set(
+      ingredientes
+        .map((item) => normalizarTexto(item.nombreItem ?? item.nombre ?? item.name ?? ''))
+        .filter(Boolean),
+    )
+
+    const evaluadas = catalogoRecetas
+      .map((receta) => {
+        const requeridos = Array.isArray(receta.ingredientesRequeridos)
+          ? receta.ingredientesRequeridos
+          : []
+
+        if (requeridos.length === 0) return null
+
+        const faltantes = []
+        let coincidencias = 0
+
+        for (const req of requeridos) {
+          const reqId = String(req.idIngrediente ?? '').trim()
+          const reqNombre = normalizarTexto(req.nombre ?? req.nombreItem ?? '')
+
+          const tieneIngrediente =
+            (reqId && idsDisponibles.has(reqId)) ||
+            (reqNombre && nombresDisponibles.has(reqNombre))
+
+          if (tieneIngrediente) {
+            coincidencias += 1
+          } else {
+            faltantes.push(req.nombre ?? req.nombreItem ?? '')
+          }
+        }
+
+        const matchPorcentaje = Math.round((coincidencias / requeridos.length) * 100)
+
+        return {
+          ...receta,
+          matchPorcentaje,
+          ingredientesFaltantes: faltantes.filter(Boolean),
+        }
+      })
+      .filter((receta) => receta && receta.matchPorcentaje > 0)
+
+    return ordenarRecetasPorMatch(evaluadas)
   },
 
   obtenerHistorialBusquedas() {
