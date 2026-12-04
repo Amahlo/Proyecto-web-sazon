@@ -1,8 +1,14 @@
 import axiosClient from '@/core/api/axiosClient'
 import {
   DESPENSA_ESCENARIOS,
-  validarIntegridadDespensaSeed
-} from "@/features/despensa/services/despensaSeed"
+  validarIntegridadDespensaSeed,
+} from '@/features/despensa/services/despensaSeed'
+import {
+  agregarEntradaHistorial,
+  extraerNombresIngredientes,
+} from '@/features/despensa/utils/historialUtils'
+
+const HISTORIAL_DESPENSA_KEY = 'sazon.despensa.historial'
 
 export const despensaService = {
   async getDespensa() {
@@ -14,14 +20,14 @@ export const despensaService = {
       throw error
     }
   },
-  
+
   async listarDespensa() {
     return this.getDespensa()
   },
-  
+
   async agregarItem(payload) {
     try {
-      const response = await axiosClient.post("/despensa", payload)
+      const response = await axiosClient.post('/despensa', payload)
       return response.data
     } catch (error) {
       console.error('Error agregando el ingrediente a la despensa', error)
@@ -30,7 +36,7 @@ export const despensaService = {
   },
 
   async eliminarItem(id) {
-    if (id === undefined || id === null || id === "") {
+    if (id === undefined || id === null || id === '') {
       throw new Error('El ID del ingrediente es obligatorio para eliminarlo')
     }
 
@@ -41,27 +47,55 @@ export const despensaService = {
       console.error(`Error eliminado el ingrediente con id ${id}`, error)
       throw error
     }
-  },  
+  },
 
   async obtenerSugerenciasRecetas(ingredientes = []) {
     try {
       const ids = ingredientes
         .map((item) => item.idIngrediente ?? item.id)
         .filter(Boolean)
-  
-      const response = await axiosClient.get("/despensa/sugerencias", {
+
+      const response = await axiosClient.get('/despensa/sugerencias', {
         params: {
-          ingredientes: ids.join(","),
+          ingredientes: ids.join(','),
         },
       })
       return response.data
     } catch (error) {
-      console.error("Error consultando sugerencias de recetas", error)
+      console.error('Error consultando sugerencias de recetas', error)
       throw error
     }
   },
 
-  async sembrarDespensa(escenario = "completa") {
+  obtenerHistorialBusquedas() {
+    try {
+      const raw = localStorage.getItem(HISTORIAL_DESPENSA_KEY)
+      if (!raw) return []
+      const parsed = JSON.parse(raw)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  },
+
+  registrarBusquedaHistorial(ingredientes = []) {
+    const nombres = extraerNombresIngredientes(ingredientes)
+    if (nombres.length === 0) {
+      return this.obtenerHistorialBusquedas()
+    }
+
+    const actual = this.obtenerHistorialBusquedas()
+    const actualizado = agregarEntradaHistorial(actual, nombres)
+    localStorage.setItem(HISTORIAL_DESPENSA_KEY, JSON.stringify(actualizado))
+    return actualizado
+  },
+
+  limpiarHistorialBusquedas() {
+    localStorage.removeItem(HISTORIAL_DESPENSA_KEY)
+    return []
+  },
+
+  async sembrarDespensa(escenario = 'completa') {
     const registros = DESPENSA_ESCENARIOS[escenario] ?? DESPENSA_ESCENARIOS.completa
 
     if (registros.length > 0) {
@@ -76,7 +110,7 @@ export const despensaService = {
     try {
       const creados = []
       for (const item of registros) {
-        const response = await axiosClient.post("/despensa", item)
+        const response = await axiosClient.post('/despensa', item)
         creados.push(response.data)
       }
       return creados
