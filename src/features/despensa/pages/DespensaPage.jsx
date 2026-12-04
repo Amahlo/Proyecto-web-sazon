@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import AgregarIngredienteModal from '@/features/despensa/components/AgregarIngredienteModal/AgregarIngredienteModal'
 import IngredienteChip from '@/features/despensa/components/IngredienteChip.jsx'
-import SugerenciasRecetasPanel from '@/features/despensa/components/SugerenciasRecetasPanel'
+import PanelSugerenciasRecetas from '@/features/despensa/components/PanelSugerenciasRecetas'
 import { useDespensa } from '@/features/despensa/hooks/useDespensa'
 import { useSugerenciasRecetas } from '@/features/despensa/hooks/useSugerenciasRecetas'
 import styles from './DespensaPage.module.css'
@@ -81,7 +81,7 @@ function DespensaPage() {
         </div>
       ) : null}
 
-      <SugerenciasRecetasPanel
+      <PanelSugerenciasRecetas
         sugerencias={sugerencias}
         isLoading={isLoadingSugerencias}
         error={errorSugerencias}

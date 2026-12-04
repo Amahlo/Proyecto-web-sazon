@@ -10,6 +10,7 @@ import styles from './PanelSugerenciasRecetas.module.css'
  *   empty?: boolean,
  *   despensaVacia?: boolean
  * }} props
+ */
 
 function PanelSugerenciasRecetas({
   sugerencias = [],
@@ -67,5 +68,4 @@ function PanelSugerenciasRecetas({
     </section>
   )
 }
-
 export default PanelSugerenciasRecetas
