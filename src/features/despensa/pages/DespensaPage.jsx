@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import AgregarIngredienteModal from '@/features/despensa/components/AgregarIngredienteModal/AgregarIngredienteModal'
+import HistorialBusquedasPanel from '@/features/despensa/components/HistorialBusquedasPanel/HistorialBusquedasPanel'
 import IngredienteChip from '@/features/despensa/components/IngredienteChip.jsx'
-import SugerenciasRecetasPanel from '@/features/despensa/components/SugerenciasRecetasPanel'
+import PanelSugerenciasRecetas from '@/features/despensa/components/PanelSugerenciasRecetas'
 import { useDespensa } from '@/features/despensa/hooks/useDespensa'
+import { useHistorialDespensa } from '@/features/despensa/hooks/useHistorialDespensa'
 import { useSugerenciasRecetas } from '@/features/despensa/hooks/useSugerenciasRecetas'
 import styles from './DespensaPage.module.css'
 
@@ -24,6 +26,13 @@ function DespensaPage() {
     error: errorSugerencias,
     empty: emptySugerencias,
   } = useSugerenciasRecetas(ingredientes)
+
+  const {
+    historial,
+    busquedaSeleccionada,
+    reintentarBusqueda,
+    limpiarHistorial,
+  } = useHistorialDespensa(ingredientes)
 
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -81,7 +90,14 @@ function DespensaPage() {
         </div>
       ) : null}
 
-      <SugerenciasRecetasPanel
+      <HistorialBusquedasPanel
+        historial={historial}
+        busquedaSeleccionada={busquedaSeleccionada}
+        onReintentar={reintentarBusqueda}
+        onLimpiar={limpiarHistorial}
+      />
+
+      <PanelSugerenciasRecetas
         sugerencias={sugerencias}
         isLoading={isLoadingSugerencias}
         error={errorSugerencias}
