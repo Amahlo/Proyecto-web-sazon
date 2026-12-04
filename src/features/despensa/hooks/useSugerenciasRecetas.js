@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { despensaService } from '@/features/despensa/services/despensaService'
+import { ordenarRecetasPorMatch } from '@/features/despensa/utils/matchCalculator'
 
 const MENSAJE_ERROR_SUGERENCIAS = 'No se pudieron recalcular las recetas sugeridas.'
 
@@ -43,12 +44,16 @@ export function useSugerenciasRecetas(ingredientes = []) {
       isActivo = false
     }
   }, [ingredientes])
+  const sugerenciasOrdenadas = useMemo(
+    () => ordenarRecetasPorMatch(sugerencias),
+    [sugerencias],
+  )
 
-  const totalSugerencias = sugerencias.length
+  const totalSugerencias = sugerenciasOrdenadas.length
   const empty = !isLoading && !error && totalSugerencias === 0
 
   return {
-    sugerencias,
+    sugerencias: sugerenciasOrdenadas,
     totalSugerencias,
     isLoading,
     error,
