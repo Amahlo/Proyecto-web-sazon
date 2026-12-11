@@ -1,14 +1,24 @@
 import { useState } from 'react'
+import { useSearch } from '@/core/context/useSearch'
 import AgregarIngredienteModal from '@/features/despensa/components/AgregarIngredienteModal/AgregarIngredienteModal'
 import IngredienteChipList from '@/features/despensa/components/IngredienteChipList/IngredienteChipList'
 import { useDespensa } from '@/features/despensa/hooks/useDespensa'
+import { normalizarTexto } from '@/features/despensa/utils/despensaValidaciones'
 import styles from './DespensaPage.module.css'
 
 function DespensaPage() {
   const { ingredientes, isLoading, error, empty, agregarIngrediente, limpiarError } =
     useDespensa()
+  const { terminoBusqueda } = useSearch()
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const hayIngredientes = ingredientes.length > 0
+
+  const busqueda = normalizarTexto(terminoBusqueda)
+  const ingredientesFiltrados = ingredientes.filter((ingrediente) =>
+    normalizarTexto(ingrediente.nombreItem).includes(busqueda),
+  )
+
+  const hayIngredientes = ingredientesFiltrados.length > 0
+  const sinResultados = ingredientes.length > 0 && ingredientesFiltrados.length === 0
 
   const abrirModal = () => setIsModalOpen(true)
 
@@ -50,7 +60,13 @@ function DespensaPage() {
         </p>
       )}
 
-      {hayIngredientes && <IngredienteChipList ingredientes={ingredientes} />}
+      {sinResultados && (
+        <p className={styles.status} role="status">
+          No hay ingredientes que coincidan con "{terminoBusqueda}".
+        </p>
+      )}
+
+      {hayIngredientes && <IngredienteChipList ingredientes={ingredientesFiltrados} />}
 
       {isModalOpen && (
         <AgregarIngredienteModal
