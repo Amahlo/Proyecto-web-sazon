@@ -1,9 +1,3 @@
-/**
- * Normaliza un texto solo para COMPARAR: quita espacios sobrantes,
- * pasa a minúsculas y elimina tildes. No se usa para guardar.
- * @param {string} texto
- * @returns {string}
- */
 export function normalizarTexto(texto) {
   return String(texto ?? '')
     .trim()
@@ -13,20 +7,27 @@ export function normalizarTexto(texto) {
     .replace(/\s+/g, ' ')
 }
 
-/**
- * Revisa si un ingrediente nuevo ya existe en la despensa.
- * @param {Array<{ idIngrediente: number|string, nombreItem: string }>} ingredientes
- * @param {{ idIngrediente: number|string, nombreItem: string }} nuevo
- * @returns {'codigo' | 'nombre' | null} Motivo del duplicado, o null si no hay.
- */
+export function generarSiguienteIdIngrediente(ingredientes = []) {
+  const maxNumero = ingredientes.reduce((maxActual, item) => {
+    const coincidencia = String(item?.idIngrediente ?? '').match(/(\d+)/)
+    const numero = coincidencia ? Number(coincidencia[1]) : 0
+    return numero > maxActual ? numero : maxActual
+  }, 100)
+
+  return `ing-${maxNumero + 1}`
+}
+
 export function detectarDuplicado(ingredientes = [], { idIngrediente, nombreItem }) {
-  const idBuscado = Number(idIngrediente)
+  const idBuscado = String(idIngrediente ?? '').trim().toLowerCase()
   const nombreBuscado = normalizarTexto(nombreItem)
 
-  const codigoRepetido = ingredientes.some(
-    (ingrediente) => Number(ingrediente.idIngrediente) === idBuscado,
-  )
-  if (codigoRepetido) return 'codigo'
+  if (idBuscado) {
+    const codigoRepetido = ingredientes.some(
+      (ingrediente) => 
+        String(ingrediente.idIngrediente ?? '').trim().toLowerCase() === idBuscado,
+    )
+    if (codigoRepetido) return 'codigo'
+  }
 
   const nombreRepetido = ingredientes.some(
     (ingrediente) => normalizarTexto(ingrediente.nombreItem) === nombreBuscado,
