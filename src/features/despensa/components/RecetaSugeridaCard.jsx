@@ -1,4 +1,5 @@
 import styles from './PanelSugerenciasRecetas.module.css'
+import BarraProgresoMatch from './BarraProgresoMatch'
 
 /**
 
@@ -24,12 +25,15 @@ function RecetaSugeridaCard({
         ) : null}
       </div>
 
-      <span
-        className={styles.matchBadge}
-        aria-label={`Coincidencia del ${porcentajeNormalizado} por ciento`}
-      >
-        {porcentajeNormalizado}% match
-      </span>
+      <div className={styles.matchSection}>
+        <span
+          className={styles.matchBadge}
+          aria-label={`Coincidencia del ${porcentajeNormalizado} por ciento`}
+        >
+          {porcentajeNormalizado}% match
+        </span>
+        <BarraProgresoMatch porcentaje={porcentajeNormalizado} />
+      </div>
     </article>
   )
 }
