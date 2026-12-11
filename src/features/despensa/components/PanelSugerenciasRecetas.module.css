@@ -79,6 +79,15 @@
   font-weight: 700;
 }
 
+.matchSection {
+  display: grid;
+  flex: 0 1 8rem;
+  width: min(8rem, 38%);
+  min-width: 6rem;
+  gap: var(--space-xs);
+  justify-items: end;
+}
+
 .statusState {
   padding: var(--space-lg);
   background-color: var(--color-bg-secondary);
@@ -99,6 +108,19 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-danger);
+}
+
+@media (max-width: 767px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .matchSection {
+    width: 100%;
+    flex-basis: auto;
+    justify-items: start;
+  }
 }
 
 @media (min-width: 768px) {
