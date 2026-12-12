@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/core/context/useAuth'
+import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './RecetaBtnNuevo.module.css'
 
 function RecetaBtnNuevo() {
@@ -17,7 +18,11 @@ function RecetaBtnNuevo() {
   }
 
   return (
-    <button className={styles['receta-btn-nuevo']} onClick={handleClick} type="button">
+    <button
+      className={`${botonesStyles.boton} ${botonesStyles.botonPrimario} ${styles['receta-btn-nuevo']}`}
+      onClick={handleClick}
+      type="button"
+    >
       <span aria-hidden="true">+</span>
       Nueva receta
     </button>

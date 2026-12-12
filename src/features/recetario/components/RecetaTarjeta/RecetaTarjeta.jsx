@@ -1,15 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import EtiquetaDificultad from '@/features/recetario/components/EtiquetaDificultad/EtiquetaDificultad'
 import styles from './RecetaTarjeta.module.css'
 
-const DIFICULTAD_ETIQUETAS = {
-  facil: 'Fácil',
-  media: 'Media',
-  dificil: 'Difícil',
-}
-
 /**
- * Tarjeta de receta con imagen y título interactivo hacia la vista detallada.
+ * Tarjeta de receta con imagen, etiqueta de dificultad por color y navegación en toda la ficha.
  *
  * @param {{ receta: Record<string, unknown> }} props
  */
@@ -31,16 +26,14 @@ export default function RecetaTarjeta({ receta = {} }) {
   const tiempoCoccion = receta.tiempoCoccion
   const porciones = receta.porciones ?? receta.raciones
   const dificultadCruda = receta.dificultad ?? receta.nivelDificultad ?? ''
-  const dificultad =
-    DIFICULTAD_ETIQUETAS[String(dificultadCruda).toLowerCase()] ?? dificultadCruda
   const momentoDelDia = receta.momentoDelDia ?? receta.momentoDia ?? receta.momento ?? ''
 
   const mostrarImagen = Boolean(imagenUrl) && imagenFallida !== imagenUrl
   const altTexto = `Fotografía de ${titulo}`
   const rutaDetalle = id != null ? `/recetas/${encodeURIComponent(id)}` : null
 
-  return (
-    <article className={styles.tarjeta}>
+  const contenidoTarjeta = (
+    <>
       <figure className={styles.figura}>
         {mostrarImagen ? (
           <img
@@ -51,22 +44,19 @@ export default function RecetaTarjeta({ receta = {} }) {
             onError={() => setImagenFallida(imagenUrl)}
           />
         ) : (
-          <div className={styles.sinImagen} aria-label={altTexto}>
+          <div className={styles.sinImagen} aria-hidden="true">
             Imagen no disponible
           </div>
         )}
+        <EtiquetaDificultad
+          dificultad={dificultadCruda}
+          tamano="sm"
+          className={styles.insigniaDificultad}
+        />
       </figure>
 
       <div className={styles.contenido}>
-        <h2 className={styles.titulo}>
-          {rutaDetalle ? (
-            <Link className={styles.tituloEnlace} to={rutaDetalle}>
-              {titulo}
-            </Link>
-          ) : (
-            titulo
-          )}
-        </h2>
+        <h2 className={styles.titulo}>{titulo}</h2>
 
         {descripcion ? <p className={styles.descripcion}>{descripcion}</p> : null}
 
@@ -89,12 +79,6 @@ export default function RecetaTarjeta({ receta = {} }) {
               <dd>{porciones}</dd>
             </div>
           )}
-          {dificultad && (
-            <div className={styles.dato}>
-              <dt>Dificultad</dt>
-              <dd>{dificultad}</dd>
-            </div>
-          )}
           {momentoDelDia && (
             <div className={styles.dato}>
               <dt>Momento</dt>
@@ -103,6 +87,22 @@ export default function RecetaTarjeta({ receta = {} }) {
           )}
         </dl>
       </div>
+    </>
+  )
+
+  return (
+    <article className={styles.tarjeta}>
+      {rutaDetalle ? (
+        <Link
+          className={styles.tarjetaEnlace}
+          to={rutaDetalle}
+          aria-label={`Ver receta ${titulo}`}
+        >
+          {contenidoTarjeta}
+        </Link>
+      ) : (
+        contenidoTarjeta
+      )}
     </article>
   )
 }

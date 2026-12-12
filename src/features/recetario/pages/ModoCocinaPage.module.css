@@ -1,212 +1,961 @@
-.pagina {
-  display: grid;
-  gap: var(--space-lg);
-  width: 100%;
-  min-width: 0;
-  padding: var(--space-md);
+@keyframes aparecerOpacidad {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
-.encabezado {
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pagina {
+  --escala-cocina: 1;
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  max-width: 72rem;
+  margin-inline: auto;
+  animation: aparecerOpacidad 200ms ease;
+}
+
+.paginaConFlotante {
+  padding-bottom: 8.5rem;
+}
+
+.escalaNormal {
+  --escala-cocina: 1;
+}
+
+.escalaGrande {
+  --escala-cocina: 1.15;
+}
+
+.escalaExtra {
+  --escala-cocina: 1.3;
+}
+
+.cabecera {
   display: grid;
   gap: var(--space-sm);
 }
 
-.encabezado h1,
-.encabezado p {
+.barraSuperior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.enlacesRetorno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.botonVolver {
+  min-height: 2.4rem;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-sm);
+}
+
+/* Selector rápido de tamaño de letra para lectura a distancia */
+.selectorTexto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.25rem 0.35rem 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-surface) 78%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 72%, var(--color-bg-main));
+}
+
+.selectorTextoEtiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.iconoSelectorTexto {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-sidebar-bg);
+}
+
+.selectorTextoNombre {
+  display: none;
+}
+
+.selectorTextoOpciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.botonEscala {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 1.95rem;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.botonEscala:hover {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 10%, var(--color-surface));
+  color: var(--color-green-night);
+}
+
+.botonEscala:focus-visible {
+  outline: 2px solid var(--color-sidebar-bg);
+  outline-offset: 1px;
+}
+
+.botonEscalaActiva {
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+}
+
+.botonEscalaActiva:hover {
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+}
+
+/* Cabecera compacta: miniatura + título + progreso + pasos en un solo bloque ligero */
+.cabeceraCompacta {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: calc(var(--radius-lg) + var(--space-xs));
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-support-cacao) 6%, transparent);
+}
+
+.identidadReceta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.miniaturaMarco {
+  width: 3.85rem;
+  height: 3.85rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-bg-main) 78%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-support-cacao) 8%, transparent);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.miniaturaImagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 0.25rem);
+  display: block;
+}
+
+.titular {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.etiquetasCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.etiquetaModo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-surface) 88%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 72%, var(--color-bg-main));
+  color: var(--color-green-night);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.iconoModo {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--color-sidebar-bg);
+  flex-shrink: 0;
+}
+
+.tituloReceta {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-green-night);
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.encabezado p,
-.contador {
+.progresoCompacto {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.progresoFila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.progresoTexto {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 500;
   color: var(--color-text-muted);
+}
+
+.progresoPorcentaje {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-green-night);
+}
+
+.barraGeneral {
+  width: 100%;
+  height: 0.45rem;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+}
+
+.barraGeneral::-webkit-progress-bar {
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+.barraGeneral::-webkit-progress-value {
+  background-color: var(--color-sidebar-bg);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+}
+
+.barraGeneral::-moz-progress-bar {
+  background-color: var(--color-sidebar-bg);
+  border-radius: var(--radius-full);
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepItem {
+  flex: 1 1 auto;
+}
+
+.stepBoton {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid color-mix(in srgb, var(--color-header-border) 78%, var(--color-bg-main));
+  background-color: color-mix(in srgb, var(--color-surface) 85%, var(--color-bg-main));
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.stepBoton:hover {
+  border-color: var(--color-sidebar-bg);
+  color: var(--color-green-night);
+  transform: translateY(-1px);
+}
+
+.stepBoton:focus-visible {
+  outline: 2px solid var(--color-sidebar-bg);
+  outline-offset: 2px;
+}
+
+.stepDisponible {
+  color: var(--color-text-main);
+}
+
+.stepCompletado {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 14%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-sidebar-bg) 48%, var(--color-header-border));
+  color: var(--color-green-night);
+}
+
+.stepActivo {
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-sidebar-bg) 24%, transparent);
+}
+
+.stepActivo:hover {
+  color: var(--color-sidebar-text);
+}
+
+.stepNumero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.iconoStepCheck {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.stepNombre {
+  white-space: nowrap;
+}
+
+/* Barra flotante fija de temporizadores activos en otros pasos */
+.barraTemporizadoresFlotantes {
+  position: fixed;
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 30;
+  max-width: 48rem;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.pildoraTemporizador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem var(--space-sm);
+  padding: 0.65rem var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-surface) 95%, var(--color-bg-main));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--color-support-toast) 52%, var(--color-header-border));
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--color-support-cacao) 18%, transparent);
+  animation: aparecerSuave 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pildoraTemporizadorLista {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 16%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-sidebar-bg) 55%, var(--color-header-border));
+}
+
+.pildoraTimerIcono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-support-yellow) 24%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-support-cacao) 44%, var(--color-support-toast));
+  flex-shrink: 0;
+}
+
+.pildoraTemporizadorLista .pildoraTimerIcono {
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+}
+
+.iconoTimerFlotante {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.pildoraTimerTexto {
+  display: grid;
+  gap: 0.1rem;
+  flex: 1 1 8.5rem;
+  min-width: 0;
+}
+
+.pildoraTimerPaso {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-green-night);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pildoraTimerEstado {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.pildoraTemporizadorLista .pildoraTimerEstado {
+  color: var(--color-green-night);
+  font-weight: 600;
+}
+
+.pildoraTimerReloj {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-green-night);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 70%, var(--color-bg-main));
+}
+
+.pildoraTimerAcciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.botonTimerMini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 78%, var(--color-bg-main));
+  background-color: var(--color-surface);
+  color: var(--color-green-night);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.botonTimerMini:hover {
+  border-color: var(--color-sidebar-bg);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 10%, var(--color-surface));
+}
+
+.iconoMini {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.botonTimerIr {
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-sidebar-bg);
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+
+.botonTimerIr:hover {
+  filter: brightness(0.95);
 }
 
 .experiencia {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   width: 100%;
   min-width: 0;
 }
 
-.progreso {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.tarjetaPaso {
+  display: grid;
   gap: var(--space-md);
   width: 100%;
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: calc(var(--radius-lg) + var(--space-xs));
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-support-cacao) 7%, transparent);
+  animation: aparecerSuave 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pasoCabecera {
+  display: grid;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-header-border) 55%, var(--color-bg-main));
+}
+
+.contadorPaso {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 11%, var(--color-surface));
+  color: var(--color-green-night);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.tituloPaso {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--text-xl) * var(--escala-cocina, 1));
+  font-weight: 700;
+  color: var(--color-green-night);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.explicacionPaso {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(var(--text-base) * var(--escala-cocina, 1));
+  line-height: 1.7;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.resaltadoTiempo {
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-support-cacao) 38%, var(--color-support-toast));
+}
+
+.resaltadoCantidad {
+  font-weight: 700;
+  color: var(--color-green-night);
+}
+
+.cuerpoPaso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.columnaAcciones,
+.columnaApoyo {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+/* Ingredientes del paso tipo libreta crema con separadores punteados y check */
+.cajaIngredientes {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+}
+
+.encabezadoApoyo,
+.encabezadoConsejo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.iconoApoyoBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 12%, var(--color-surface));
+  color: var(--color-sidebar-bg);
+  flex-shrink: 0;
+}
+
+.iconoConsejoBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-support-yellow) 26%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-support-cacao) 42%, var(--color-support-toast));
+  flex-shrink: 0;
+}
+
+.iconoApoyoSvg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tituloApoyo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-green-night);
+}
+
+.listaIngredientes {
+  display: grid;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.indicador {
+.itemIngrediente {
   display: grid;
-  place-items: center;
-  color: var(--color-bg-secondary);
+  gap: 0.45rem;
+  padding: 0.65rem 0.15rem;
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-header-border) 82%, transparent);
 }
 
-.indicador.completado {
-  color: var(--color-primary);
+.itemIngrediente:last-child {
+  border-bottom: none;
+  padding-bottom: 0.15rem;
 }
 
-.indicador.en-curso {
-  color: var(--color-accent);
+.filaIngrediente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
 }
 
-.indicador.pendiente {
-  color: var(--color-bg-secondary);
+.etiquetaIngrediente {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 10rem;
+  min-width: 0;
+  cursor: pointer;
 }
 
-.viñeta {
-  display: block;
-  width: var(--space-md);
-  height: var(--space-md);
-  background-color: currentColor;
+.checkboxIngrediente {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.casillaIngrediente {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
   border-radius: var(--radius-full);
+  border: 1.75px solid color-mix(in srgb, var(--color-sidebar-bg) 68%, var(--color-header-border));
+  background-color: var(--color-surface);
+  color: var(--color-sidebar-text);
+  flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.indicador.en-curso .viñeta {
-  width: var(--space-lg);
-  height: var(--space-lg);
-  outline: var(--space-xs) solid var(--color-bg-secondary);
+.etiquetaIngrediente:has(.checkboxIngrediente:focus-visible) .casillaIngrediente {
+  outline: 2px solid var(--color-sidebar-bg);
+  outline-offset: 2px;
 }
 
-.tarjetaPaso,
-.tarjetaFinal,
+.itemIngredienteListo .casillaIngrediente {
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-sidebar-bg);
+}
+
+.iconoCheckIng {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.textoIngrediente {
+  font-family: var(--font-body);
+  font-size: calc(var(--text-sm) * var(--escala-cocina, 1));
+  line-height: 1.45;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.itemIngredienteListo .textoIngrediente {
+  color: var(--color-text-muted);
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.itemIngredienteListo .resaltadoTiempo,
+.itemIngredienteListo .resaltadoCantidad {
+  color: inherit;
+}
+
+.enlaceSustituto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--color-support-toast) 32%, transparent);
+  background-color: color-mix(in srgb, var(--color-support-yellow) 12%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-support-cacao) 44%, var(--color-support-toast));
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.enlaceSustituto:hover {
+  background-color: color-mix(in srgb, var(--color-support-yellow) 26%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-support-toast) 52%, transparent);
+}
+
+.iconoSustituto {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+}
+
+.notaSustituto {
+  margin: 0.1rem 0 0.25rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--color-support-yellow) 16%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-support-toast) 30%, transparent);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-text);
+  animation: aparecerSuave 180ms ease both;
+}
+
+/* Consejo de cocina: borde izquierdo sutil miel cálido (3px) */
+.tipChef {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-support-yellow) 13%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-support-toast) 28%, var(--color-header-border));
+  border-left: 3px solid color-mix(in srgb, var(--color-support-toast) 82%, var(--color-support-yellow));
+}
+
+.tipTitulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-green-night);
+}
+
+.tipTexto {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: calc(var(--text-sm) * var(--escala-cocina, 1));
+  line-height: 1.6;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+.pieNavegacion {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: calc(var(--radius-lg) + var(--space-xs));
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+  box-shadow: var(--shadow-sm);
+}
+
+.avisoListo {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 12%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 38%, var(--color-header-border));
+  color: var(--color-green-night);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.avisoIcono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+  flex-shrink: 0;
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
 .estado,
 .estadoError {
   display: grid;
   align-content: center;
-  gap: var(--space-md);
-  min-height: calc(var(--space-2xl) * 3);
-  padding: var(--space-lg);
-  overflow-wrap: anywhere;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-bg-secondary);
+  padding: var(--space-xl);
   border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
   box-shadow: var(--shadow-sm);
-}
-
-.descripcionPaso {
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1.5;
 }
 
 .estadoError {
   color: var(--color-danger);
 }
 
-.controles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
+:global([data-theme="dark"]) .resaltadoTiempo,
+:global([data-theme="dark"]) .enlaceSustituto {
+  color: var(--color-support-yellow);
 }
 
-.boton {
-  min-width: 0;
-  min-height: calc(var(--space-2xl) + var(--space-md));
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-primary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-md);
-  touch-action: manipulation;
+:global([data-theme="dark"]) .resaltadoCantidad {
+  color: var(--color-accent);
 }
 
-.botonSiguiente {
-  color: var(--color-surface);
-  background-color: var(--color-primary);
-}
-
-.boton:hover:not(:disabled) {
-  color: var(--color-surface);
-  background-color: var(--color-green-night);
-}
-
-.boton:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.enlace {
-  justify-self: start;
-  padding-block: var(--space-sm);
-}
-
-.soloLectores {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
+:global([data-theme="dark"]) .pildoraTemporizadorLista,
+:global([data-theme="dark"]) .avisoListo {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 18%, var(--color-surface));
 }
 
 @media (min-width: 768px) {
-  .pagina {
-    gap: var(--space-xl);
-    padding: var(--space-lg);
+  .paginaConFlotante {
+    padding-bottom: 6.5rem;
   }
 
-  .experiencia {
-    gap: var(--space-xl);
-    justify-items: center;
+  .barraTemporizadoresFlotantes {
+    bottom: var(--space-md);
+    left: var(--space-lg);
+    right: var(--space-lg);
   }
 
-  .progreso {
+  .pildoraTimerAcciones {
+    width: auto;
+  }
+
+  .selectorTextoNombre {
+    display: inline;
+  }
+
+  .cabeceraCompacta {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .tarjetaPaso {
     gap: var(--space-lg);
-  }
-
-  .tarjetaPaso,
-  .tarjetaFinal {
-    width: 100%;
-    min-height: calc(var(--space-2xl) * 4);
     padding: var(--space-xl);
   }
 
-  .descripcionPaso {
+  .notaSustituto {
+    margin: 0 0 0.15rem 2rem;
+  }
+
+  .pieNavegacion {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .tituloReceta {
     font-size: var(--text-2xl);
   }
 
+  .tituloPaso {
+    font-size: calc(var(--text-2xl) * var(--escala-cocina, 1));
+  }
+
+  .explicacionPaso {
+    font-size: calc(1.125rem * var(--escala-cocina, 1));
+  }
+
   .controles {
-    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
-  .pagina {
-    padding: var(--space-xl);
-  }
-
-  .experiencia {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  .cabeceraCompacta {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
+    gap: var(--space-lg);
   }
 
-  .progreso {
-    grid-column: 1 / -1;
+  .cuerpoPaso {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-xl);
   }
 
-  .tarjetaPaso,
-  .tarjetaFinal {
-    grid-column: 1 / -1;
-  }
-
-  .controles {
-    grid-column: 1 / -1;
-    max-width: 40rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .pagina {
-    padding: var(--space-2xl);
-  }
-
-  .tarjetaPaso,
-  .tarjetaFinal {
-    min-height: calc(var(--space-2xl) * 5);
-    padding: var(--space-2xl);
+  .textoIngrediente,
+  .tipTexto {
+    font-size: calc(var(--text-base) * var(--escala-cocina, 1));
   }
 }

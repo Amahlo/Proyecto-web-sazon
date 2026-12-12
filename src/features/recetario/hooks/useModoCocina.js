@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { modoCocinaService } from '@/features/recetario/services/modoCocinaService'
+import { normalizarPasosCocina } from '@/features/recetario/utils/normalizarPasoCocina'
 
 function useModoCocina(id) {
   const [resultado, setResultado] = useState(null)
@@ -13,17 +14,7 @@ function useModoCocina(id) {
         .then((data) => {
           if (!isActive) return
 
-          const pasosCrudos =
-            data?.pasos ?? data?.pasosPreparacion ?? data?.instrucciones
-          const pasos = Array.isArray(pasosCrudos)
-            ? pasosCrudos
-                .map((paso) =>
-                  typeof paso === 'string'
-                    ? paso
-                    : (paso?.descripcion ?? paso?.instruccion ?? paso?.texto),
-                )
-                .filter((descripcion) => typeof descripcion === 'string' && descripcion.trim())
-            : []
+          const pasos = normalizarPasosCocina(data)
 
           setResultado({
             id,
