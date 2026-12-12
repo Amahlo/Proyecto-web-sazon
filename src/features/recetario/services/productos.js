@@ -1,0 +1,16 @@
+export const productos = [
+  { id: '1', nombre: 'Salchicha tipo Frankfurt', marca: 'Zenú', categoria: 'Cárnicos', unidadMedida: 'und' },
+  { id: '2', nombre: 'Jamón de cerdo', marca: 'Zenú', categoria: 'Cárnicos', unidadMedida: 'g' },
+  { id: '3', nombre: 'Pasta spaghetti', marca: 'Doria', categoria: 'Pastas', unidadMedida: 'g' },
+  { id: '4', nombre: 'Pasta conchitas', marca: 'Doria', categoria: 'Pastas', unidadMedida: 'g' },
+  { id: '5', nombre: 'Chocolate de mesa', marca: 'Corona', categoria: 'Chocolates', unidadMedida: 'g' },
+  { id: '6', nombre: 'Cocoa en polvo', marca: 'Corona', categoria: 'Chocolates', unidadMedida: 'g' },
+  { id: '7', nombre: 'Galletas de soda', marca: 'Noel', categoria: 'Galletas', unidadMedida: 'und' },
+  { id: '8', nombre: 'Galletas de mantequilla', marca: 'Noel', categoria: 'Galletas', unidadMedida: 'und' },
+  { id: '9', nombre: 'Café molido', marca: 'Sello Rojo', categoria: 'Café', unidadMedida: 'g' },
+  { id: '10', nombre: 'Leche entera', marca: 'Genérica', categoria: 'Lácteos', unidadMedida: 'ml' },
+  { id: '11', nombre: 'Crema de leche', marca: 'Genérica', categoria: 'Lácteos', unidadMedida: 'ml' },
+  { id: '12', nombre: 'Huevo', marca: 'Genérica', categoria: 'Básicos', unidadMedida: 'und' },
+  { id: '13', nombre: 'Queso Campesino', marca: 'Colanta / Nutresa', categoria: 'Lácteos', unidadMedida: 'g' },
+  { id: '14', nombre: 'Mantequilla con sal', marca: 'La Fina', categoria: 'Grasas', unidadMedida: 'g' },
+]

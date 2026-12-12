@@ -1,0 +1,73 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.sm {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-xs);
+}
+
+.md {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.punto {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+/* Fácil: verde claro fresco y luminoso */
+.facil {
+  background-color: color-mix(in srgb, var(--color-accent) 28%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-accent) 65%, var(--color-sidebar-bg));
+  color: var(--color-green-night);
+}
+
+/* Media: amarillo cálido */
+.media {
+  background-color: color-mix(in srgb, var(--color-support-yellow) 45%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-support-toast) 65%, var(--color-support-yellow));
+  color: var(--color-dark-brown);
+}
+
+/* Difícil: rojo de atención */
+.dificil {
+  background-color: color-mix(in srgb, var(--color-danger) 18%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-danger) 55%, transparent);
+  color: var(--color-danger);
+}
+
+.neutra {
+  background-color: var(--color-bg-main);
+  border-color: var(--color-header-border);
+  color: var(--color-text);
+}
+
+:global([data-theme="dark"]) .facil {
+  background-color: color-mix(in srgb, var(--color-accent) 24%, var(--color-surface));
+  color: var(--color-accent);
+}
+
+:global([data-theme="dark"]) .media {
+  background-color: color-mix(in srgb, var(--color-support-yellow) 24%, var(--color-surface));
+  color: var(--color-support-yellow);
+}
+
+:global([data-theme="dark"]) .dificil {
+  background-color: color-mix(in srgb, var(--color-danger) 28%, var(--color-surface));
+  color: var(--color-sidebar-text);
+}

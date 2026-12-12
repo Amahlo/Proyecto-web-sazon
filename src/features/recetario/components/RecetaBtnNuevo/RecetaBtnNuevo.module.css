@@ -1,0 +1,15 @@
+.receta-btn-nuevo {
+  border-radius: var(--radius-full);
+  background: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+}
+
+.receta-btn-nuevo:hover {
+  background: var(--color-primary);
+}
+
+.receta-btn-nuevo span {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
