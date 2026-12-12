@@ -25,6 +25,7 @@ function PanelSugerenciasRecetas({
   return (
     <section className={styles.panel} aria-labelledby="titulo-panel-sugerencias">
       <header className={styles.panelHeader}>
+        <p className={styles.sobretitulo}>Sugerencias con tu despensa</p>
         <h2 id="titulo-panel-sugerencias" className={styles.panelTitle}>
           Puedes cocinar {totalRecetas} {etiquetaRecetas}
         </h2>
@@ -61,6 +62,8 @@ function PanelSugerenciasRecetas({
               titulo={receta.titulo}
               matchPorcentaje={receta.matchPorcentaje}
               tiempoPreparacion={receta.tiempoPreparacion}
+              faltantes={receta.faltantes}
+              imagen={receta.imagen}
             />
           ))}
         </div>

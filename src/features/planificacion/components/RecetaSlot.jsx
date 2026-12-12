@@ -1,3 +1,5 @@
+import ImagenReceta from '@/features/comunidad/components/ImagenReceta';
+
 const ICONOS = { desayuno: '☕', almuerzo: '🍽️', merienda: '🍪', cena: '🌙' };
 
 export default function RecetaSlot({ momento, etiqueta, tiempo, recetas, onAgregar, onQuitar }) {
@@ -14,7 +16,10 @@ export default function RecetaSlot({ momento, etiqueta, tiempo, recetas, onAgreg
       <ul className="planificador-lista">
         {recetas.map((receta) => (
           <li key={receta.indice} className="planificador-chip">
-            <span>
+            <span className="planificador-chip__foto" aria-hidden="true">
+              <ImagenReceta src={receta.imagen} alt="" sizes="2.5rem" />
+            </span>
+            <span className="planificador-chip__textos">
               <strong>{receta.nombre}</strong>
               <small>⏱ {receta.tiempo} min</small>
             </span>
