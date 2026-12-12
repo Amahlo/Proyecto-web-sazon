@@ -18,7 +18,7 @@ const ModoCocinaPage = lazy(() => import('@/features/recetario/pages/ModoCocinaP
 const DespensaPage = lazy(() => import('@/features/despensa/pages/DespensaPage'))
 const NutricionPage = lazy(() => import('@/features/nutricion/pages/NutricionPage'))
 const PlanificacionPage = lazy(() => import('@/features/planificacion/pages/PlanificacionPage'))
-const ComunidadPage = lazy(() => import('@/features/comunidad/pages/ComunidadPage'))
+const ComunidadRutas = lazy(() => import('@/features/comunidad/routes/ComunidadRutas'))
 const MercadeoPage = lazy(() => import('@/features/mercadeo/pages/MercadeoPage'))
 
 function AppRouter() {
@@ -39,8 +39,8 @@ function AppRouter() {
               <Route path="/despensa" element={<DespensaPage />} />
               <Route path="/nutricion" element={<NutricionPage />} />
               <Route path="/planificacion" element={<PlanificacionPage />} />
-              <Route path="/comunidad" element={<ComunidadPage />} />
-              <Route path="/mercadeo" element={<MercadeoPage />} />
+              <Route path="/comunidad/*" element={<ComunidadRutas />} />
+              <Route path="/mercadeo" element={<MercadeoPage />} />         
             </Route>
           </Route>
 
