@@ -5,7 +5,10 @@ export default function HistorialPlanes({ semanaActiva, onCargar }) {
 
   return (
     <section className="planificador-tarjeta planificador-bloque">
-      <h2>Historial de planes</h2>
+      <div>
+        <p className="planificador-sobretitulo">Plantillas y menús</p>
+        <h2>Historial de planes</h2>
+      </div>
       {error && <p role="alert">{error}</p>}
       <ul className="planificador-lista">
         {planes.map((plan) => (
