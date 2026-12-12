@@ -29,10 +29,16 @@ function guardarRecetasLocales(lista) {
   localStorage.setItem(CLAVE_RECETAS, JSON.stringify(lista))
 }
 
+function completarConSemilla(receta) {
+  if (Array.isArray(receta?.ingredientes) && receta.ingredientes.length > 0) return receta
+  const semilla = recetasIniciales.find((item) => String(item.id) === String(receta?.id))
+  return semilla?.ingredientes ? { ...receta, ingredientes: semilla.ingredientes } : receta
+}
+
 function leerRecetasLocales() {
   try {
     const guardadas = JSON.parse(localStorage.getItem(CLAVE_RECETAS))
-    if (Array.isArray(guardadas)) return guardadas
+    if (Array.isArray(guardadas)) return guardadas.map(completarConSemilla)
   } catch {
     localStorage.removeItem(CLAVE_RECETAS)
   }
