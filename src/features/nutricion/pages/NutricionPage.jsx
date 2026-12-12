@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import styles from './NutricionPage.module.css'
-import { nutricionService } from './services/nutricionService'
-import PerfilAlimentario from './components/PerfilAlimentario/PerfilAlimentario'
-import ConfiguracionNutricional from './components/ConfiguracionNutricional/ConfiguracionNutricional'
-import AnalisisNutricional from './components/AnalisisNutricional/AnalisisNutricional'
-import TablaNutricional from './components/TablaNutricional/TablaNutricional'
-import FiltrosRestriccion from './components/FiltrosRestriccion/FiltrosRestriccion'
+import { nutricionService } from '../services/nutricionService'
+import PerfilAlimentario from '../components/PerfilAlimentario/PerfilAlimentario'
+import ConfiguracionNutricional from '../components/ConfiguracionNutricional/ConfiguracionNutricional'
+import AnalisisNutricional from '../components/AnalisisNutricional/AnalisisNutricional'
+import TablaNutricional from '../components/TablaNutricional/TablaNutricional'
+import FiltrosRestriccion from '../components/FiltrosRestriccion/FiltrosRestriccion'
 
 const DEFAULT_GOALS = {
   dailyGoal: 2000,
@@ -98,7 +98,7 @@ function NutricionPage() {
               aria-valuemax="100"
               aria-valuenow={Math.round(progress)}
             >
-              <span className={styles.progressFill} style={{ width: `${progress}%` }} />
+              <span className={styles.progressFill} style={{ transform: `scaleX(${progress / 100})` }} />
             </div>
             <p className={styles.progressCaption}>
               {remaining > 0
