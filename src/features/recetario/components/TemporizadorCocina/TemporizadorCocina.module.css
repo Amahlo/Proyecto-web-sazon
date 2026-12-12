@@ -1,0 +1,171 @@
+.temporizador {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 68%, var(--color-bg-main));
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.temporizadorListo {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 12%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-sidebar-bg) 48%, var(--color-header-border));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-sidebar-bg) 12%, transparent);
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.info {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-green-night);
+}
+
+.etiquetaIcono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 12%, var(--color-surface));
+  color: var(--color-sidebar-bg);
+  flex-shrink: 0;
+}
+
+.temporizadorListo .etiquetaIcono {
+  background-color: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+}
+
+.iconoSvg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.estadoTexto {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.temporizadorListo .estadoTexto {
+  color: var(--color-green-night);
+  font-weight: 600;
+}
+
+.reloj {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 0.35rem var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 72%, var(--color-bg-main));
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-green-night);
+  letter-spacing: 0.01em;
+}
+
+.temporizadorListo .reloj {
+  border-color: color-mix(in srgb, var(--color-sidebar-bg) 42%, var(--color-header-border));
+  color: var(--color-sidebar-bg);
+}
+
+.barra {
+  width: 100%;
+  height: 0.55rem;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background-color: var(--color-bg-secondary);
+}
+
+.barra::-webkit-progress-bar {
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+.barra::-webkit-progress-value {
+  background-color: var(--color-sidebar-bg);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+}
+
+.barra::-moz-progress-bar {
+  background-color: var(--color-sidebar-bg);
+  border-radius: var(--radius-full);
+}
+
+.barraLista::-webkit-progress-value {
+  background-color: var(--color-accent);
+}
+
+.barraLista::-moz-progress-bar {
+  background-color: var(--color-accent);
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.botonControl {
+  gap: 0.4rem;
+}
+
+.iconoBoton {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+:global([data-theme="dark"]) .temporizadorListo {
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 18%, var(--color-surface));
+}
+
+:global([data-theme="dark"]) .temporizadorListo .reloj {
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .temporizador {
+    padding: var(--space-lg);
+  }
+
+  .cabecera {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .reloj {
+    align-self: center;
+    font-size: var(--text-3xl);
+  }
+}
