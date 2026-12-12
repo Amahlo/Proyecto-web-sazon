@@ -44,6 +44,20 @@ export const despensaService = {
     }
   },
 
+  async actualizarItem(id, cambios) {
+    if (id === undefined || id === null || id === '') {
+      throw new Error('El ID del ingrediente es obligatorio para actualizarlo')
+    }
+
+    try {
+      const response = await axiosClient.put(`/despensa/${id}`, cambios)
+      return response.data
+    } catch (error) {
+      console.error(`Error actualizando el ingrediente con id ${id}`, error)
+      throw error
+    }
+  },
+
   async eliminarItem(id) {
     if (id === undefined || id === null || id === '') {
       throw new Error('El ID del ingrediente es obligatorio para eliminarlo')
