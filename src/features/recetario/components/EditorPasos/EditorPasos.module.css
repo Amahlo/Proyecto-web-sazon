@@ -100,3 +100,102 @@
     align-items: end;
   }
 }
+.receta-editor-pasos {
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-md);
+}
+
+.encabezado h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+}
+
+.paso {
+  border: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
+  border-radius: 1rem;
+}
+
+.campo label {
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.campo textarea {
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 0.875rem;
+  font-family: var(--font-body);
+}
+
+.campo textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-light) 25%, transparent);
+}
+
+.controles button,
+.botonAgregar {
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-light);
+  color: var(--color-sidebar-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled),
+.botonAgregar:hover {
+  background-color: var(--color-primary);
+}
+
+.controles .botonEliminar {
+  border: 1px solid var(--color-danger);
+  background-color: transparent;
+  color: var(--color-danger);
+}
+
+.controles .botonEliminar:hover:not(:disabled) {
+  background-color: var(--color-danger);
+  color: var(--color-sidebar-text);
+}
+
+:global([data-theme='dark']) .receta-editor-pasos {
+  border-color: var(--color-header-border);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+}
+
+:global([data-theme='dark']) .encabezado h2 {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .paso {
+  background-color: var(--color-bg-secondary);
+}
+
+:global([data-theme='dark']) .campo textarea:focus-visible {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+:global([data-theme='dark']) .controles button,
+:global([data-theme='dark']) .botonAgregar {
+  background-color: var(--color-accent);
+  color: var(--color-bg-main);
+}
+
+:global([data-theme='dark']) .controles .botonEliminar {
+  background-color: transparent;
+  color: color-mix(in srgb, var(--color-danger) 55%, white);
+  border-color: color-mix(in srgb, var(--color-danger) 55%, white);
+}
+
+:global([data-theme='dark']) .campo textarea {
+  border-color: color-mix(in srgb, var(--color-text) 18%, transparent);
+  background: color-mix(in srgb, var(--color-bg-secondary) 85%, black);
+}

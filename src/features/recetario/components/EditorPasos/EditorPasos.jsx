@@ -7,9 +7,6 @@ import {
   subirPaso,
 } from '@/features/recetario/utils/ordenarPasos'
 
-/**
- * @param {{ pasos: string[], onChange: (pasos: string[]) => void }} props
- */
 function EditorPasos({ pasos, onChange }) {
   return (
     <section className={styles['receta-editor-pasos']} aria-labelledby="editor-pasos-titulo">

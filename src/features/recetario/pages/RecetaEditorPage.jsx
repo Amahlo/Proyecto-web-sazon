@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
+import { IconoCarpeta } from '@/features/comunidad/components/Iconos'
 import Alerta from '@/features/recetario/components/Alerta/Alerta'
 import EditorIngredientes from '@/features/recetario/components/EditorIngredientes/EditorIngredientes'
 import EditorPasos from '@/features/recetario/components/EditorPasos/EditorPasos'
@@ -42,11 +44,21 @@ function RecetaEditorPage() {
 
   return (
     <section className={styles.editor}>
+      <div className={styles.fondo} aria-hidden="true" />
       <Link className={styles.backLink} to="/recetario">← Volver al recetario</Link>
-      <header>
-        <h1>{isEditing ? 'Editar receta' : 'Nueva receta'}</h1>
-        <p>Completa la información para {isEditing ? 'actualizar' : 'crear'} tu receta.</p>
-      </header>
+      <EncabezadoComunidad
+        etiqueta="Sa·zón · Recetario"
+        icono={<IconoCarpeta tamano={14} />}
+        titulo={isEditing ? 'Editar receta' : 'Nueva receta'}
+        descripcion={`Completa la información para ${isEditing ? 'actualizar' : 'crear'} tu receta.`}
+        aside={
+          <PanelDato
+            valor={ingredientes.length}
+            titulo={ingredientes.length === 1 ? 'ingrediente' : 'ingredientes'}
+            detalle="agregados a esta receta"
+          />
+        }
+      />
 
       {success && <Alerta tipo="success">{success}</Alerta>}
       {error && <Alerta tipo="error">{error}</Alerta>}
