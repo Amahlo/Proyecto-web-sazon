@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { mercadeoService } from '../../services/mercadeoService'
+import { mercadeoService } from '../services/mercadeoService'
 import styles from './CuponFormulario.module.css'
 
 export default function CuponFormulario({ onCuponAplicado }) {
@@ -42,8 +42,8 @@ export default function CuponFormulario({ onCuponAplicado }) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>Aplicar código promocional</legend>
+      <div className={styles.caja}>
+        <span className={styles.titulo}>Aplicar código promocional</span>
         <div className={styles.fila}>
           <label htmlFor="codigoCupon" className={styles.label}>
             Código de cupón
@@ -63,7 +63,7 @@ export default function CuponFormulario({ onCuponAplicado }) {
             {enviando ? 'Aplicando…' : 'Aplicar cupón'}
           </button>
         </div>
-      </fieldset>
+      </div>
 
       {alerta && (
         <div

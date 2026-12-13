@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { mercadeoService } from '../../services/mercadeoService'
+import { mercadeoService } from '../services/mercadeoService'
 import styles from './CuponValidador.module.css'
 
 export default function CuponValidador({ onResultadoValidacion }) {

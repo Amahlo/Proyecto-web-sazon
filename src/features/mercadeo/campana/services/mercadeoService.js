@@ -60,8 +60,8 @@ export const mercadeoService = {
         throw new Error('idCampana es obligatorio para participar')
       }
 
-      const existe = obtenerCampanas().some((campana) => campana.id === idCampana)
-      if (!existe) {
+      const campana = obtenerCampanas().find((item) => item.id === idCampana)
+      if (!campana) {
         throw new Error(`La campaña ${idCampana} no existe`)
       }
 
@@ -75,7 +75,7 @@ export const mercadeoService = {
         )
       }
 
-      return { idCampana, participando: true }
+      return { idCampana, participando: true, puntos: campana.puntos }
     } catch (error) {
       console.error('Error registrando participación', error)
       throw error

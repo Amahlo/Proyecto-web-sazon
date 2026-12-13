@@ -1,12 +1,56 @@
 import { usePuntosUsuario } from '../hooks/UsePuntosUsuario.jsx';
+import { formatearPuntos } from '../utils/formatters.js';
 import BarraProgreso from './BarraProgreso.jsx';
 
 export default function PuntosCard() {
-  const { puntos, nivel, puntosSiguienteNivel } = usePuntosUsuario();
+  const { puntos, nivel, puntosSiguienteNivel, cargando, error } = usePuntosUsuario();
+
+  if (cargando) {
+    return (
+      <aside
+        style={{
+          backgroundColor: '#ffffff',
+          padding: '20px',
+          borderRadius: '12px',
+          boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
+          width: '100%',
+          maxWidth: '320px',
+          fontFamily: 'Inter, sans-serif',
+          border: '1px solid #E0E0D5',
+        }}
+      >
+        <p style={{ margin: 0, fontSize: '14px', color: '#3F4040' }}>
+          Cargando puntos...
+        </p>
+      </aside>
+    );
+  }
+
+  if (error) {
+    return (
+      <aside
+        style={{
+          backgroundColor: '#ffffff',
+          padding: '20px',
+          borderRadius: '12px',
+          boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
+          width: '100%',
+          maxWidth: '320px',
+          fontFamily: 'Inter, sans-serif',
+          border: '1px solid #E0E0D5',
+        }}
+      >
+        <p style={{ margin: 0, fontSize: '14px', color: '#b91c1c' }}>
+          {error}
+        </p>
+      </aside>
+    );
+  }
+
   const puntosFaltantes = Math.max(puntosSiguienteNivel - puntos, 0);
 
   return (
-    <div
+    <aside
       style={{
         backgroundColor: '#ffffff',
         padding: '20px',
@@ -51,14 +95,14 @@ export default function PuntosCard() {
           margin: '0 0 16px 0',
         }}
       >
-        {puntos.toLocaleString('es-ES')}
+        {formatearPuntos(puntos)}
       </h2>
 
       <BarraProgreso actual={puntos} meta={puntosSiguienteNivel} />
 
       <p style={{ fontSize: '12px', color: '#3F4040', marginTop: '8px', marginBottom: 0 }}>
-        {puntosFaltantes} puntos para el siguiente nivel
+        {formatearPuntos(puntosFaltantes)} puntos para el siguiente nivel
       </p>
-    </div>
+    </aside>
   );
 }
