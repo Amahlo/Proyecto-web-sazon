@@ -1,0 +1,44 @@
+.mercadeo-catalogo {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.mercadeo-catalogo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.mercadeo-catalogo-estado {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .mercadeo-catalogo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mercadeo-catalogo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mercadeo-mensaje-exito,
+.mercadeo-mensaje-error {
+  margin: 0;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.mercadeo-mensaje-exito {
+  background: color-mix(in srgb, var(--color-primary, #2e7d32) 15%, transparent);
+  color: var(--color-primary, #2e7d32);
+}
+
+.mercadeo-mensaje-error {
+  background: color-mix(in srgb, var(--color-danger, #c62828) 15%, transparent);
+  color: var(--color-danger, #c62828);
+}

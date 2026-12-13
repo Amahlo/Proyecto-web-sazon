@@ -1,3 +1,94 @@
+.page {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.header {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.header p,
+.page p {
+  color: var(--color-text-muted);
+}
+
+.header .kicker {
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.filaSuperior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-md, 1rem);
+  margin-bottom: var(--space-lg, 1.5rem);
+}
+
+.validadorCompacto {
+  flex: 1 1 300px;
+  max-width: 380px;
+  display: flex;
+}
+
+.filaSuperior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-md, 1rem);
+  margin-bottom: var(--space-lg, 1.5rem);
+}
+
+.validadorCompacto {
+  flex: 1 1 280px;
+  max-width: 360px;
+  display: flex;
+}
+
+.filaCupones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md, 1rem);
+  margin-top: var(--space-md, 1rem);
+}
+
+.cuponActivoCompacto {
+  flex: 0 1 260px;
+  max-width: 300px;
+}
+
+.cuponFormCompacto {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.filaSuperior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md, 0.85rem);
+  margin-bottom: var(--space-lg, 1.5rem);
+}
+
+.validadorCompacto {
+  flex: 0 1 280px;
+  max-width: 310px;
+}
+
+.cuponFormCompacto {
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+
+.cuponActivoCompacto {
+  flex: 0 1 220px;
+  max-width: 250px;
 .module {
   display: grid;
   gap: var(--space-sm);
