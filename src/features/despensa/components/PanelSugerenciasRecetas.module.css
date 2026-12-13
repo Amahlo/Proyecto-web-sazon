@@ -1,0 +1,219 @@
+.panel {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panelHeader {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.sobretitulo {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.panelSubtitle {
+  margin-top: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  composes: inclinable from '../../comunidad/components/Inclinacion3D.module.css';
+  --nivel: var(--color-primary-light);
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card[data-nivel='media'] {
+  --nivel: var(--color-support-toast);
+}
+
+.card[data-nivel='baja'] {
+  --nivel: var(--color-support-orange);
+}
+
+.portada {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  aspect-ratio: 1 / 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: var(--space-md) 1.25rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-hero-bg) 75%, var(--color-dark-brown)) 0%,
+    var(--color-hero-bg) 45%,
+    color-mix(in srgb, var(--nivel) 85%, var(--color-hero-bg)) 100%
+  );
+  color: #fff;
+}
+
+.foto {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  transition: transform var(--transition-normal);
+}
+
+.card:hover .foto {
+  transform: scale(1.03);
+}
+
+.velo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.3) 0%,
+    transparent 30%,
+    transparent 45%,
+    color-mix(in srgb, var(--nivel) 30%, rgb(0 0 0 / 0.75)) 100%
+  );
+}
+
+.matchBadge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-green-night);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.porcentaje {
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.45);
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.porcentaje small {
+  font-size: var(--text-lg);
+}
+
+.porcentajeTexto {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: rgb(255 255 255 / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto {
+    transition: none;
+  }
+
+  .card:hover .foto {
+    transform: none;
+  }
+}
+
+.recetaInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-md) 1.25rem 1.25rem;
+}
+
+.categoria {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+}
+
+.recetaTitulo {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.recetaDetalle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.matchSection {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.statusState {
+  padding: var(--space-xl) var(--space-lg);
+  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.errorBanner {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+:global([data-theme='dark']) .sobretitulo,
+:global([data-theme='dark']) .categoria {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .matchBadge {
+  color: var(--color-bg-main);
+}

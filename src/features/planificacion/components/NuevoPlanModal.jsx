@@ -24,6 +24,7 @@ export default function NuevoPlanModal({ onCerrar, onCreado }) {
   return (
     <div className="planificador-modal">
       <form className="planificador-modal__caja" role="dialog" aria-modal="true" aria-labelledby="nuevo-plan" onSubmit={enviar} noValidate>
+        <p className="planificador-sobretitulo">Planificador</p>
         <h2 id="nuevo-plan">Nuevo plan semanal</h2>
         <label htmlFor="plan-nombre">Nombre del plan</label>
         <input id="plan-nombre" name="nombre" className="planificador-campo" value={datos.nombre} onChange={cambiar} autoFocus />

@@ -1,0 +1,75 @@
+.contenedor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+.grupoEstrellas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.estrella {
+  flex-shrink: 0;
+}
+
+.compacto .estrella {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.mediano .estrella {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.estrellaActiva {
+  color: color-mix(in srgb, var(--color-support-toast) 38%, var(--color-support-yellow));
+}
+
+.estrellaVacia {
+  color: color-mix(in srgb, var(--color-header-border) 88%, var(--color-text-muted));
+}
+
+.textoResumen {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.promedio {
+  font-weight: 700;
+  color: var(--color-green-night);
+}
+
+.compacto .promedio {
+  font-size: var(--text-xs);
+}
+
+.mediano .promedio {
+  font-size: var(--text-sm);
+}
+
+.conteo,
+.sinResenas {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.compacto .conteo,
+.compacto .sinResenas {
+  font-size: var(--text-xs);
+}
+
+.mediano .conteo,
+.mediano .sinResenas {
+  font-size: var(--text-xs);
+}
+
+:global([data-theme="dark"]) .estrellaActiva {
+  color: var(--color-support-yellow);
+}

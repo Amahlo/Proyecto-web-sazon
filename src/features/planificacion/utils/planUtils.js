@@ -43,9 +43,3 @@ export const calcularResumen = (dias) => {
     kcal: lista.reduce((total, r) => total + r.kcal, 0),
   };
 };
-
-const normalizar = (texto) =>
-  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-
-export const filtrarRecetas = (recetas, consulta) =>
-  recetas.filter((r) => normalizar(r.nombre).startsWith(normalizar(consulta)));

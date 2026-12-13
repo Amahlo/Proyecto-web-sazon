@@ -1,0 +1,211 @@
+@keyframes celebracionEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.celebracion {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  padding: var(--space-lg);
+  border-radius: calc(var(--radius-lg) + var(--space-xs));
+  background-color: color-mix(in srgb, var(--color-surface) 74%, var(--color-bg-main));
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 45%, var(--color-header-border));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-support-cacao) 8%, transparent);
+  text-align: center;
+  animation: celebracionEntrada 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.encabezado {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+}
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-sidebar-bg) 12%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-bg) 40%, var(--color-header-border));
+  color: var(--color-green-night);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.iconoInsignia {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-sidebar-bg);
+  flex-shrink: 0;
+}
+
+.subtitulo {
+  max-width: 42rem;
+  font-family: var(--font-body);
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+}
+
+.imagenContenedor {
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--color-bg-secondary);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resumenLogro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.metrica {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.35rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+  min-width: 0;
+}
+
+.metrica strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xl);
+  color: var(--color-green-night);
+}
+
+.metrica span {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-text-muted);
+  overflow-wrap: break-word;
+}
+
+.calificacion {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+}
+
+.estrellas {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.estrella {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-header-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.estrella:hover {
+  transform: scale(1.08);
+  border-color: var(--color-support-toast);
+}
+
+.estrellaActiva {
+  border-color: var(--color-support-toast);
+  color: color-mix(in srgb, var(--color-support-toast) 38%, var(--color-support-yellow));
+}
+
+.iconoEstrella {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.accionesCompartir {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+}
+
+.feedback {
+  margin: 0;
+  color: var(--color-green-night);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.accionesFinales {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .celebracion {
+    padding: var(--space-xl);
+  }
+
+  .resumenLogro {
+    gap: var(--space-sm);
+  }
+
+  .metrica {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .metrica strong {
+    font-size: var(--text-2xl);
+  }
+
+  .calificacion {
+    padding: var(--space-md);
+  }
+
+  .estrellas {
+    gap: var(--space-sm);
+  }
+
+  .estrella {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .iconoEstrella {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .accionesFinales {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}
