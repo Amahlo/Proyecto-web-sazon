@@ -1,24 +1,19 @@
+import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad';
+import { IconoReloj } from '@/features/comunidad/components/Iconos';
 import PlanSemanalPage from '@/features/planificacion/pages/PlanSemanalPage';
-import PanelResumen from '@/features/planificacion/components/PanelResumen';
-import ListaMercado from '@/features/planificacion/components/ListaMercado';
-import { useListaMercado } from '@/features/planificacion/hooks/useListaMercado';
 import styles from '@/features/planificacion/pages/PlanificacionPage.module.css';
 
 function PlanificacionPage() {
-  const { items, cargando, error, cambiarEstadoItem } = useListaMercado();
-
   return (
     <section className={styles.module}>
-      <h1>Planificador y Lista</h1>
-      <p>Construye menús semanales y sincroniza listas inteligentes de compra.</p>
-      <PlanSemanalPage />
-      <PanelResumen items={items} />
-      <ListaMercado
-        items={items}
-        cargando={cargando}
-        error={error}
-        onToggle={cambiarEstadoItem}
+      <EncabezadoComunidad
+        etiqueta="Sa·zón · Planificador"
+        icono={<IconoReloj tamano={14} />}
+        titulo="Planificador y Lista"
+        descripcion="Construye menús semanales y sincroniza listas inteligentes de compra."
+        aside={<PanelDato valor={7} titulo="días" detalle="desayuno, almuerzo, merienda y cena" />}
       />
+      <PlanSemanalPage />
     </section>
   );
 }

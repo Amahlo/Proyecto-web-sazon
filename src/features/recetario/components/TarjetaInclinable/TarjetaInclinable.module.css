@@ -1,0 +1,3 @@
+.tarjeta {
+  composes: inclinable from '../../../comunidad/components/Inclinacion3D.module.css';
+}

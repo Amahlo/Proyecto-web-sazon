@@ -17,7 +17,7 @@ const LATENCIA_LOCAL_MS = import.meta.env.MODE === 'test' ? 0 : 350
 
 const favoritosLocales = new Map()
 
-const usaModoLocal = () => !import.meta.env.VITE_API_URL
+const usaModoLocal = () => import.meta.env.VITE_COMUNIDAD_MODO !== 'api' || !import.meta.env.VITE_API_URL
 
 const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms))
 

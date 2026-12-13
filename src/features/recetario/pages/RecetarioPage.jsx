@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
+import { IconoCarpeta } from '@/features/comunidad/components/Iconos'
 import Alerta from '@/features/recetario/components/Alerta/Alerta'
 import BotonFavoritoReceta from '@/features/recetario/components/BotonFavoritoReceta/BotonFavoritoReceta'
 import EstrellasReceta from '@/features/recetario/components/EstrellasReceta/EstrellasReceta'
@@ -16,6 +18,8 @@ import {
   IconoTradicionales,
 } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
 import RecetaBtnNuevo from '@/features/recetario/components/RecetaBtnNuevo/RecetaBtnNuevo'
+import RecetaBuscador from '@/features/recetario/components/RecetaBuscador/RecetaBuscador'
+import TarjetaInclinable from '@/features/recetario/components/TarjetaInclinable/TarjetaInclinable'
 import useFavoritosRecetas from '@/features/recetario/hooks/useFavoritosRecetas'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
 import useResenasRecetas from '@/features/recetario/hooks/useResenasRecetas'
@@ -86,6 +90,23 @@ function coincideCategoriaRapida(receta, categoriaRapida) {
   return true
 }
 
+function coincideBusqueda(receta, termino) {
+  const consulta = normalizarTexto(termino)
+  if (!consulta) return true
+  const ingredientes = Array.isArray(receta?.ingredientes)
+    ? receta.ingredientes.map((item) => item?.nombreIngrediente ?? item?.nombre ?? '')
+    : []
+  const texto = normalizarTexto(
+    [
+      receta?.nombreReceta ?? receta?.titulo ?? '',
+      receta?.descripcion ?? '',
+      obtenerCategoriaReceta(receta, ''),
+      ...ingredientes,
+    ].join(' '),
+  )
+  return texto.includes(consulta)
+}
+
 function RecetarioPage() {
   const { recetas, isLoading, error, cargarRecetas } = useRecetaEditor()
   const {
@@ -101,6 +122,7 @@ function RecetarioPage() {
   const [filtroTiempo, setFiltroTiempo] = useState('todos')
   const [filtroDificultad, setFiltroDificultad] = useState('todas')
   const [categoriaRapida, setCategoriaRapida] = useState('todos')
+  const [busqueda, setBusqueda] = useState('')
   const [imagenesFallidas, setImagenesFallidas] = useState({})
 
   useEffect(() => {
@@ -112,19 +134,22 @@ function RecetarioPage() {
       (receta) =>
         coincideTiempo(receta, filtroTiempo) &&
         coincideDificultad(receta, filtroDificultad) &&
-        coincideCategoriaRapida(receta, categoriaRapida),
+        coincideCategoriaRapida(receta, categoriaRapida) &&
+        coincideBusqueda(receta, busqueda),
     )
-  }, [recetas, filtroTiempo, filtroDificultad, categoriaRapida])
+  }, [recetas, filtroTiempo, filtroDificultad, categoriaRapida, busqueda])
 
   const hayFiltrosActivos =
     filtroTiempo !== 'todos' ||
     filtroDificultad !== 'todas' ||
-    categoriaRapida !== 'todos'
+    categoriaRapida !== 'todos' ||
+    busqueda.trim() !== ''
 
   function limpiarFiltros() {
     setFiltroTiempo('todos')
     setFiltroDificultad('todas')
     setCategoriaRapida('todos')
+    setBusqueda('')
   }
 
   function marcarImagenFallida(clave, url) {
@@ -135,43 +160,52 @@ function RecetarioPage() {
 
   return (
     <section className={styles.module}>
-      <header className={styles.header}>
-        <div>
-          <h1>Recetario y Contenido</h1>
-          <p>Descubre recetas oficiales, técnicas culinarias y contenido temático por ocasión.</p>
-        </div>
-
-        <div className={styles.headerActions}>
-          {hayInteraccionesComunidad && (
-            <Link
-              className={styles.enlaceComunidadGuardadas}
-              to="/comunidad"
-              title="Ver tus recetas favoritas y guardadas en Comunidad"
-            >
-              {totalFavoritas > 0 && (
-                <span className={styles.contadorComunidadItem}>
-                  <IconoCorazon className={styles.iconoCorazonResumen} relleno />
-                  <span>{totalFavoritas}</span>
-                </span>
-              )}
-              {totalGuardadas > 0 && (
-                <span className={styles.contadorComunidadItem}>
-                  <IconoMarcador className={styles.iconoMarcadorResumen} relleno />
-                  <span>{totalGuardadas}</span>
-                </span>
-              )}
-              <span>· Comunidad</span>
-            </Link>
-          )}
-          <RecetaBtnNuevo />
-        </div>
-      </header>
+      <EncabezadoComunidad
+        etiqueta="Sa·zón · Recetario"
+        icono={<IconoCarpeta tamano={14} />}
+        titulo="Recetario y Contenido"
+        descripcion="Descubre recetas oficiales, técnicas culinarias y contenido temático por ocasión."
+        aside={
+          <PanelDato
+            valor={recetas.length}
+            titulo={recetas.length === 1 ? 'receta' : 'recetas'}
+            detalle="listas para cocinar paso a paso"
+          />
+        }
+        accion={
+          <div className={styles.headerActions}>
+            {hayInteraccionesComunidad && (
+              <Link
+                className={styles.enlaceComunidadGuardadas}
+                to="/comunidad"
+                title="Ver tus recetas favoritas y guardadas en Comunidad"
+              >
+                {totalFavoritas > 0 && (
+                  <span className={styles.contadorComunidadItem}>
+                    <IconoCorazon className={styles.iconoCorazonResumen} relleno />
+                    <span>{totalFavoritas}</span>
+                  </span>
+                )}
+                {totalGuardadas > 0 && (
+                  <span className={styles.contadorComunidadItem}>
+                    <IconoMarcador className={styles.iconoMarcadorResumen} relleno />
+                    <span>{totalGuardadas}</span>
+                  </span>
+                )}
+                <span>· Comunidad</span>
+              </Link>
+            )}
+            <RecetaBtnNuevo />
+          </div>
+        }
+      />
 
       {error && <Alerta tipo="error">{error}</Alerta>}
       {isLoading && <p role="status">Cargando recetas...</p>}
 
       {!isLoading && !error && recetas.length > 0 && (
         <div className={styles.filtrosSeccion}>
+          <RecetaBuscador termino={busqueda} onChangeTermino={setBusqueda} />
           <div className={filtroStyles.filtrosPanel} aria-label="Filtros de recetas">
             <div className={filtroStyles.filtrosControles}>
               <label className={filtroStyles.filtroGrupo}>
@@ -255,7 +289,7 @@ function RecetarioPage() {
 
       {!isLoading && !error && recetas.length > 0 && recetasFiltradas.length === 0 && (
         <article className={styles.placeholderCard}>
-          <p>No hay recetas que coincidan con los filtros seleccionados.</p>
+          <p>{busqueda.trim() ? `No encontramos recetas con «${busqueda.trim()}».` : 'No hay recetas que coincidan con los filtros seleccionados.'}</p>
           <button
             type="button"
             className={filtroStyles.botonLimpiar}
@@ -281,7 +315,7 @@ function RecetarioPage() {
             const { promedio, total: totalResenas } = obtenerResumen(receta)
 
             return (
-              <li className={styles.recipeCard} key={receta.id}>
+              <TarjetaInclinable className={styles.recipeCard} key={receta.id}>
                 <div className={styles.recipeFloatingActions}>
                   <BotonFavoritoReceta
                     receta={receta}
@@ -356,7 +390,7 @@ function RecetarioPage() {
                     </div>
                   </div>
                 </Link>
-              </li>
+              </TarjetaInclinable>
             )
           })}
         </ul>

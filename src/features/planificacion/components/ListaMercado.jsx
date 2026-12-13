@@ -31,9 +31,12 @@ export default function ListaMercado({ idPlan }) {
       aria-labelledby="planificador-lista-mercado-titulo"
     >
       <header className="planificador-encabezado">
-        <h2 id="planificador-lista-mercado-titulo">
-          Lista de mercado generada del plan
-        </h2>
+        <div>
+          <p className="planificador-sobretitulo">Mercado</p>
+          <h2 id="planificador-lista-mercado-titulo">
+            Lista de mercado generada del plan
+          </h2>
+        </div>
         <button
           type="button"
           className="planificador-btn planificador-btn-generar"
