@@ -1,0 +1,11 @@
+.pagina {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.intro {
+  color: var(--color-text-muted);
+}
