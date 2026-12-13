@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { mercadeoService } from '../services/mercadeoService';
+import { recompensasService } from '../services/mercadeoService';
 
 export function useRecompensas() {
   const [recompensas, setRecompensas] = useState([]);
@@ -11,7 +11,7 @@ export function useRecompensas() {
 
     async function cargar() {
       try {
-        const datos = await mercadeoService.listarRecompensas();
+        const datos = await recompensasService.listarRecompensas();
         if (activo) setRecompensas(datos);
       } catch {
         if (activo) setError('No pudimos cargar las recompensas. Intenta de nuevo.');

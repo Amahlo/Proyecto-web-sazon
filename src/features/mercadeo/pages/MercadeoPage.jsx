@@ -6,7 +6,7 @@ import { FidelizacionProvider, usePuntosUsuario } from '../fidelizacion/hooks/Us
 import PuntosCard from '../fidelizacion/components/PuntosCard.jsx';
 
 // ===== IMPORTS · Bloque 2: Campañas (Jorge Chaves) =====
-import { CampanasLista } from '@/features/mercadeo/campana'
+import CampanasLista from '../campana/components/CampanasLista.jsx'
 
 // ===== IMPORTS · Bloque 3: Recompensas (José Javier) =====
 // (agrega aquí solo tus imports)

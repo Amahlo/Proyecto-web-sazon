@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { mercadeoService } from '../services/mercadeoService';
+import { recompensasService } from '../services/mercadeoService';
 
 export function useCanje({ onCanjeExitoso }) {
   const [procesandoId, setProcesandoId] = useState(null);
@@ -12,7 +12,7 @@ export function useCanje({ onCanjeExitoso }) {
     setMensaje(null);
 
     try {
-      const resultado = await mercadeoService.canjearRecompensa(recompensa.id);
+      const resultado = await recompensasService.canjearRecompensa(recompensa.id);
       onCanjeExitoso(resultado.puntosDescontados);
       setMensaje({
         tipo: 'exito',

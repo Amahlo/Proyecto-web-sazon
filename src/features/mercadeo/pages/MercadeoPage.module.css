@@ -89,6 +89,7 @@
 .cuponActivoCompacto {
   flex: 0 1 220px;
   max-width: 250px;
+}
 .module {
   display: grid;
   gap: var(--space-sm);
