@@ -8,7 +8,7 @@ const ProtectedRoute = lazy(() => import('@/core/router/ProtectedRoute'))
 
 const HomeLandingPage = lazy(() => import('@/features/auth/pages/HomeLandingPage'))
 const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'))
-const PerfilPage = lazy(() => import('@/features/auth/pages/PerfilPage'))
+const PerfilPage = lazy(() => import('@/features/profile/pages/PerfilPage'))
 
 const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage'))
 const ProductoDetallePage = lazy(() => import('@/features/catalogo/pages/ProductoDetallePage'))

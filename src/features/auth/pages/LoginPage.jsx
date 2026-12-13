@@ -11,7 +11,7 @@ function LoginPage() {
   if (isAuthenticated) return <Navigate to={nextPath} replace />
 
   const handleDemoLogin = () => {
-    login('demo-token', { name: 'Invitado Sazón', role: 'viewer' })
+    login('demo-token', { name: 'Valentina Restrepo', role: 'viewer' })
     navigate(nextPath, { replace: true })
   }
 

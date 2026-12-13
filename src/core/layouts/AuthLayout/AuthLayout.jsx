@@ -7,6 +7,7 @@ import noelLogo from '@/assets/images/noel.svg'
 import novaventaLogo from '@/assets/images/novaventapng.png'
 import nutresaLogo from '@/assets/images/nutresa.png'
 import pietranLogo from '@/assets/images/pietran.png'
+import tazaIcon from '@/assets/images/taza.jpeg'
 import zenuLogo from '@/assets/images/zenu.png'
 import { useAuth } from '@/core/context/useAuth'
 import { useSearch } from '@/core/context/useSearch'
@@ -111,7 +112,7 @@ function AuthLayout() {
 
           <Link to="/catalogo" className={styles.topBrand}>
             <span className={styles.topBadge} aria-hidden>
-              <span>i</span>
+              <img src={tazaIcon} alt="" className={styles.topBadgeImage} />
             </span>
             <strong className={styles.logo}>Sa·zón</strong>
           </Link>
