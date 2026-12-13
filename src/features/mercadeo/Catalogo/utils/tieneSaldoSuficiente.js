@@ -1,0 +1,1 @@
+export const tieneSaldoSuficiente = (saldo, costo) => saldo >= costo;
