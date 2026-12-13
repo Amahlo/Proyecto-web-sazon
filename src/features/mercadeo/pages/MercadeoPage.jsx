@@ -2,20 +2,20 @@ import { useState } from 'react'
 
 
 // ===== IMPORTS · Bloque 1: Mis puntos (Andrés Felipe) =====
-import { FidelizacionProvider, usePuntosUsuario } from './fidelizacion/hooks/UsePuntosUsuario.jsx';
-import PuntosCard from './fidelizacion/components/PuntosCard.jsx';
+import { FidelizacionProvider, usePuntosUsuario } from '../fidelizacion/hooks/UsePuntosUsuario.jsx';
+import PuntosCard from '../fidelizacion/components/PuntosCard.jsx';
 
 // ===== IMPORTS · Bloque 2: Campañas (Jorge Chaves) =====
 import { CampanasLista } from '@/features/mercadeo/campana'
 
 // ===== IMPORTS · Bloque 3: Recompensas (José Javier) =====
 // (agrega aquí solo tus imports)
-import CatalogoRecompensas from './Catalogo/components/CatalogoRecompensas.jsx'
+import CatalogoRecompensas from '../Catalogo/components/CatalogoRecompensas.jsx'
 
 // ===== IMPORTS · Bloque 4: Cupones (Julian Obando) =====
-import CuponActivoCard from './Cupones/CuponActivoCard/CuponActivoCard'
-import CuponFormulario from './Cupones/CuponFormulario/CuponFormulario'
-import CuponValidador from './Cupones/CuponValidador/CuponValidador'
+import CuponActivoCard from '../Cupones/CuponActivoCard/CuponActivoCard.jsx'
+import CuponFormulario from '../Cupones/CuponFormulario/CuponFormulario.jsx'
+import CuponValidador from '../Cupones/CuponValidador/CuponValidador.jsx'
 
 import styles from './MercadeoPage.module.css'
 
