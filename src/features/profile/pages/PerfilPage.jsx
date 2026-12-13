@@ -1,12 +1,12 @@
 import { useAuth } from '@/core/context/useAuth'
-import { useInclinacion3D } from '@/features/comunidad/hooks/useInclinacion3D'
+import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
+import { IconoPersonas } from '@/features/comunidad/components/Iconos'
 import { useProfile } from '@/features/profile/hooks/useProfile'
 import styles from './PerfilPage.module.css'
 
 function PerfilPage() {
   const { user } = useAuth()
   const { profile, isLoading, error, isEmpty } = useProfile()
-  const inclinacion = useInclinacion3D()
 
   if (isLoading) {
     return (
@@ -39,14 +39,27 @@ function PerfilPage() {
 
   return (
     <section className={styles.module}>
-      <h1>Mi Perfil</h1>
-      <p className={styles.description}>Resumen general de tu cuenta y preferencias del ecosistema Sazón.</p>
-
-      <article className={styles.heroCard} {...inclinacion}>
-        <p className={styles.kicker}>Perfil artificial de demostración</p>
-        <h2>{displayName}</h2>
-        <p>{profile.role}</p>
-      </article>
+      <EncabezadoComunidad
+        etiqueta="Sa·zón · Perfil"
+        icono={<IconoPersonas tamano={14} />}
+        titulo="Mi Perfil"
+        descripcion="Resumen general de tu cuenta y preferencias del ecosistema Sazón."
+        aside={
+          <PanelDato
+            valor={profile.stats.savedRecipes}
+            titulo="recetas"
+            detalle="guardadas en tu perfil"
+          />
+        }
+      >
+        <div className={styles.heroContent}>
+          <div className={styles.heroText}>
+            <span className={styles.kicker}>Perfil artificial de demostración</span>
+            <h1>{displayName}</h1>
+            <p>{profile.role}</p>
+          </div>
+        </div>
+      </EncabezadoComunidad>
 
       <div className={styles.grid}>
         <article className={styles.card}>
