@@ -7,17 +7,21 @@
 
 .track {
   width: 100%;
-  height: 0.55rem;
-  border-radius: 999px;
-  background-color: var(--color-surface-muted, var(--color-surface-secondary, var(--color-border)));
+  height: 0.5rem;
   overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
 }
 
 .fill {
   height: 100%;
   border-radius: inherit;
-  background-color: var(--color-primary);
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-accent));
   transition: width 0.25s ease;
+}
+
+:global([data-theme='dark']) .track {
+  background: color-mix(in srgb, var(--color-sidebar-text) 12%, transparent);
 }
 
 .step0 { width: 0%; }

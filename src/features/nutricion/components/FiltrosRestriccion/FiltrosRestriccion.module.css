@@ -1,0 +1,53 @@
+.filtros {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-md);
+}
+
+.filtros .vacio {
+  padding: var(--space-md);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+.listaRecetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.tarjeta {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-md);
+}
+
+.tarjeta h3 {
+  font-size: var(--text-base);
+}
+
+.etiquetas {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .listaRecetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .listaRecetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -40,6 +40,7 @@ const breadcrumbMap = {
   perfil: { label: 'Mi Perfil', icon: '◉' },
   catalogo: { label: 'Catálogo Nutresa', icon: '▣' },
   recetario: { label: 'Recetario y Contenido', icon: '☰' },
+  recetas: { label: 'Recetario y Contenido', icon: '☰' },
   despensa: { label: 'Despensa Virtual', icon: '▤' },
   nutricion: { label: 'Nutrición y Perfiles', icon: '⚕' },
   planificacion: { label: 'Planificador y Lista', icon: '✓' },
@@ -116,8 +117,9 @@ function AuthLayout() {
           </Link>
         </div>
 
-        <label className={styles.searchWrap}>
+        <label className={styles.searchWrap} htmlFor="buscador-global-sazon">
           <input
+            id="buscador-global-sazon"
             type="search"
             placeholder="Buscar recetas, productos Nutresa, módulos..."
             className={styles.searchInput}
