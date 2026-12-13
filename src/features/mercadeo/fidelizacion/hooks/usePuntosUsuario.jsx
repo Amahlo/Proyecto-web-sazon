@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { obtenerPuntosUsuario } from '../services/fidelizacionService';
+import { obtenerPuntosUsuario, sumarPuntosUsuario } from '../services/fidelizacionService';
 
 const FidelizacionContext = createContext();
 
@@ -40,8 +40,9 @@ export function FidelizacionProvider({ children }) {
     };
   }, []);
 
-  const agregarPuntos = (cantidad) => {
-    setPuntos((prev) => prev + cantidad);
+  const agregarPuntos = (cantidad, origen) => {
+    const { puntos: total } = sumarPuntosUsuario(cantidad, origen);
+    setPuntos(total);
   };
 
   return (

@@ -1,7 +1,6 @@
 .page {
   display: grid;
   gap: var(--space-md);
-  max-width: 1300px;
   width: 100%;
 }
 

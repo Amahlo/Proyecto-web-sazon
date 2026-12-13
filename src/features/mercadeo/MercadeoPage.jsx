@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
+
 // ===== IMPORTS · Bloque 1: Mis puntos (Andrés Felipe) =====
-import { FidelizacionProvider } from './fidelizacion/hooks/UsePuntosUsuario.jsx';
+import { FidelizacionProvider, usePuntosUsuario } from './fidelizacion/hooks/UsePuntosUsuario.jsx';
 import PuntosCard from './fidelizacion/components/PuntosCard.jsx';
 
 // ===== IMPORTS · Bloque 2: Campañas (Jorge Chaves) =====
@@ -17,9 +18,21 @@ import CuponValidador from './Cupones/CuponValidador/CuponValidador'
 
 import styles from './MercadeoPage.module.css'
 
+
+// Une campañas con puntos sin que una feature importe a la otra.
+// Debe renderizarse dentro de FidelizacionProvider.
+function CampanasConPuntos() {
+  const { agregarPuntos } = usePuntosUsuario()
+  return <CampanasLista onPuntosGanados={agregarPuntos} />
+}
+
+
 function MercadeoPage() {
   // ===== ESTADO · Bloque 1: Mis puntos (Andrés Felipe) =====
   // (agrega aquí solo tu estado o hooks)
+
+  // ===== ESTADO · Bloque 2: Campañas (Jorge Chaves) =====
+  // (las campañas no necesitan estado en esta página)
 
   // ===== ESTADO · Bloque 3: Recompensas (José Javier) =====
   // (agrega aquí solo tu estado o hooks)
@@ -27,6 +40,7 @@ function MercadeoPage() {
   // ===== ESTADO · Bloque 4: Cupones (Julian Obando) =====
   const [cuponAplicado, setCuponAplicado] = useState(null)
   const [estadoValidacion, setEstadoValidacion] = useState(null)
+
 
   return (
     <section className={styles.page}>
@@ -36,38 +50,42 @@ function MercadeoPage() {
         <p>Aplica cupones promocionales y consulta su vigencia.</p>
       </header>
 
-      {/* ===== FILA SUPERIOR: Mis puntos + Consultar vigencia + Aplicar cupón + Cupón aplicado ===== */}
       <div className={styles.filaSuperior}>
+        {/* Un solo provider para que Mis puntos y Campañas compartan los puntos */}
         <FidelizacionProvider>
+
+          {/* ===== BLOQUE 1: Mis puntos (Andrés Felipe) ===== */}
           <PuntosCard />
+
+          {/* ===== BLOQUE 4: Cupones (Julian Obando) ===== */}
+          <div className={styles.validadorCompacto}>
+            <CuponValidador onResultadoValidacion={setEstadoValidacion} />
+          </div>
+
+          <div className={styles.cuponFormCompacto}>
+            <CuponFormulario
+              onCuponAplicado={(cupon) => {
+                setCuponAplicado(cupon)
+                setEstadoValidacion(null)
+              }}
+            />
+          </div>
+
+          <div className={styles.cuponActivoCompacto}>
+            <CuponActivoCard
+              cuponExterno={cuponAplicado}
+              estadoValidacion={estadoValidacion}
+            />
+          </div>
+          {/* ===== BLOQUE 3: Recompensas (José Javier) ===== */}
+          {/* (agrega aquí solo tu componente) */}
+
+
+          {/* ===== BLOQUE 2: Campañas (Jorge Chaves) ===== */}
+          <CampanasConPuntos />
+
         </FidelizacionProvider>
-
-        <div className={styles.validadorCompacto}>
-          <CuponValidador onResultadoValidacion={setEstadoValidacion} />
-        </div>
-
-        <div className={styles.cuponFormCompacto}>
-          <CuponFormulario
-            onCuponAplicado={(cupon) => {
-              setCuponAplicado(cupon)
-              setEstadoValidacion(null)
-            }}
-          />
-        </div>
-
-        <div className={styles.cuponActivoCompacto}>
-          <CuponActivoCard
-            cuponExterno={cuponAplicado}
-            estadoValidacion={estadoValidacion}
-          />
-        </div>
       </div>
-
-      {/* ===== BLOQUE 2: Campañas (Jorge Chaves) ===== */}
-      <CampanasLista />
-
-      {/* ===== BLOQUE 3: Recompensas (José Javier) ===== */}
-      {/* (agrega aquí solo tu componente) */}
     </section>
   );
 }

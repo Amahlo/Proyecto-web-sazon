@@ -5,14 +5,17 @@ import { filtrarParticipacionesValidas } from '../utils/campanaSemillaValidator'
 import CampanaBanner from './CampanaBanner'
 import styles from './campanaBanner.module.css'
 
-function CampanasLista() {
+function CampanasLista({ onPuntosGanados }) {
   const { campanas, cargando, error } = useCampanas()
   const {
     idsParticipando,
     idEnProceso,
     error: errorParticipacion,
     participar,
-  } = useParticipacion()
+  } = useParticipacion({
+    onParticipacionExitosa: ({ idCampana, puntos }) =>
+      onPuntosGanados?.(puntos, `campana-${idCampana}`),
+  })
 
   const idsValidos = useMemo(
     () => filtrarParticipacionesValidas(campanas, idsParticipando),
