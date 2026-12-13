@@ -10,6 +10,7 @@ import { CampanasLista } from '@/features/mercadeo/campana'
 
 // ===== IMPORTS · Bloque 3: Recompensas (José Javier) =====
 // (agrega aquí solo tus imports)
+import CatalogoRecompensas from './Catalogo/components/CatalogoRecompensas.jsx'
 
 // ===== IMPORTS · Bloque 4: Cupones (Julian Obando) =====
 import CuponActivoCard from './Cupones/CuponActivoCard/CuponActivoCard'
@@ -79,7 +80,7 @@ function MercadeoPage() {
           </div>
           {/* ===== BLOQUE 3: Recompensas (José Javier) ===== */}
           {/* (agrega aquí solo tu componente) */}
-
+          <CatalogoRecompensas />
 
           {/* ===== BLOQUE 2: Campañas (Jorge Chaves) ===== */}
           <CampanasConPuntos />
