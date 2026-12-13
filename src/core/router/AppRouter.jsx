@@ -11,6 +11,7 @@ const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'))
 const PerfilPage = lazy(() => import('@/features/auth/pages/PerfilPage'))
 
 const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage'))
+const ProductoDetallePage = lazy(() => import('@/features/catalogo/pages/ProductoDetallePage'))
 const RecetarioPage = lazy(() => import('@/features/recetario/pages/RecetarioPage'))
 const RecetaDetallePage = lazy(() => import('@/features/recetario/pages/RecetaDetallePage'))
 const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
@@ -40,12 +41,13 @@ function AppRouter() {
               <Route path="/nutricion" element={<NutricionPage />} />
               <Route path="/planificacion" element={<PlanificacionPage />} />
               <Route path="/comunidad/*" element={<ComunidadRutas />} />
-              <Route path="/mercadeo" element={<MercadeoPage />} />         
+              <Route path="/mercadeo" element={<MercadeoPage />} />
             </Route>
           </Route>
 
           <Route element={<AdaptiveLayout />}>
             <Route path="/catalogo" element={<CatalogoPage />} />
+            <Route path="/catalogo/:id" element={<ProductoDetallePage />} />
             <Route path="/recetario" element={<RecetarioPage />} />
             <Route path="/recetas/:id" element={<RecetaDetallePage />} />
             <Route path="/recetas/:id/cocina" element={<ModoCocinaPage />} />
