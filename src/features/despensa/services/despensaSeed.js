@@ -34,6 +34,57 @@ export const DESPENSA_ESCENARIOS = {
   completa: DESPENSA_SEED,
 }
 
+export const RECETAS_SUGERIDAS_CATALOGO = [
+  {
+    id: 'rec-001',
+    titulo: 'Pasta Espagueti con Salchichas Zenú',
+    tiempoPreparacion: '20 min',
+    ingredientesRequeridos: [
+      { idIngrediente: 'ing-001', nombre: 'Pasta Espagueti Doria' },
+      { idIngrediente: 'ing-002', nombre: 'Salchichas Tradicionales Zenú' },
+    ],
+  },
+  {
+    id: 'rec-002',
+    titulo: 'Ensalada Fría de Pasta y Atún Van Camp’s',
+    tiempoPreparacion: '15 min',
+    ingredientesRequeridos: [
+      { idIngrediente: 'ing-001', nombre: 'Pasta Espagueti Doria' },
+      { idIngrediente: 'ing-004', nombre: 'Atún en Agua Van Camp’s' },
+      { idIngrediente: 'ing-005', nombre: 'Galletas Saltín Noel' },
+    ],
+  },
+  {
+    id: 'rec-003',
+    titulo: 'Merienda Tradicional de Chocolate Corona y Saltín Noel',
+    tiempoPreparacion: '10 min',
+    ingredientesRequeridos: [
+      { idIngrediente: 'ing-003', nombre: 'Chocolate de Mesa Corona' },
+      { idIngrediente: 'ing-005', nombre: 'Galletas Saltín Noel' },
+    ],
+  },
+  {
+    id: 'rec-004',
+    titulo: 'Arroz con Salchichas Zenú Salteadas',
+    tiempoPreparacion: '30 min',
+    ingredientesRequeridos: [
+      { idIngrediente: 'ing-008', nombre: 'Arroz Blanco Castellano' },
+      { idIngrediente: 'ing-002', nombre: 'Salchichas Tradicionales Zenú' },
+      { idIngrediente: 'ing-007', nombre: 'Aceite Vegetal Gourmet' },
+    ],
+  },
+  {
+    id: 'rec-005',
+    titulo: 'Canapés Crocantes de Atún en Galletas Saltín',
+    tiempoPreparacion: '12 min',
+    ingredientesRequeridos: [
+      { idIngrediente: 'ing-004', nombre: 'Atún en Agua Van Camp’s' },
+      { idIngrediente: 'ing-005', nombre: 'Galletas Saltín Noel' },
+      { idIngrediente: 'ing-007', nombre: 'Aceite Vegetal Gourmet' },
+    ],
+  },
+]
+
 export const MOCKAPI_DESPENSA_SCHEMA = {
   recurso: '/despensa',
   campos: {

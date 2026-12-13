@@ -9,8 +9,8 @@ import nutresaLogo from '@/assets/images/nutresa.png'
 import pietranLogo from '@/assets/images/pietran.png'
 import zenuLogo from '@/assets/images/zenu.png'
 import { useAuth } from '@/core/context/useAuth'
-import styles from './AuthLayout.module.css'
 import { useSearch } from '@/core/context/useSearch'
+import styles from './AuthLayout.module.css'
 
 const SIDEBAR_PIN_KEY = 'sazon.sidebar.pinned'
 
@@ -40,6 +40,7 @@ const breadcrumbMap = {
   perfil: { label: 'Mi Perfil', icon: '◉' },
   catalogo: { label: 'Catálogo Nutresa', icon: '▣' },
   recetario: { label: 'Recetario y Contenido', icon: '☰' },
+  recetas: { label: 'Recetario y Contenido', icon: '☰' },
   despensa: { label: 'Despensa Virtual', icon: '▤' },
   nutricion: { label: 'Nutrición y Perfiles', icon: '⚕' },
   planificacion: { label: 'Planificador y Lista', icon: '✓' },
@@ -116,18 +117,15 @@ function AuthLayout() {
           </Link>
         </div>
 
-
-        <label
-        className={styles.searchWrap}
-        htmlFor="bucador-global-sazon">
-           <input
-        id="buscador-global-sazon"
-         type="search"
-         placeholder="Buscar recetas, productos Nutresa, módulos..."
-         className={styles.searchInput}
-         value={terminoBusqueda}
-         onChange={(e) => setTerminoBusqueda(e.target.value)}
-         />
+        <label className={styles.searchWrap} htmlFor="buscador-global-sazon">
+          <input
+            id="buscador-global-sazon"
+            type="search"
+            placeholder="Buscar recetas, productos Nutresa, módulos..."
+            className={styles.searchInput}
+            value={terminoBusqueda}
+            onChange={(e) => setTerminoBusqueda(e.target.value)}
+          />
         </label>
 
         <div className={styles.topRight}>
@@ -198,8 +196,7 @@ function AuthLayout() {
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${
-                  item.private && !isAuthenticated ? styles.navLinkLocked : ''
+                `${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${item.private && !isAuthenticated ? styles.navLinkLocked : ''
                 }`
               }
               onClick={(event) => {

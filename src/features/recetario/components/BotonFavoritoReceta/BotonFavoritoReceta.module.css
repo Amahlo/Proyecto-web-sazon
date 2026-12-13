@@ -1,0 +1,167 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-family: var(--font-display);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--color-sidebar-bg);
+  outline-offset: 2px;
+}
+
+.boton:active {
+  transform: scale(0.92);
+}
+
+.flotante {
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-surface) 74%, var(--color-header-border));
+  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: color-mix(in srgb, var(--color-text-main) 78%, var(--color-support-cacao));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-text-main) 14%, transparent);
+}
+
+@media (min-width: 768px) {
+  .flotante {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+.flotante:hover {
+  transform: scale(1.08);
+  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-text-main) 18%, transparent);
+}
+
+/* Acento corazón (Favorito) */
+.flotante.favorito:hover {
+  color: color-mix(in srgb, var(--color-danger) 76%, var(--color-support-orange));
+  border-color: color-mix(in srgb, var(--color-danger) 28%, var(--color-surface));
+}
+
+.flotante.favorito.activo {
+  background: color-mix(in srgb, var(--color-surface) 94%, var(--color-danger));
+  border-color: color-mix(in srgb, var(--color-danger) 36%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-danger) 82%, var(--color-support-orange));
+}
+
+/* Acento marcador (Guardar) */
+.flotante.guardar:hover {
+  color: color-mix(in srgb, var(--color-support-cacao) 36%, var(--color-support-toast));
+  border-color: color-mix(in srgb, var(--color-support-toast) 45%, var(--color-surface));
+}
+
+.flotante.guardar.activo {
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--color-support-yellow));
+  border-color: color-mix(in srgb, var(--color-support-toast) 46%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-support-cacao) 40%, var(--color-support-toast));
+}
+
+.pildora {
+  min-height: 2.35rem;
+  padding: 0.4rem var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--color-header-border) 88%, var(--color-support-toast));
+  background: color-mix(in srgb, var(--color-surface) 76%, var(--color-bg-main));
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pildora:hover {
+  transform: translateY(-1px);
+}
+
+.pildora.favorito:hover {
+  border-color: color-mix(in srgb, var(--color-danger) 42%, var(--color-header-border));
+  background: color-mix(in srgb, var(--color-danger) 7%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-danger) 82%, var(--color-support-cacao));
+}
+
+.pildora.favorito.activo {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-header-border));
+  background: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-danger) 84%, var(--color-support-orange));
+}
+
+.pildora.guardar:hover {
+  border-color: color-mix(in srgb, var(--color-support-toast) 50%, var(--color-header-border));
+  background: color-mix(in srgb, var(--color-support-yellow) 16%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-support-cacao) 46%, var(--color-support-toast));
+}
+
+.pildora.guardar.activo {
+  border-color: color-mix(in srgb, var(--color-support-toast) 52%, var(--color-header-border));
+  background: color-mix(in srgb, var(--color-support-yellow) 22%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-support-cacao) 48%, var(--color-support-toast));
+}
+
+.icono {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.activo .icono {
+  animation: latidoGuardado 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:global([data-theme="dark"]) .flotante {
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  border-color: color-mix(in srgb, var(--color-header-border) 85%, transparent);
+  color: var(--color-text-main);
+}
+
+:global([data-theme="dark"]) .flotante.favorito.activo {
+  background: color-mix(in srgb, var(--color-surface) 88%, var(--color-danger));
+  color: color-mix(in srgb, var(--color-danger) 75%, var(--color-support-orange));
+}
+
+:global([data-theme="dark"]) .flotante.guardar.activo {
+  background: color-mix(in srgb, var(--color-surface) 86%, var(--color-support-toast));
+  color: var(--color-support-yellow);
+}
+
+:global([data-theme="dark"]) .pildora.favorito.activo {
+  color: color-mix(in srgb, var(--color-danger) 70%, var(--color-support-orange));
+}
+
+:global([data-theme="dark"]) .pildora.guardar.activo {
+  color: var(--color-support-yellow);
+}
+
+@keyframes latidoGuardado {
+  0% {
+    transform: scale(0.85);
+  }
+  55% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .icono {
+    transition: none;
+    animation: none;
+  }
+}

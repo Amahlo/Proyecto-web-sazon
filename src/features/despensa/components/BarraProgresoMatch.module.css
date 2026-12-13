@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.track {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: 999px;
+  background-color: var(--color-surface-muted, var(--color-surface-secondary, var(--color-border)));
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-primary);
+  transition: width 0.25s ease;
+}
+
+.step0 { width: 0%; }
+.step5 { width: 5%; }
+.step10 { width: 10%; }
+.step15 { width: 15%; }
+.step20 { width: 20%; }
+.step25 { width: 25%; }
+.step30 { width: 30%; }
+.step35 { width: 35%; }
+.step40 { width: 40%; }
+.step45 { width: 45%; }
+.step50 { width: 50%; }
+.step55 { width: 55%; }
+.step60 { width: 60%; }
+.step65 { width: 65%; }
+.step70 { width: 70%; }
+.step75 { width: 75%; }
+.step80 { width: 80%; }
+.step85 { width: 85%; }
+.step90 { width: 90%; }
+.step95 { width: 95%; }
+.step100 { width: 100%; }

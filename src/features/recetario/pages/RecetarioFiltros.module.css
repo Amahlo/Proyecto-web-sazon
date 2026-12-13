@@ -1,0 +1,112 @@
+.filtrosPanel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background-color: #fbfaf5;
+  border: 1px solid #e2decb;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(40, 109, 42, 0.06);
+  font-family: inherit;
+}
+
+.filtrosControles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.filtroGrupo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.filtroEtiqueta {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f2922;
+}
+
+.filtroSelect {
+  appearance: none;
+  background-color: #286d2a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.48rem 2.1rem 0.48rem 1rem;
+  border: 1px solid #286d2a;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%),
+    linear-gradient(135deg, #ffffff 50%, transparent 50%);
+  background-position: calc(100% - 15px) calc(50% - 2px), calc(100% - 10px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.filtroSelect:hover {
+  background-color: #215b23;
+  border-color: #215b23;
+  transform: translateY(-1px);
+}
+
+.filtroSelect:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(40, 109, 42, 0.25);
+}
+
+.filtroSelect option {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #1f2922;
+}
+
+.filtrosResumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contadorResultados {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #286d2a;
+  background-color: #eaf3ea;
+  border: 1px solid #c9dec9;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+}
+
+.botonLimpiar {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #286d2a;
+  border: 1px solid #286d2a;
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.botonLimpiar:hover {
+  background-color: #215b23;
+  transform: translateY(-1px);
+}
+
+.botonLimpiar:active {
+  transform: translateY(0);
+}
