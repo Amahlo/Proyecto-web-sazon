@@ -117,8 +117,9 @@ function AuthLayout() {
           </Link>
         </div>
 
-        <label className={styles.searchWrap}>
+        <label className={styles.searchWrap} htmlFor="buscador-global-sazon">
           <input
+            id="buscador-global-sazon"
             type="search"
             placeholder="Buscar recetas, productos Nutresa, módulos..."
             className={styles.searchInput}
