@@ -87,6 +87,11 @@ function AuthLayout() {
     const first = segments[0]
     return breadcrumbMap[first] || { label: 'Catálogo Nutresa', icon: '▣' }
   }, [location.pathname])
+  const profileFirstName = useMemo(() => {
+    const rawName = (user?.name || '').trim()
+    if (!rawName) return 'Mi perfil'
+    return rawName.split(/\s+/)[0]
+  }, [user?.name])
 
   const isSidebarOpen = openSidebarPath === location.pathname
   const isSidebarVisible = isSidebarOpen || (isDesktop && isPinned)
@@ -135,7 +140,7 @@ function AuthLayout() {
           </button>
           {isAuthenticated ? (
             <button type="button" className={styles.profileButton}>
-              {user?.name || 'Mi perfil'}
+              {profileFirstName}
             </button>
           ) : (
             <button type="button" className={styles.loginButton} onClick={() => navigate('/login')}>
