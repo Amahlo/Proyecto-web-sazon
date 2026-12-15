@@ -34,6 +34,7 @@ export function useConfiguracionNutricional() {
     setMensaje('')
     try {
       await configuracionNutricionalService.guardarConfiguracion(nuevaConfiguracion)
+      setConfiguracion(nuevaConfiguracion)
       setMensaje('Configuración nutricional guardada.')
     } catch {
       setMensaje('No se pudo guardar la configuración. Inténtalo de nuevo.')
