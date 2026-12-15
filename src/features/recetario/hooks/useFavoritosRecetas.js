@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '@/core/context/useAuth'
+import { mostrarAviso } from '@/features/comunidad/utils/avisos'
 import { favoritosRecetaService } from '@/features/recetario/services/favoritosRecetaService'
+
+const nombreDe = (receta) => {
+  const nombre = receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre
+  return nombre ? `«${nombre}»` : 'La receta'
+}
 
 export function useFavoritosRecetas() {
   const { isAuthenticated, user } = useAuth()
@@ -93,6 +99,11 @@ export function useFavoritosRecetas() {
         sincronizarApi: isAuthenticated,
       })
       setFavoritas(resultado.lista)
+      mostrarAviso(
+        resultado.activa
+          ? `${nombreDe(receta)} se agregó a tus favoritas.`
+          : `${nombreDe(receta)} se quitó de tus favoritas.`,
+      )
       return resultado
     },
     [isAuthenticated, user],
@@ -105,6 +116,11 @@ export function useFavoritosRecetas() {
         sincronizarApi: isAuthenticated,
       })
       setGuardadas(resultado.lista)
+      mostrarAviso(
+        resultado.activa
+          ? `${nombreDe(receta)} se guardó en tu colección.`
+          : `${nombreDe(receta)} se quitó de tu colección.`,
+      )
       return resultado
     },
     [isAuthenticated, user],

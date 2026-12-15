@@ -8,7 +8,8 @@ import PresentacionEditarForm from '@/features/catalogo/components/PresentacionE
 import { usePresentaciones } from '@/features/catalogo/hooks/usePresentaciones'
 import ProductCard from '@/features/catalogo/components/ProductCard'
 import ProductForm from '@/features/catalogo/components/ProductForm'
-import VentanaCatalogo from '@/features/catalogo/components/VentanaCatalogo'
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario'
+import { mostrarAviso } from '@/features/comunidad/utils/avisos'
 import { useCatalogo } from '@/features/catalogo/hooks/useCatalogo'
 import { productoTienePresentacion } from '@/features/catalogo/utils/coincidePresentacion'
 import CategoriaList from '@/features/catalogo/components/CategoriaList'
@@ -63,8 +64,16 @@ function CatalogoPage() {
     setProductoEditando(null)
   }
 
+  const handleAgregarProducto = async (datosProducto) => {
+    const creado = await agregarProducto(datosProducto)
+    mostrarAviso(`«${creado?.nombre ?? datosProducto.nombre}» se agregó al catálogo.`)
+    return creado
+  }
+
   const handleEliminarProducto = async (id) => {
+    const eliminado = productos.find((item) => String(item.id) === String(id))
     await borrarProducto(id)
+    mostrarAviso(eliminado?.nombre ? `«${eliminado.nombre}» se eliminó del catálogo.` : 'El producto se eliminó del catálogo.')
     if (productoEditando && String(productoEditando.id) === String(id)) {
       setProductoEditando(null)
     }
@@ -346,7 +355,7 @@ function CatalogoPage() {
       <ProductForm
         marcas={marcas}
         categorias={categorias}
-        onCrearProducto={agregarProducto}
+        onCrearProducto={handleAgregarProducto}
         productoAEditar={productoEditando}
         onActualizarProducto={editarProducto}
         onCancelarEdicion={cerrarFormProducto}
@@ -354,9 +363,9 @@ function CatalogoPage() {
       />
 
       {mostrarFormPresentacion ? (
-        <VentanaCatalogo etiqueta="Registrar nueva presentación" onCerrar={() => setMostrarFormPresentacion(false)}>
+        <VentanaFormulario etiqueta="Registrar nueva presentación" onCerrar={() => setMostrarFormPresentacion(false)}>
           <PresentacionForm onCrearPresentacion={registrarPresentacion} />
-        </VentanaCatalogo>
+        </VentanaFormulario>
       ) : null}
 
       {isLoading ? (

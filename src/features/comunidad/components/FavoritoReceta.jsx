@@ -2,8 +2,8 @@ import BotonFavorito from '@/features/comunidad/components/BotonFavorito'
 import { useFavorito } from '@/features/comunidad/hooks/useFavorito'
 import styles from './FavoritoReceta.module.css'
 
-function FavoritoReceta({ idReceta, compacto = false }) {
-  const { esFavorito, alternar, pendiente, error } = useFavorito(idReceta)
+function FavoritoReceta({ idReceta, nombre, compacto = false }) {
+  const { esFavorito, alternar, pendiente, error } = useFavorito(idReceta, nombre)
 
   return (
     <div className={styles.contenedor}>

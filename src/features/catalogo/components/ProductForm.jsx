@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import VentanaCatalogo from '@/features/catalogo/components/VentanaCatalogo'
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario'
 import styles from './ProductForm.module.css'
 
 const ESTADO_INICIAL = {
@@ -177,7 +177,7 @@ function ProductForm({
   if (!abierto) return null
 
   return (
-    <VentanaCatalogo
+    <VentanaFormulario
       etiqueta={esModoEdicion ? 'Editar producto' : 'Registrar nuevo producto'}
       onCerrar={handleCerrar}
     >
@@ -357,7 +357,7 @@ function ProductForm({
         </div>
       </form>
     </section>
-    </VentanaCatalogo>
+    </VentanaFormulario>
   )
 }
 

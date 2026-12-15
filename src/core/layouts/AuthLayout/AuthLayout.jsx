@@ -29,6 +29,7 @@ import {
   IconoSol,
   IconoUsuario,
 } from '@/features/comunidad/components/Iconos'
+import AvisoGlobal from '@/features/comunidad/components/AvisoGlobal'
 import CampanaAvisos from '@/features/notificaciones/components/CampanaAvisos'
 import MenuPerfil from '@/features/profile/components/MenuPerfil'
 import styles from './AuthLayout.module.css'
@@ -312,6 +313,8 @@ function AuthLayout() {
       <main className={styles.mainContent}>
         <Outlet />
       </main>
+
+      <AvisoGlobal />
 
       <footer className={styles.footer}>
         <div className={styles.footerContent}>
