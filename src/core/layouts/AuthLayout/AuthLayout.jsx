@@ -11,7 +11,26 @@ import tazaIcon from '@/assets/images/taza.jpeg'
 import zenuLogo from '@/assets/images/zenu.png'
 import { useAuth } from '@/core/context/useAuth'
 import { useSearch } from '@/core/context/useSearch'
+import {
+  IconoBolsa,
+  IconoCalendario,
+  IconoCandado,
+  IconoCanasta,
+  IconoCasa,
+  IconoCerrar,
+  IconoChat,
+  IconoChincheta,
+  IconoHoja,
+  IconoLibro,
+  IconoLuna,
+  IconoLupa,
+  IconoMenu,
+  IconoRegalo,
+  IconoSol,
+  IconoUsuario,
+} from '@/features/comunidad/components/Iconos'
 import CampanaAvisos from '@/features/notificaciones/components/CampanaAvisos'
+import MenuPerfil from '@/features/profile/components/MenuPerfil'
 import styles from './AuthLayout.module.css'
 
 const SIDEBAR_PIN_KEY = 'sazon.sidebar.pinned'
@@ -28,26 +47,26 @@ const brandLogos = [
 ]
 
 const navItems = [
-  { label: 'Mi Perfil', path: '/perfil', private: true, icon: '◉' },
-  { label: 'Catálogo Nutresa', path: '/catalogo', private: false, icon: '▣' },
-  { label: 'Recetario y Contenido', path: '/recetario', private: false, icon: '☰' },
-  { label: 'Despensa Virtual', path: '/despensa', private: true, icon: '▤' },
-  { label: 'Nutrición y Perfiles', path: '/nutricion', private: true, icon: '⚕' },
-  { label: 'Planificador y Lista', path: '/planificacion', private: true, icon: '✓' },
-  { label: 'Comunidad y Reseñas', path: '/comunidad', private: true, icon: '◎' },
-  { label: 'Campañas y Puntos', path: '/mercadeo', private: true, icon: '◈' },
+  { label: 'Mi Perfil', path: '/perfil', private: true, Icon: IconoUsuario },
+  { label: 'Catálogo Nutresa', path: '/catalogo', private: false, Icon: IconoBolsa },
+  { label: 'Recetario y Contenido', path: '/recetario', private: false, Icon: IconoLibro },
+  { label: 'Despensa Virtual', path: '/despensa', private: true, Icon: IconoCanasta },
+  { label: 'Nutrición y Perfiles', path: '/nutricion', private: true, Icon: IconoHoja },
+  { label: 'Planificador y Lista', path: '/planificacion', private: true, Icon: IconoCalendario },
+  { label: 'Comunidad y Reseñas', path: '/comunidad', private: true, Icon: IconoChat },
+  { label: 'Campañas y Puntos', path: '/mercadeo', private: true, Icon: IconoRegalo },
 ]
 
 const breadcrumbMap = {
-  perfil: { label: 'Mi Perfil', icon: '◉' },
-  catalogo: { label: 'Catálogo Nutresa', icon: '▣' },
-  recetario: { label: 'Recetario y Contenido', icon: '☰' },
-  recetas: { label: 'Recetario y Contenido', icon: '☰' },
-  despensa: { label: 'Despensa Virtual', icon: '▤' },
-  nutricion: { label: 'Nutrición y Perfiles', icon: '⚕' },
-  planificacion: { label: 'Planificador y Lista', icon: '✓' },
-  comunidad: { label: 'Comunidad y Reseñas', icon: '◎' },
-  mercadeo: { label: 'Campañas y Puntos', icon: '◈' },
+  perfil: { label: 'Mi Perfil', Icon: IconoUsuario },
+  catalogo: { label: 'Catálogo Nutresa', Icon: IconoBolsa },
+  recetario: { label: 'Recetario y Contenido', Icon: IconoLibro },
+  recetas: { label: 'Recetario y Contenido', Icon: IconoLibro },
+  despensa: { label: 'Despensa Virtual', Icon: IconoCanasta },
+  nutricion: { label: 'Nutrición y Perfiles', Icon: IconoHoja },
+  planificacion: { label: 'Planificador y Lista', Icon: IconoCalendario },
+  comunidad: { label: 'Comunidad y Reseñas', Icon: IconoChat },
+  mercadeo: { label: 'Campañas y Puntos', Icon: IconoRegalo },
 }
 
 function AuthLayout() {
@@ -86,13 +105,10 @@ function AuthLayout() {
   const activeModule = useMemo(() => {
     const segments = location.pathname.split('/').filter(Boolean)
     const first = segments[0]
-    return breadcrumbMap[first] || { label: 'Catálogo Nutresa', icon: '▣' }
+    return breadcrumbMap[first] || breadcrumbMap.catalogo
   }, [location.pathname])
-  const profileFirstName = useMemo(() => {
-    const rawName = (user?.name || '').trim()
-    if (!rawName) return 'Mi perfil'
-    return rawName.split(/\s+/)[0]
-  }, [user?.name])
+  const ActiveIcon = activeModule.Icon
+  const userName = (user?.name || user?.nombre || '').trim()
 
   const isSidebarOpen = openSidebarPath === location.pathname
   const isSidebarVisible = isSidebarOpen || (isDesktop && isPinned)
@@ -111,8 +127,14 @@ function AuthLayout() {
     <div className={`${styles.shell} ${isDesktop && isPinned ? styles.shellPinned : ''}`}>
       <header className={styles.topBar}>
         <div className={styles.topLeft}>
-          <button type="button" className={styles.menuButton} onClick={toggleSidebar}>
-            <span className={styles.menuIcon}>☰</span>
+          <button
+            type="button"
+            className={styles.menuButton}
+            onClick={toggleSidebar}
+            aria-label="Abrir menú de módulos"
+            aria-expanded={isSidebarVisible}
+          >
+            <IconoMenu tamano={18} />
             <span className={styles.menuText}>Menú</span>
           </button>
 
@@ -125,10 +147,14 @@ function AuthLayout() {
         </div>
 
         <label className={styles.searchWrap} htmlFor="buscador-global-sazon">
+          <span className={styles.searchIcon} aria-hidden>
+            <IconoLupa tamano={16} />
+          </span>
           <input
             id="buscador-global-sazon"
             type="search"
             placeholder="Buscar recetas, productos Nutresa, módulos..."
+            aria-label="Buscar en Sa·zón"
             className={styles.searchInput}
             value={terminoBusqueda}
             onChange={(e) => setTerminoBusqueda(e.target.value)}
@@ -138,87 +164,122 @@ function AuthLayout() {
         <div className={styles.topRight}>
           <CampanaAvisos autenticado={isAuthenticated} />
           {isAuthenticated ? (
-            <button type="button" className={styles.profileButton}>
-              {profileFirstName}
-            </button>
+            <MenuPerfil />
           ) : (
             <button type="button" className={styles.loginButton} onClick={() => navigate('/login')}>
-              <span className={styles.loginMobile}>Iniciar</span>
-              <span className={styles.loginDesktop}>Iniciar Sesión</span>
+              <IconoUsuario tamano={16} />
+              <span className={styles.loginMobile}>Entrar</span>
+              <span className={styles.loginDesktop}>Iniciar sesión</span>
             </button>
           )}
         </div>
       </header>
 
-      <div className={styles.breadcrumbBar}>
+      <nav className={styles.breadcrumbBar} aria-label="Ruta de navegación">
         <Link to="/catalogo" className={styles.breadcrumbHome}>
-          <span aria-hidden className={styles.breadcrumbIcon}>
-            ⌂
-          </span>
+          <IconoCasa tamano={15} />
           <span>Inicio</span>
         </Link>
         <span className={styles.breadcrumbSeparator} aria-hidden>
-          &gt;
+          /
         </span>
-        <span className={styles.breadcrumbCurrent}>
-          <span aria-hidden className={styles.breadcrumbIcon}>
-            {activeModule.icon}
-          </span>
+        <span className={styles.breadcrumbCurrent} aria-current="page">
+          <ActiveIcon tamano={15} />
           <strong>{activeModule.label}</strong>
         </span>
-      </div>
+      </nav>
 
-      <aside className={`${styles.sidebar} ${isSidebarVisible ? styles.sidebarOpen : ''}`} aria-hidden={!isSidebarVisible}>
+      <aside
+        className={`${styles.sidebar} ${isSidebarVisible ? styles.sidebarOpen : ''}`}
+        aria-hidden={!isSidebarVisible}
+        inert={!isSidebarVisible}
+      >
+        <span className={styles.sidebarGlow} aria-hidden />
         <div className={styles.sidebarHeader}>
-          <div className={styles.sidebarBrand}>
-            <div className={styles.brandText}>
-              <strong>Sa·zón</strong>
-              <small>ECOSISTEMA NUTRESA</small>
-            </div>
-          </div>
+          <Link to="/catalogo" className={styles.sidebarBrand} onClick={() => !isPinned && closeSidebar()}>
+            <span className={styles.brandBadge} aria-hidden>
+              <img src={tazaIcon} alt="" />
+            </span>
+            <strong className={styles.brandText}>Sa·zón</strong>
+          </Link>
 
           <div className={styles.sidebarActions}>
             <button
               type="button"
-              className={styles.pinButton}
-              title="Fijar barra lateral"
-              aria-label="Fijar barra lateral"
+              className={`${styles.sidebarIconButton} ${isPinned ? styles.sidebarIconButtonActive : ''}`}
+              title={isPinned ? 'Soltar barra lateral' : 'Fijar barra lateral'}
+              aria-label={isPinned ? 'Soltar barra lateral' : 'Fijar barra lateral'}
+              aria-pressed={isPinned}
               onClick={togglePin}
             >
-              {isPinned ? '📍' : '📌'}
+              <IconoChincheta tamano={16} />
             </button>
-            <button type="button" onClick={closeSidebar} className={styles.closeButton} aria-label="Cerrar menú">
-              X
+            <button
+              type="button"
+              onClick={closeSidebar}
+              className={styles.sidebarIconButton}
+              aria-label="Cerrar menú"
+            >
+              <IconoCerrar tamano={16} />
             </button>
           </div>
         </div>
 
-        <p className={styles.modulesCaption}>MÓDULOS DEL SISTEMA</p>
-
-        <nav className={styles.nav}>
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${item.private && !isAuthenticated ? styles.navLinkLocked : ''
-                }`
-              }
-              onClick={(event) => {
-                if (item.private && !isAuthenticated) {
-                  event.preventDefault()
-                  navigate('/login', { state: { from: item.path } })
+        <nav className={styles.nav} aria-label="Módulos de Sa·zón">
+          {navItems.map(({ Icon, ...item }) => {
+            const bloqueado = item.private && !isAuthenticated
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''} ${bloqueado ? styles.navLinkLocked : ''}`
                 }
-                if (!isPinned) closeSidebar()
-              }}
-            >
-              <span aria-hidden className={styles.navIcon}>{item.icon}</span>
-              <span className={styles.navLabel}>{item.label}</span>
-            </NavLink>
-          ))}
+                onClick={(event) => {
+                  if (bloqueado) {
+                    event.preventDefault()
+                    navigate('/login', { state: { from: item.path } })
+                  }
+                  if (!isPinned) closeSidebar()
+                }}
+              >
+                <span aria-hidden className={styles.navIcon}>
+                  <Icon tamano={18} />
+                </span>
+                <span className={styles.navLabel}>{item.label}</span>
+                {bloqueado && (
+                  <span className={styles.navLock} title="Requiere iniciar sesión">
+                    <IconoCandado tamano={14} titulo="Requiere iniciar sesión" />
+                  </span>
+                )}
+              </NavLink>
+            )
+          })}
         </nav>
 
         <div className={styles.sidebarFooter}>
+          {isAuthenticated ? (
+            <Link to="/perfil" className={styles.userCard} onClick={() => !isPinned && closeSidebar()}>
+              <span className={styles.userAvatar} aria-hidden>
+                <IconoUsuario tamano={18} />
+              </span>
+              <span className={styles.userText}>
+                <strong>{userName || 'Mi perfil'}</strong>
+                <small>Ver mi perfil</small>
+              </span>
+            </Link>
+          ) : (
+            <Link to="/login" className={styles.userCard} onClick={() => !isPinned && closeSidebar()}>
+              <span className={styles.userAvatar} aria-hidden>
+                <IconoUsuario tamano={18} />
+              </span>
+              <span className={styles.userText}>
+                <strong>Invitado</strong>
+                <small>Inicia sesión para ver todo</small>
+              </span>
+            </Link>
+          )}
+
           <div className={styles.themePill} role="group" aria-label="Selector de tema">
             <button
               type="button"
@@ -228,7 +289,7 @@ function AuthLayout() {
               }}
               aria-pressed={theme === 'light'}
             >
-              ☀ Día
+              <IconoSol tamano={15} /> Día
             </button>
             <button
               type="button"
@@ -238,7 +299,7 @@ function AuthLayout() {
               }}
               aria-pressed={theme === 'dark'}
             >
-              🌙 Noche
+              <IconoLuna tamano={15} /> Noche
             </button>
           </div>
         </div>
