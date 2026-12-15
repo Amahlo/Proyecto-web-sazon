@@ -7,6 +7,9 @@ export default function PerfilAlimentario() {
   return (
     <section className={styles.perfil} aria-labelledby="titulo-perfil-alimentario">
       <h2 id="titulo-perfil-alimentario">Mis preferencias alimentarias</h2>
+      <p className={styles.ayuda}>
+        Activa o desactiva una preferencia y las recetas de abajo se actualizan al instante.
+      </p>
 
       {cargando && <p role="status">Cargando preferencias…</p>}
       {error && <p role="alert">{error}</p>}

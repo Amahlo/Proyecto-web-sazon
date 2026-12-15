@@ -16,7 +16,7 @@ export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
           setCupon(data)
         }
       } catch {
-        // Si no hay cupón activo o falla la consulta inicial, no mostramos nada
+        if (activo) setCupon(null)
       } finally {
         if (activo) setCargando(false)
       }
@@ -28,7 +28,6 @@ export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
     }
   }, [])
 
-  // No mostrar nada mientras carga inicialmente ni cuando no hay cupón aplicado
   if (cargando && !cuponExterno) {
     return null
   }
@@ -50,7 +49,7 @@ export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
 
   return (
     <article
-      className={`mercadeo-cupon-card ${esValido ? 'mercadeo-cupon-valido' : 'mercadeo-cupon-invalido'}`}
+      className={`mercadeo-cupon-card ${styles.tarjeta} ${esValido ? 'mercadeo-cupon-valido' : 'mercadeo-cupon-invalido'}`}
     >
       <div className={styles.header}>
         <span className={styles.etiqueta}>Cupón aplicado:</span>

@@ -72,3 +72,123 @@
     grid-column: auto;
   }
 }
+
+.nutricion-semaforo-item {
+  padding: 0.875rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-left-width: 0.3rem;
+  border-radius: 1.1rem;
+}
+
+.nutricion-semaforo-luz {
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 0%, transparent);
+}
+
+.nutricion-semaforo-ok .nutricion-semaforo-luz {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary-light) 22%, transparent);
+}
+
+.nutricion-semaforo-moderado .nutricion-semaforo-luz {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-support-yellow) 30%, transparent);
+}
+
+.nutricion-semaforo-alto .nutricion-semaforo-luz {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-danger) 22%, transparent);
+}
+
+.nutricion-semaforo-detalle span {
+  color: var(--color-text-muted);
+}
+
+.nutricion-semaforo-estado {
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+}
+
+.nutricion-semaforo-ok .nutricion-semaforo-estado {
+  color: var(--color-primary);
+}
+
+.nutricion-semaforo-moderado .nutricion-semaforo-estado {
+  color: var(--color-dark-brown);
+}
+
+.nutricion-semaforo-alto .nutricion-semaforo-estado {
+  color: var(--color-danger);
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-item {
+  border-color: var(--color-header-border);
+  background: color-mix(in srgb, var(--color-bg-secondary) 85%, black);
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-ok {
+  border-left-color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-moderado {
+  border-left-color: var(--color-support-yellow);
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-alto {
+  border-left-color: var(--color-danger);
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-alto .nutricion-semaforo-estado {
+  color: #ffb4a8;
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-ok .nutricion-semaforo-estado {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .nutricion-semaforo-moderado .nutricion-semaforo-estado {
+  color: var(--color-support-yellow);
+}
+
+.oscuro .nutricion-semaforo-item {
+  border-color: color-mix(in srgb, var(--color-sidebar-text) 18%, transparent);
+  background: color-mix(in srgb, var(--color-sidebar-text) 8%, transparent);
+  color: var(--color-sidebar-text);
+}
+
+.oscuro .nutricion-semaforo-ok {
+  border-left-color: var(--color-accent);
+}
+
+.oscuro .nutricion-semaforo-moderado {
+  border-left-color: var(--color-support-yellow);
+}
+
+.oscuro .nutricion-semaforo-alto {
+  border-left-color: #ff8a7a;
+}
+
+.oscuro .nutricion-semaforo-detalle span {
+  color: color-mix(in srgb, var(--color-sidebar-text) 75%, transparent);
+}
+
+.oscuro .nutricion-semaforo-estado {
+  background: color-mix(in srgb, var(--color-sidebar-text) 12%, transparent);
+}
+
+.oscuro .nutricion-semaforo-ok .nutricion-semaforo-estado {
+  color: var(--color-accent);
+}
+
+.oscuro .nutricion-semaforo-moderado .nutricion-semaforo-estado {
+  color: var(--color-support-yellow);
+}
+
+.oscuro .nutricion-semaforo-alto .nutricion-semaforo-estado {
+  color: #ffb4a8;
+}
+
+@media (min-width: 768px) {
+  .nutricion-semaforo-estado {
+    justify-self: end;
+  }
+}
