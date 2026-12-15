@@ -11,9 +11,14 @@ function leerCampanasGuardadas() {
 }
 
 function completarConSemilla(guardadas) {
+  const semillaPorId = new Map(CAMPANAS_SEMILLA.map((campana) => [campana.id, campana]))
   const idsGuardados = new Set(guardadas.map((campana) => campana.id))
+  const completas = guardadas.map((campana) => ({
+    ...campana,
+    imagen: campana.imagen ?? semillaPorId.get(campana.id)?.imagen,
+  }))
   const faltantes = CAMPANAS_SEMILLA.filter((campana) => !idsGuardados.has(campana.id))
-  return [...guardadas, ...faltantes]
+  return [...completas, ...faltantes]
 }
 
 function obtenerCampanas() {
