@@ -2,7 +2,10 @@
   display: grid;
   gap: var(--space-lg);
   width: 100%;
+  max-width: 80rem;
   min-width: 0;
+  margin: 0 auto;
+  padding-bottom: var(--space-xl);
 }
 
 .headerActions {
