@@ -11,6 +11,7 @@ import tazaIcon from '@/assets/images/taza.jpeg'
 import zenuLogo from '@/assets/images/zenu.png'
 import { useAuth } from '@/core/context/useAuth'
 import { useSearch } from '@/core/context/useSearch'
+import CampanaAvisos from '@/features/notificaciones/components/CampanaAvisos'
 import styles from './AuthLayout.module.css'
 
 const SIDEBAR_PIN_KEY = 'sazon.sidebar.pinned'
@@ -135,9 +136,7 @@ function AuthLayout() {
         </label>
 
         <div className={styles.topRight}>
-          <button type="button" className={styles.iconButton} aria-label="Notificaciones">
-            🔔
-          </button>
+          <CampanaAvisos autenticado={isAuthenticated} />
           {isAuthenticated ? (
             <button type="button" className={styles.profileButton}>
               {profileFirstName}
