@@ -5,11 +5,18 @@ export const profileMock = {
   phone: '+57 310 555 9214',
   city: 'Medellín',
   role: 'Cliente Premium',
+  genero: 'femenino',
   memberSince: '2024-03-10',
   goals: [
     'Comer más balanceado entre semana',
     'Ahorrar tiempo al planear almuerzos',
     'Reducir desperdicio de despensa',
+    'Cocinar en casa al menos 4 veces por semana',
+    'Tomar 8 vasos de agua al día',
+    'Probar una receta nueva cada semana',
+    'Incluir más verduras en la cena',
+    'Preparar loncheras saludables',
+    'Reducir el consumo de azúcar añadida',
   ],
   dietaryPreferences: ['Sin lactosa', 'Bajo en sodio', 'Alto en proteína'],
   stats: {
