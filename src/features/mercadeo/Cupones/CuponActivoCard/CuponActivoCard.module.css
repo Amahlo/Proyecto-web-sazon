@@ -35,3 +35,19 @@
 .errorTexto {
   font-weight: 700;
 }
+
+.tarjeta {
+  border-radius: 1.5rem;
+}
+
+.etiqueta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.codigo {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
