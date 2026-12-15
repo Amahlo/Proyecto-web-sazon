@@ -7,7 +7,7 @@ import styles from './TarjetaReceta.module.css'
 
 function TarjetaReceta({ receta, resumen, puesto }) {
   const inclinacion = useInclinacion3D()
-  const ruta = `/comunidad/recetas/${receta.id}`
+  const ruta = receta.ruta ?? `/comunidad/recetas/${receta.id}`
 
   return (
     <article className={styles['comunidad-receta-card']} aria-label={receta.nombre} {...inclinacion}>
@@ -26,10 +26,12 @@ function TarjetaReceta({ receta, resumen, puesto }) {
             <IconoReloj tamano={13} />
             {receta.tiempo}
           </span>
-          <span className={styles.dato}>
-            <IconoPersonas tamano={13} />
-            {receta.porciones} porc.
-          </span>
+          {receta.porciones && (
+            <span className={styles.dato}>
+              <IconoPersonas tamano={13} />
+              {receta.porciones} porc.
+            </span>
+          )}
           {resumen && (
             <span className={styles.nota} aria-label={`Promedio ${resumen.promedio.toFixed(1)} de 5`}>
               ★ {resumen.promedio.toFixed(1)}

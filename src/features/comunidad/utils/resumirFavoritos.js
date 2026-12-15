@@ -8,7 +8,10 @@ export const resumirFavoritos = (lista = [], limiteRapidas = 30) => {
 
   return {
     guardadas: lista.length,
-    rapidas: lista.filter(({ receta }) => minutosDe(receta.tiempo) <= limiteRapidas).length,
+    rapidas: lista.filter(({ receta }) => {
+      const minutos = minutosDe(receta.tiempo)
+      return minutos > 0 && minutos <= limiteRapidas
+    }).length,
     promedio: Number(promedio.toFixed(1)),
   }
 }

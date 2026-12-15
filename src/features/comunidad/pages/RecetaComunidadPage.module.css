@@ -1,8 +1,47 @@
+.barraDatos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: calc(var(--space-lg) * -0.5);
+}
+
 .volver {
   width: fit-content;
-  margin-top: calc(var(--space-lg) * -1);
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
   font-size: var(--text-sm);
   font-weight: 700;
+  text-decoration: none;
+}
+
+.pastillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--color-hero-bg);
+  color: var(--color-sidebar-text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pastilla svg {
+  color: var(--color-accent);
 }
 
 .acciones {
