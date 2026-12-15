@@ -22,3 +22,37 @@
   font-size: var(--text-xl);
   line-height: 1;
 }
+
+.nutricion-aviso-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-support-yellow) 70%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-support-yellow) 18%, var(--color-surface));
+  line-height: 1.5;
+}
+
+.nutricion-aviso-icono {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  font-size: var(--text-base);
+}
+
+:global([data-theme='dark']) .nutricion-aviso-card {
+  border-color: color-mix(in srgb, var(--color-support-yellow) 45%, transparent);
+  background: color-mix(in srgb, var(--color-support-yellow) 10%, var(--color-surface));
+}
+
+.oscuro .nutricion-aviso-card {
+  border-color: color-mix(in srgb, var(--color-support-yellow) 55%, transparent);
+  background: color-mix(in srgb, var(--color-support-yellow) 14%, transparent);
+  color: var(--color-sidebar-text);
+}
+
+.oscuro .nutricion-aviso-icono {
+  background: color-mix(in srgb, var(--color-support-yellow) 25%, transparent);
+  color: var(--color-support-yellow);
+}

@@ -1,13 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useMontado } from '@/features/comunidad/hooks/useMontado'
-import { buscarReceta } from '@/features/comunidad/services/comunidad'
+import { RESENAS_COMUNIDAD, buscarReceta } from '@/features/comunidad/services/comunidad'
 import { comunidadService, nombreDeUsuario } from '@/features/comunidad/services/comunidadService'
+import { mostrarAviso } from '@/features/comunidad/utils/avisos'
 
-const enriquecer = (reporte) => ({
-  ...reporte,
-  nombreReceta: buscarReceta(reporte.idReceta)?.nombre ?? '—',
-  nombreUsuario: nombreDeUsuario(reporte.idUsuario),
-})
+const comentarioReportado = (reporte) => {
+  if (reporte.tipo !== 'comentario') return null
+  const resena = RESENAS_COMUNIDAD.find((item) => item.id === Number(reporte.idContenido))
+  return resena ? { texto: resena.comentario, autor: nombreDeUsuario(resena.idUsuario) } : null
+}
+
+const enriquecer = (reporte) => {
+  const receta = buscarReceta(reporte.idReceta)
+  return {
+    ...reporte,
+    nombreReceta: receta?.nombre ?? '—',
+    imagenReceta: receta?.imagen ?? '',
+    nombreUsuario: nombreDeUsuario(reporte.idUsuario),
+    comentario: comentarioReportado(reporte),
+  }
+}
+
+const MENSAJES_ESTADO = {
+  aprobado: (id) => `Reporte #${id} aprobado: el contenido se mantiene.`,
+  bloqueado: (id) => `Reporte #${id} bloqueado: el contenido se ocultó.`,
+}
 
 export function useReportes() {
   const [reportes, setReportes] = useState([])
@@ -40,6 +57,7 @@ export function useReportes() {
     try {
       const actualizado = await comunidadService.actualizarEstadoReporte(idReporte, estado)
       setReportes((actuales) => actuales.map((reporte) => (reporte.id === actualizado.id ? actualizado : reporte)))
+      mostrarAviso(MENSAJES_ESTADO[estado]?.(idReporte) ?? `Reporte #${idReporte} actualizado.`)
     } catch {
       setError('No pudimos actualizar el reporte.')
     } finally {

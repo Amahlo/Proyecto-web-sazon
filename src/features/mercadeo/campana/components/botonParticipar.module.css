@@ -1,44 +1,37 @@
 .boton {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: var(--space-sm) var(--space-lg);
-    border: 2px solid transparent;
-    border-radius: var(--radius-full);
-    background: var(--color-support-orange);
-    color: var(--color-dark-brown);
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-        transform var(--transition-fast),
-        box-shadow var(--transition-fast),
-        background var(--transition-fast);
+  min-height: 2.5rem;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-text) 70%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--color-sidebar-text);
+  color: var(--color-hero-bg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .boton:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .boton:disabled {
-    cursor: not-allowed;
+  cursor: not-allowed;
 }
 
 .cargando {
-    opacity: 0.7;
-    cursor: progress;
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .participando {
-    background: var(--color-surface);
-    border-color: var(--color-accent);
-    color: var(--color-green-night);
-}
-
-@media (min-width: 768px) {
-    .boton {
-        width: auto;
-    }
+  border-color: var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
 }

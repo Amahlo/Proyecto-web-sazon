@@ -1,33 +1,23 @@
 
-import { useMemo, useState } from 'react'
-
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
+import { IconoCarpeta, IconoCerrar } from '@/features/comunidad/components/Iconos'
 import PresentacionesTabla from '@/features/catalogo/components/PresentacionesTabla'
-
-// ===== G1-PRE · Presentaciones · inicio (imports) =====
 import PresentacionForm from '@/features/catalogo/components/PresentacionForm'
 import PresentacionEditarForm from '@/features/catalogo/components/PresentacionEditarForm'
 import { usePresentaciones } from '@/features/catalogo/hooks/usePresentaciones'
-// ===== G1-PRE · Presentaciones · fin (imports) =====
-
 import ProductCard from '@/features/catalogo/components/ProductCard'
-
-// ===== G1-PRO · CRUD Producto · inicio (imports) =====
 import ProductForm from '@/features/catalogo/components/ProductForm'
-import productFormStyles from '@/features/catalogo/components/ProductForm.module.css'
-// ===== G1-PRO · CRUD Producto · fin (imports) =====
-
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario'
+import { mostrarAviso } from '@/features/comunidad/utils/avisos'
 import { useCatalogo } from '@/features/catalogo/hooks/useCatalogo'
-
-// ===== G1-CAT · Categorías · inicio (imports) =====
+import { productoTienePresentacion } from '@/features/catalogo/utils/coincidePresentacion'
 import CategoriaList from '@/features/catalogo/components/CategoriaList'
+import { categoriaDelMaestro } from '@/features/catalogo/utils/categoriasCatalogo'
 import { useCategorias } from '@/features/catalogo/hooks/useCategorias'
-// ===== G1-CAT · Categorías · fin (imports) =====
-
-// ===== G1-MAR · Marca · inicio (imports) =====
 import MarcaFiltro from '@/features/catalogo/components/MarcaFiltro'
 import { useMarcas } from '@/features/catalogo/hooks/useMarcas'
-// ===== G1-MAR · Marca · fin (imports) =====
-
 import styles from './CatalogoPage.module.css'
 import { useSearch } from '@/core/context/useSearch'
 
@@ -54,7 +44,6 @@ const obtenerTextoPresentacion = (item) => {
 }
 
 function CatalogoPage() {
-  // ===== G1-PRO · CRUD Producto · inicio (estado) =====
   const {
     productos = [],
     isLoading,
@@ -66,23 +55,35 @@ function CatalogoPage() {
 
   const [productoEditando, setProductoEditando] = useState(null)
 
+  const [formProductoAbierto, setFormProductoAbierto] = useState(false)
+
   const handleSeleccionarParaEditar = (producto) => {
     setProductoEditando(producto)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const cerrarFormProducto = () => {
+    setFormProductoAbierto(false)
+    setProductoEditando(null)
+  }
+
+  const handleAgregarProducto = async (datosProducto) => {
+    const creado = await agregarProducto(datosProducto)
+    mostrarAviso(`«${creado?.nombre ?? datosProducto.nombre}» se agregó al catálogo.`)
+    return creado
   }
 
   const handleEliminarProducto = async (id) => {
+    const eliminado = productos.find((item) => String(item.id) === String(id))
     await borrarProducto(id)
+    mostrarAviso(eliminado?.nombre ? `«${eliminado.nombre}» se eliminó del catálogo.` : 'El producto se eliminó del catálogo.')
     if (productoEditando && String(productoEditando.id) === String(id)) {
       setProductoEditando(null)
     }
   }
-  // ===== G1-PRO · CRUD Producto · fin (estado) =====
 
   const { terminoBusqueda = '', limpiarBusqueda } = useSearch()
   const termino = normalizarTexto(terminoBusqueda)
 
-  // ===== G1-CAT · Categorías · inicio (estado) =====
   const {
     categorias,
     isLoading: isLoadingCategorias,
@@ -98,6 +99,20 @@ function CatalogoPage() {
     limpiarDetalle: limpiarDetalleCategoria,
   } = useCategorias()
 
+  const [parametros] = useSearchParams()
+  const slugCategoria = parametros.get('categoria')
+  const slugAplicado = useRef(null)
+
+  useEffect(() => {
+    if (!slugCategoria || slugAplicado.current === slugCategoria) return
+    const categoria = categoriaDelMaestro(slugCategoria, categorias)
+    if (!categoria) return
+    slugAplicado.current = slugCategoria
+    if (Number(categoriaSeleccionadaId) !== Number(categoria.idCategoria)) {
+      consultarCategoriaPorId(categoria.idCategoria)
+    }
+  }, [slugCategoria, categorias, categoriaSeleccionadaId, consultarCategoriaPorId])
+
   const siguienteIdCategoria =
     (categorias || []).reduce((max, c) => Math.max(max, Number(c.idCategoria) || 0), 0) + 1
 
@@ -106,9 +121,7 @@ function CatalogoPage() {
     (categorias || []).find(
       (c) => Number(c.idCategoria) === Number(categoriaSeleccionadaId),
     )
-  // ===== G1-CAT · Categorías · fin (estado) =====
 
-  // ===== G1-MAR · Marca · inicio (estado) =====
   const {
     marcas,
     cargandoMarcas,
@@ -136,9 +149,7 @@ function CatalogoPage() {
             normalizarTexto(marcaActual?.nombreMarca)
           )
         })
-  // ===== G1-MAR · Marca · fin (estado) =====
 
-  // ===== G1-PRE · Presentaciones · inicio (estado) =====
   const {
     presentaciones,
     isLoading: isLoadingPresentaciones,
@@ -151,9 +162,7 @@ function CatalogoPage() {
 
   const [presentacionEditando, setPresentacionEditando] = useState(null)
   const [mostrarFormPresentacion, setMostrarFormPresentacion] = useState(false)
-  // ===== G1-PRE · Presentaciones · fin (estado) =====
 
-  // ===== G1-BUS · Buscador, Filtros Combinados y Paginación (HU 5.1 / 5.2 / 5.3) · inicio =====
   const [presentacionSeleccionada, setPresentacionSeleccionada] = useState('')
 
   const obtenerOpcionesPresentaciones = () => {
@@ -224,7 +233,14 @@ function CatalogoPage() {
 
         const presEnNombre = normalizarTexto(producto.nombre).includes(presNorm)
 
-        return presSimple || presEnArray || presEnNombre
+        const presEnTabla = productoTienePresentacion(
+          producto,
+          presentaciones,
+          presentacionSeleccionada,
+          obtenerTextoPresentacion,
+        )
+
+        return presSimple || presEnArray || presEnNombre || presEnTabla
       })
 
   const productosFiltrados = productosPorPresentacion.filter((producto) => {
@@ -313,84 +329,61 @@ function CatalogoPage() {
       Boolean(presentacionSeleccionada)) &&
     productosFiltrados.length === 0
   const catalogoVacio = !hayFiltrosActivos && (!productos || productos.length === 0)
-  // ===== G1-BUS · Buscador, Filtros Combinados y Paginación · fin =====
 
-  const botonAgregarPresentacion = (
-    <button
-      type="button"
-      onClick={() => setMostrarFormPresentacion((prev) => !prev)}
-      className={productFormStyles.openBtn}
-      aria-expanded={mostrarFormPresentacion}
-    >
-      {mostrarFormPresentacion ? '✕ Ocultar formulario' : '+ Agregar presentación'}
-    </button>
+  const accionesEncabezado = (
+    <div className={styles.accionesHero}>
+      <button
+        type="button"
+        className={styles.botonHero}
+        onClick={() => setFormProductoAbierto(true)}
+        aria-haspopup="dialog"
+      >
+        + Agregar producto
+      </button>
+      <button
+        type="button"
+        className={styles.botonHero}
+        onClick={() => setMostrarFormPresentacion(true)}
+        aria-haspopup="dialog"
+      >
+        + Agregar presentación
+      </button>
+    </div>
   )
 
   return (
     <section className={styles.module} aria-labelledby="catalogo-titulo">
-      <header className={styles.header}>
-        <h1 id="catalogo-titulo">Catálogo Nutresa</h1>
-        <p className={styles.subtitle}>
-          Explora el portafolio oficial por marca, categoría y disponibilidad.
-        </p>
-      </header>
+      <EncabezadoComunidad
+        etiqueta="Sa·zón · Catálogo"
+        icono={<IconoCarpeta tamano={14} />}
+        titulo={<span id="catalogo-titulo">Catálogo Nutresa</span>}
+        descripcion="Explora el portafolio oficial por marca, categoría y disponibilidad."
+        aside={
+          <PanelDato
+            valor={productos.length}
+            titulo={productos.length === 1 ? 'producto' : 'productos'}
+            detalle="del portafolio Grupo Nutresa"
+          />
+        }
+        accion={accionesEncabezado}
+      />
 
-      {/* 1. Botones de Agregar Producto y Agregar Presentación encima de la vitrina */}
-      {/* ===== G1-PRO · CRUD Producto · inicio (vista) ===== */}
       <ProductForm
         marcas={marcas}
         categorias={categorias}
-        onCrearProducto={agregarProducto}
+        onCrearProducto={handleAgregarProducto}
         productoAEditar={productoEditando}
         onActualizarProducto={editarProducto}
-        onCancelarEdicion={() => setProductoEditando(null)}
-        accionSecundaria={botonAgregarPresentacion}
+        onCancelarEdicion={cerrarFormProducto}
+        abierto={formProductoAbierto || Boolean(productoEditando)}
       />
-      {/* ===== G1-PRO · CRUD Producto · fin (vista) ===== */}
 
       {mostrarFormPresentacion ? (
-        <PresentacionForm onCrearPresentacion={registrarPresentacion} />
+        <VentanaFormulario etiqueta="Registrar nueva presentación" onCerrar={() => setMostrarFormPresentacion(false)}>
+          <PresentacionForm onCrearPresentacion={registrarPresentacion} />
+        </VentanaFormulario>
       ) : null}
 
-      {/* 2. Filtro por Presentación encima de la vitrina */}
-      <form
-        className={`catalogo-filtro-panel ${styles.filtroPanel}`}
-        aria-label="Filtro por presentación del catálogo"
-        onSubmit={(e) => e.preventDefault()}
-      >
-        <div className={styles.filtroControlesRow}>
-          <div className={styles.filtroCampo}>
-            <label htmlFor="filtro-presentacion-select" className={styles.filtroLabel}>
-              Filtrar por presentación
-            </label>
-            <select
-              id="filtro-presentacion-select"
-              className={styles.filtroSelect}
-              value={presentacionSeleccionada}
-              onChange={(e) => setPresentacionSeleccionada(e.target.value)}
-            >
-              <option value="">Todas las presentaciones</option>
-              {opcionesPresentaciones.map((pres) => (
-                <option key={pres} value={pres}>
-                  {pres}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {hayFiltrosActivos ? (
-            <button
-              type="button"
-              className={styles.btnLimpiarFiltros}
-              onClick={limpiarTodosLosFiltros}
-            >
-              Limpiar filtros
-            </button>
-          ) : null}
-        </div>
-      </form>
-
-      {/* 3. Vitrina de Productos y Paginación */}
       {isLoading ? (
         <article className={styles.statusCard} role="status">
           Cargando productos del catálogo...
@@ -407,6 +400,61 @@ function CatalogoPage() {
         <article className={styles.statusCard}>
           No hay productos disponibles en este momento
         </article>
+      ) : null}
+
+      {!isLoading && !error && !catalogoVacio ? (
+        <div className={styles.vitrinaEncabezado}>
+          <div>
+            <p className={styles.vitrinaSobretitulo}>Vitrina</p>
+            <h2 id="catalogo-vitrina-titulo" className={styles.vitrinaTitulo}>
+              Productos Nutresa
+            </h2>
+          </div>
+
+          <div className={styles.vitrinaControles}>
+            <div
+              className={`${styles.pildoraFiltro} ${presentacionSeleccionada ? styles.pildoraFiltroActiva : ''}`}
+            >
+              <label htmlFor="filtro-presentacion-select" className={styles.pildoraEtiqueta}>
+                Presentación:
+              </label>
+              <select
+                id="filtro-presentacion-select"
+                className={styles.pildoraSelect}
+                value={presentacionSeleccionada}
+                onChange={(e) => setPresentacionSeleccionada(e.target.value)}
+              >
+                <option value="">Todas</option>
+                {opcionesPresentaciones.map((pres) => (
+                  <option key={pres} value={pres}>
+                    {pres}
+                  </option>
+                ))}
+              </select>
+              {presentacionSeleccionada ? (
+                <button
+                  type="button"
+                  className={styles.pildoraQuitar}
+                  onClick={() => setPresentacionSeleccionada('')}
+                  aria-label="Quitar filtro de presentación"
+                >
+                  <IconoCerrar tamano={12} />
+                </button>
+              ) : null}
+            </div>
+
+            {hayFiltrosActivos ? (
+              <button type="button" className={styles.btnLimpiarFiltros} onClick={limpiarTodosLosFiltros}>
+                Limpiar filtros
+              </button>
+            ) : null}
+
+            <span className={styles.vitrinaConteo}>
+              {respuestaPaginada.totalElements}{' '}
+              {respuestaPaginada.totalElements === 1 ? 'producto' : 'productos'}
+            </span>
+          </div>
+        </div>
       ) : null}
 
       {!isLoading && !error && sinResultadosPorMarca ? (
@@ -489,9 +537,7 @@ function CatalogoPage() {
         </>
       ) : null}
 
-      {/* 4. Filtros de Marca y Categoría */}
       <div className={styles.filtrosSuperioresGrid}>
-        {/* ===== G1-MAR · Marca · inicio (vista) ===== */}
         <MarcaFiltro
           marcas={marcas}
           marcaSeleccionada={marcaSeleccionada}
@@ -502,9 +548,7 @@ function CatalogoPage() {
           siguienteId={siguienteIdMarca}
           creando={creandoMarca}
         />
-        {/* ===== G1-MAR · Marca · fin (vista) ===== */}
 
-        {/* ===== G1-CAT · Categorías · inicio (vista) ===== */}
         <CategoriaList
           categorias={categorias}
           isLoading={isLoadingCategorias}
@@ -520,11 +564,8 @@ function CatalogoPage() {
           onSeleccionarCategoria={consultarCategoriaPorId}
           onCerrarDetalle={limpiarDetalleCategoria}
         />
-        {/* ===== G1-CAT · Categorías · fin (vista) ===== */}
       </div>
 
-      {/* 5. Tabla y edición de Presentaciones */}
-      {/* ===== G1-PRE · Presentaciones · inicio (vista) ===== */}
       <PresentacionesTabla
         presentaciones={presentaciones}
         isLoading={isLoadingPresentaciones}
@@ -540,7 +581,6 @@ function CatalogoPage() {
         onGuardarPresentacion={editarPresentacion}
         onCancelar={() => setPresentacionEditando(null)}
       />
-      {/* ===== G1-PRE · Presentaciones · fin (vista) ===== */}
     </section>
   )
 }

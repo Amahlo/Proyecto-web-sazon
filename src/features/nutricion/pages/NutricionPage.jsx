@@ -1,119 +1,93 @@
-import { useEffect, useState } from 'react'
+import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
+import { IconoCorazon } from '@/features/comunidad/components/Iconos'
 import styles from './NutricionPage.module.css'
-import { nutricionService } from '../services/nutricionService'
+import { useMetasDiarias } from '../hooks/useMetasDiarias'
 import PerfilAlimentario from '../components/PerfilAlimentario/PerfilAlimentario'
 import ConfiguracionNutricional from '../components/ConfiguracionNutricional/ConfiguracionNutricional'
 import AnalisisNutricional from '../components/AnalisisNutricional/AnalisisNutricional'
 import TablaNutricional from '../components/TablaNutricional/TablaNutricional'
 import FiltrosRestriccion from '../components/FiltrosRestriccion/FiltrosRestriccion'
 
-const DEFAULT_GOALS = {
-  dailyGoal: 2000,
-  consumed: 1120,
-}
-
-function normalizeGoals(data) {
-  if (!data) return DEFAULT_GOALS
-
-  const dailyGoal = Number(data.metaDiaria ?? data.dailyGoal)
-  const consumed = Number(data.consumidoHoy ?? data.consumed)
-
-  return {
-    dailyGoal: Number.isFinite(dailyGoal) && dailyGoal > 0
-      ? dailyGoal
-      : DEFAULT_GOALS.dailyGoal,
-    consumed: Number.isFinite(consumed) && consumed >= 0
-      ? consumed
-      : DEFAULT_GOALS.consumed,
-  }
-}
-
 function NutricionPage() {
-  const [goals, setGoals] = useState(DEFAULT_GOALS)
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
-  const dailyGoal = Number.isFinite(goals.dailyGoal) && goals.dailyGoal > 0
-    ? goals.dailyGoal
-    : DEFAULT_GOALS.dailyGoal
-  const consumed = Number.isFinite(goals.consumed) ? Math.max(goals.consumed, 0) : 0
-  const progress = Math.min((consumed / dailyGoal) * 100, 100)
-  const remaining = Math.max(dailyGoal - consumed, 0)
-
-  useEffect(() => {
-    let isActive = true
-
-    async function loadGoals() {
-      try {
-        const data = await nutricionService.getMetasDiarias()
-        if (isActive && data) {
-          setGoals(normalizeGoals(data))
-        }
-      } catch {
-        if (isActive) {
-          setError('No se pudo actualizar la meta diaria. Se muestran datos de referencia.')
-        }
-      } finally {
-        if (isActive) {
-          setIsLoading(false)
-        }
-      }
-    }
-
-    loadGoals()
-    return () => {
-      isActive = false
-    }
-  }, [])
+  const { dailyGoal, consumed, progress, remaining, isLoading, error } = useMetasDiarias()
+  const porcentaje = Math.round(progress)
 
   return (
     <section className={styles.module}>
-      <h1>Nutrición y Perfiles</h1>
-      <p>Configura preferencias alimentarias y consulta recomendaciones orientadas a bienestar.</p>
+      <EncabezadoComunidad
+        etiqueta="Sa·zón · Nutrición"
+        icono={<IconoCorazon tamano={14} />}
+        titulo="Nutrición y Perfiles"
+        descripcion="Configura preferencias alimentarias y consulta recomendaciones orientadas a bienestar."
+        aside={
+          <PanelDato
+            valor={dailyGoal.toLocaleString('es-CO')}
+            titulo="kcal de meta diaria"
+            detalle="Ajústala en tu configuración nutricional"
+          />
+        }
+      />
 
-      {isLoading ? (
-        <article className={styles.statusCard} role="status">Cargando meta diaria...</article>
-      ) : (
-        <>
-          {error && <p className={styles.errorMessage} role="alert">{error}</p>}
-          <article className={styles.summaryCard} aria-labelledby="calorie-summary-title">
-            <div>
-              <p className={styles.summaryLabel}>Resumen de calorías</p>
-              <h2 id="calorie-summary-title">Meta diaria</h2>
-            </div>
-            <p className={styles.summaryValues}>
-              <strong>{dailyGoal.toLocaleString('es-CO')} kcal</strong>
-              <span>Consumido hoy: {consumed.toLocaleString('es-CO')} kcal</span>
-            </p>
-          </article>
-          <article className={styles.progressCard} aria-labelledby="calorie-progress-title">
-            <div className={styles.progressHeader}>
-              <h2 id="calorie-progress-title">Progreso diario</h2>
-              <strong>{Math.round(progress)}%</strong>
-            </div>
+      {error && <p className={styles.errorMessage} role="alert">{error}</p>}
+
+      <div className={styles.filaMetas}>
+        {isLoading ? (
+          <article className={styles.statusCard} role="status">Cargando meta diaria...</article>
+        ) : (
+          <article className={styles.metaCard} aria-labelledby="calorie-summary-title">
             <div
-              className={styles.progressTrack}
+              className={styles.anillo}
+              style={{ '--progreso': `${progress}%` }}
               role="progressbar"
               aria-label="Calorías consumidas"
               aria-valuemin="0"
               aria-valuemax="100"
-              aria-valuenow={Math.round(progress)}
+              aria-valuenow={porcentaje}
             >
-              <span className={styles.progressFill} style={{ transform: `scaleX(${progress / 100})` }} />
+              <span className={styles.anilloValor}>{porcentaje}%</span>
+              <span className={styles.anilloTexto}>de tu meta</span>
             </div>
-            <p className={styles.progressCaption}>
-              {remaining > 0
-                ? `Te faltan ${remaining.toLocaleString('es-CO')} kcal para alcanzar tu meta`
-                : 'Has alcanzado o superado tu meta diaria'}
-            </p>
-          </article>
-        </>
-      )}
 
-      <TablaNutricional idReceta={1} />
-      <PerfilAlimentario />
-      <AnalisisNutricional idReceta={1} />
-      <ConfiguracionNutricional />
-      <FiltrosRestriccion />
+            <div className={styles.metaInfo}>
+              <p className={styles.sobretitulo}>Resumen de calorías</p>
+              <h2 id="calorie-summary-title" className={styles.metaTitulo}>Meta diaria</h2>
+
+              <dl className={styles.datos}>
+                <div className={styles.dato}>
+                  <dt>Consumido hoy</dt>
+                  <dd>{consumed.toLocaleString('es-CO')} kcal</dd>
+                </div>
+                <div className={styles.dato}>
+                  <dt>Meta</dt>
+                  <dd>{dailyGoal.toLocaleString('es-CO')} kcal</dd>
+                </div>
+                <div className={styles.dato}>
+                  <dt>Restante</dt>
+                  <dd>{remaining.toLocaleString('es-CO')} kcal</dd>
+                </div>
+              </dl>
+
+              <p className={styles.progressCaption}>
+                {remaining > 0
+                  ? `Te faltan ${remaining.toLocaleString('es-CO')} kcal para alcanzar tu meta`
+                  : 'Has alcanzado o superado tu meta diaria'}
+              </p>
+            </div>
+          </article>
+        )}
+
+        <ConfiguracionNutricional />
+      </div>
+
+      <section className={styles.bloqueUnido} aria-label="Plato analizado">
+        <AnalisisNutricional idReceta={1} />
+        <TablaNutricional idReceta={1} />
+      </section>
+
+      <section className={styles.bloqueUnido} aria-label="Preferencias y recetas para tu perfil">
+        <PerfilAlimentario />
+        <FiltrosRestriccion />
+      </section>
     </section>
   )
 }

@@ -1,29 +1,317 @@
 .wrapper {
-  min-height: 100dvh;
+  position: relative;
   display: grid;
+  min-height: 100dvh;
   place-items: center;
   padding: var(--space-md);
+  overflow: hidden;
   background: var(--color-bg-main);
 }
 
-.card {
-  width: min(100%, 440px);
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  padding: var(--space-lg);
+.fondoUno,
+.fondoDos {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.fondoUno {
+  top: -10rem;
+  left: -8rem;
+  width: 28rem;
+  height: 28rem;
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.fondoDos {
+  right: -10rem;
+  bottom: -12rem;
+  width: 32rem;
+  height: 32rem;
+  background: color-mix(in srgb, var(--color-primary-light) 30%, transparent);
+}
+
+.tarjeta {
+  position: relative;
   display: grid;
-  gap: var(--space-md);
+  width: min(100%, 64rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 2rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
 }
 
-.card p {
-  color: var(--color-text-muted);
+.bienvenida {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding: 2rem;
+  overflow: hidden;
+  background: var(--color-hero-bg);
+  color: var(--color-sidebar-text);
 }
 
-.card button {
-  justify-self: start;
-  background: var(--color-primary);
-  color: #fff;
+.bienvenida::before {
+  content: '';
+  position: absolute;
+  top: -6rem;
+  right: -5rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0.2;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.bienvenida > * {
+  position: relative;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  color: var(--color-sidebar-text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.marca img {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.etiqueta {
+  display: inline-flex;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-text) 20%, transparent);
   border-radius: var(--radius-full);
-  padding: 0.55rem 1rem;
+  background: color-mix(in srgb, var(--color-sidebar-text) 10%, transparent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bienvenida h1 {
+  margin-top: 1rem;
+  color: var(--color-sidebar-text);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+}
+
+.bienvenida p {
+  margin-top: 0.6rem;
+  color: color-mix(in srgb, var(--color-sidebar-text) 82%, transparent);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.beneficios {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+}
+
+.beneficios li span {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  color: var(--color-accent);
+}
+
+.platos {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.plato {
+  flex: 1;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid color-mix(in srgb, var(--color-sidebar-text) 85%, transparent);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-sidebar-text) 10%, transparent);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.25);
+  transition: transform var(--transition-normal);
+}
+
+.plato:nth-child(1) {
+  transform: rotate(-5deg);
+}
+
+.plato:nth-child(2) {
+  transform: translateY(-0.5rem) rotate(2deg);
+}
+
+.plato:nth-child(3) {
+  transform: rotate(6deg);
+}
+
+.platos:hover .plato {
+  transform: none;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acceso {
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+  padding: 2rem;
+}
+
+.sobretitulo {
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.acceso h2 {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.texto {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.botonPrincipal,
+.botonSecundario {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.botonPrincipal {
+  margin-top: 0.5rem;
+  border: 0;
+  background: var(--color-primary-light);
+  color: #fff;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--color-primary-light) 35%, transparent);
+}
+
+.botonPrincipal:hover {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.botonSecundario {
+  border: 1px solid color-mix(in srgb, var(--color-primary-light) 45%, transparent);
+  background: transparent;
+  color: var(--color-primary-light);
+}
+
+.botonSecundario:hover {
+  background: color-mix(in srgb, var(--color-primary-light) 10%, transparent);
+}
+
+.botonPrincipal:focus-visible,
+.botonSecundario:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+.nota {
+  padding: 0.75rem 1rem;
+  border: 1px dashed color-mix(in srgb, var(--color-primary-light) 40%, transparent);
+  border-radius: 1rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+@media (max-width: 859px) {
+  .bienvenida {
+    order: 2;
+  }
+}
+
+@media (min-width: 860px) {
+  .tarjeta {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .bienvenida,
+  .acceso {
+    padding: 2.75rem;
+  }
+}
+
+:global([data-theme='dark']) .tarjeta {
+  border-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+:global([data-theme='dark']) .sobretitulo,
+:global([data-theme='dark']) .acceso h2,
+:global([data-theme='dark']) .botonSecundario {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .botonPrincipal {
+  background: var(--color-accent);
+  color: var(--color-hero-bg);
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .botonSecundario,
+:global([data-theme='dark']) .nota {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plato,
+  .botonPrincipal {
+    transition: none;
+  }
 }

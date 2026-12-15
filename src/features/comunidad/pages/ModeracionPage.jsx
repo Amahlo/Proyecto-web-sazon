@@ -2,7 +2,8 @@ import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/
 import EstadoVista from '@/features/comunidad/components/EstadoVista'
 import { IconoEscudo } from '@/features/comunidad/components/Iconos'
 import SeccionTitulo from '@/features/comunidad/components/SeccionTitulo'
-import TablaReportes from '@/features/comunidad/components/TablaReportes'
+import TarjetaReporte from '@/features/comunidad/components/TarjetaReporte'
+import { useState } from 'react'
 import { useReportes } from '@/features/comunidad/hooks/useReportes'
 import styles from './PaginaComunidad.module.css'
 
@@ -14,6 +15,9 @@ const ESTADOS = [
 
 function ModeracionPage() {
   const { reportes, cargando, error, vacio, actualizando, cambiarEstado, contar } = useReportes()
+  const [filtro, setFiltro] = useState('pendiente')
+  const visibles = filtro === 'todos' ? reportes : reportes.filter((reporte) => reporte.estado === filtro)
+  const pestanas = [...ESTADOS, { clave: 'todos', etiqueta: 'Todos' }]
 
   return (
     <section className={styles.pagina}>
@@ -45,7 +49,37 @@ function ModeracionPage() {
         {error && <EstadoVista tipo="error" mensaje={error} />}
         {vacio && <EstadoVista tipo="vacio" titulo="Todo en orden" mensaje="No hay reportes por revisar." />}
         {!cargando && !vacio && reportes.length > 0 && (
-          <TablaReportes reportes={reportes} actualizando={actualizando} onCambiarEstado={cambiarEstado} />
+          <>
+            <div className={styles.filtrosReporte} role="group" aria-label="Filtrar reportes por estado">
+              {pestanas.map(({ clave, etiqueta }) => (
+                <button
+                  key={clave}
+                  type="button"
+                  className={styles.filtroReporte}
+                  aria-pressed={filtro === clave}
+                  onClick={() => setFiltro(clave)}
+                >
+                  {etiqueta}
+                  <span>{clave === 'todos' ? reportes.length : contar(clave)}</span>
+                </button>
+              ))}
+            </div>
+            {visibles.length === 0 ? (
+              <EstadoVista tipo="vacio" titulo="Nada por aquí" mensaje="No hay reportes con este estado." />
+            ) : (
+              <ul className={styles.listaReportes} aria-label="Reportes">
+                {visibles.map((reporte) => (
+                  <li key={reporte.id}>
+                    <TarjetaReporte
+                      reporte={reporte}
+                      actualizando={actualizando}
+                      onCambiarEstado={cambiarEstado}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </section>
     </section>

@@ -65,6 +65,7 @@ async function obtenerSemaforoPorReceta(idReceta, restriccionesActivas = []) {
   const indicadores = construirIndicadores(receta, calcularMetas(restriccionesActivas))
   return {
     nombreReceta: receta.nombreReceta,
+    imagen: receta.imagen,
     indicadores,
     avisos: construirAvisos(indicadores),
   }

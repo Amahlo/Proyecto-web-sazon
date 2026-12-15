@@ -16,9 +16,11 @@ function obtenerClases(estado) {
   return CLASES_POR_ESTADO[estado].map((clase) => styles[clase]).join(' ')
 }
 
-export default function SemaforoNutricional({ indicadores = [] }) {
+export default function SemaforoNutricional({ indicadores = [], tono = 'claro' }) {
+  const claseTono = tono === 'oscuro' ? styles.oscuro : ''
+
   return (
-    <ul className={styles['nutricion-semaforo-lista']} role="list" aria-label="Semáforo de aportes nutricionales">
+    <ul className={`${styles['nutricion-semaforo-lista']} ${claseTono}`} role="list" aria-label="Semáforo de aportes nutricionales">
       {indicadores.map(({ clave, nombre, valor, unidad, meta, estado }) => (
         <li key={clave} className={`${styles['nutricion-semaforo-item']} ${obtenerClases(estado)}`}>
           <span className={styles['nutricion-semaforo-luz']} aria-hidden="true" />

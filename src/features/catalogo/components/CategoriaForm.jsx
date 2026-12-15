@@ -1,34 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { normalizarTextoUTF8 } from '@/features/catalogo/utils/stringNormalizer'
 import styles from './CategoriaForm.module.css'
 
-/**
- * Formulario semántico compacto para registrar una nueva categoría de productos.
- *
- * @param {{
- *   onCrearCategoria: (nuevaCategoria: {
- *     idCategoria: number,
- *     nombreCategoria: string
- *   }) => Promise<object>,
- *   siguienteId?: number,
- *   isCreating?: boolean,
- *   onCancelar?: () => void
- * }} props
- */
 function CategoriaForm({
   onCrearCategoria,
   siguienteId = 7,
   isCreating = false,
   onCancelar,
 }) {
+  const [idBase, setIdBase] = useState(siguienteId)
   const [idCategoria, setIdCategoria] = useState(String(siguienteId))
   const [nombreCategoria, setNombreCategoria] = useState('')
   const [mensajeError, setMensajeError] = useState('')
   const [mensajeExito, setMensajeExito] = useState('')
 
-  useEffect(() => {
+  if (idBase !== siguienteId) {
+    setIdBase(siguienteId)
     setIdCategoria(String(siguienteId))
-  }, [siguienteId])
+  }
 
   const handleSubmit = async (evento) => {
     evento.preventDefault()

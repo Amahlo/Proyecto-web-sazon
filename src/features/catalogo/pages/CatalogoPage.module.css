@@ -1,51 +1,16 @@
-
 .module {
   display: grid;
-  gap: var(--space-lg);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: var(--text-sm, 0.95rem);
-}
-
-
-.module h1,
-.module h2,
-.module h3,
-.module p,
-.module label,
-.module select,
-.module input,
-.module button,
-.module span,
-.module th,
-.module td {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-}
-
-.module label,
-.module select,
-.module input,
-.module button,
-.module p {
-  font-size: var(--text-sm, 0.95rem);
-}
-
-.header {
-  display: grid;
-  gap: var(--space-xs);
-}
-
-.header h1 {
-  font-size: 1.5rem;
-}
-
-.subtitle {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm, 0.95rem);
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 80rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: var(--space-xl);
 }
 
 .filtrosSuperioresGrid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
   align-items: stretch;
 }
@@ -56,15 +21,15 @@
 
 .vitrinaGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
 }
 
 .statusCard {
-  background-color: var(--color-surface);
-  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
-  border-radius: var(--radius-md);
   padding: var(--space-lg);
+  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
   color: var(--color-text-muted);
   text-align: center;
 }
@@ -74,91 +39,60 @@
   color: var(--color-danger);
 }
 
-/* ===== Filtro de Presentación (encima de la vitrina) ===== */
-.filtroPanel {
-  margin-bottom: 0;
-}
-
-.filtroControlesRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-md);
-  background-color: var(--color-surface);
-  border: 1px solid color-mix(in srgb, var(--color-text-muted) 28%, transparent);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-}
-
-.filtroCampo {
-  display: grid;
-  gap: var(--space-xs);
-  flex: 1 1 260px;
-}
-
-.filtroLabel {
-  font-weight: 600;
-  color: var(--color-text-muted);
-}
-
-.filtroSelect {
-  padding: 0.55rem 0.75rem;
-  border-radius: var(--radius-md);
-  border: 1px solid color-mix(in srgb, var(--color-text-muted) 35%, transparent);
-  background-color: var(--color-surface);
-  color: inherit;
-  cursor: pointer;
-}
-
-.filtroSelect:focus-visible {
-  outline: 2px solid #3D8E33;
-  outline-offset: 2px;
-}
-
 .btnLimpiarFiltros {
-  font-weight: 600;
-  padding: 0.55rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-danger);
-  background-color: transparent;
-  color: var(--color-danger);
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .btnLimpiarFiltros:hover {
-  background-color: var(--color-danger);
-  color: #F4F4E8;
+  background: var(--color-primary-light);
+  color: var(--color-sidebar-text);
 }
 
-/* ===== Paginación de la Vitrina ===== */
 .paginacionNav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: var(--space-xs);
+  justify-content: center;
+  gap: var(--space-sm);
 }
 
 .paginacionNumeros {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: 0.375rem;
 }
 
 .paginacionBtn {
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-md);
-  border: 1px solid color-mix(in srgb, var(--color-text-muted) 35%, transparent);
-  background-color: var(--color-surface);
-  color: inherit;
+  min-width: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .paginacionBtn:hover:not(:disabled) {
-  border-color: #3D8E33;
+  border-color: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .paginacionBtn:disabled {
@@ -166,75 +100,251 @@
   cursor: not-allowed;
 }
 
-.paginacionBtnActivo {
-  background-color: #215B33;
-  border-color: #215B33;
-  color: #F4F4E8;
-  font-weight: 700;
+.paginacionBtn.paginacionBtnActivo {
+  border-color: var(--color-primary-light);
+  background: var(--color-primary-light);
+  color: var(--color-sidebar-text);
 }
 
-/* ===== Contraste en Modo Oscuro (Marfil sobre Verde Oscuro) ===== */
-:global([data-theme='dark']) .module {
-  color: #F4F4E8;
+:global([data-theme='dark']) .statusCard,
+:global([data-theme='dark']) .paginacionBtn {
+  border-color: var(--color-header-border);
 }
 
-:global([data-theme='dark']) .subtitle,
-:global([data-theme='dark']) .filtroLabel,
-:global([data-theme='dark']) .statusCard {
-  color: #F4F4E8;
+:global([data-theme='dark']) .btnLimpiarFiltros {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
-:global([data-theme='dark']) .filtroControlesRow,
-:global([data-theme='dark']) .filtroSelect,
-:global([data-theme='dark']) .paginacionBtn,
-:global([data-theme='dark']) .statusCard {
-  background-color: rgba(17, 70, 34, 0.72);
-  border-color: rgba(244, 244, 232, 0.28);
-  color: #F4F4E8;
+:global([data-theme='dark']) .btnLimpiarFiltros:hover,
+:global([data-theme='dark']) .paginacionBtn.paginacionBtnActivo {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-bg-main);
 }
 
-:global([data-theme='dark']) .filtroSelect option {
-  background-color: #114622;
-  color: #F4F4E8;
+:global([data-theme='dark']) .paginacionBtn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
-:global([data-theme='dark']) .paginacionBtnActivo {
-  background-color: #3D8E33;
-  border-color: #3D8E33;
-  color: #F4F4E8;
-}
-
-:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta),
-:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta) h2,
-:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta) span,
-:global([data-theme='dark']) .module :global(.catalogo-producto-tarjeta) p {
-  color: #F4F4E8;
-}
-
-@media (max-width: 767px) {
-  .btnLimpiarFiltros {
-    width: 100%;
-  }
-}
-
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .vitrinaGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
-  .filtrosSuperioresGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .vitrinaGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .filtrosSuperioresGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (min-width: 1280px) {
-  .vitrinaGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.accionesHero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.botonHero {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.625rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-sidebar-text) 25%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--color-sidebar-text);
+  color: var(--color-hero-bg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.botonHero:hover {
+  background: var(--color-accent);
+  color: var(--color-green-night);
+  transform: translateY(-1px);
+}
+
+.botonHero:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.vitrinaEncabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vitrinaSobretitulo {
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.vitrinaTitulo {
+  margin-top: 0.125rem;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.vitrinaControles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.vitrinaConteo {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.pildoraFiltro {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0 0.35rem 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.pildoraFiltro:hover,
+.pildoraFiltro:focus-within {
+  border-color: var(--color-primary-light);
+}
+
+.pildoraFiltro:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-light) 22%, transparent);
+}
+
+.pildoraEtiqueta {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pildoraSelect {
+  appearance: none;
+  min-width: 0;
+  max-width: 14rem;
+  padding: 0.5rem 1.6rem 0.5rem 0;
+  border: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.85rem) calc(50% - 2px),
+    calc(100% - 0.5rem) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.pildoraSelect:focus {
+  outline: none;
+}
+
+.pildoraSelect option {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+.pildoraQuitar {
+  display: grid;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-sidebar-text) 18%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.pildoraQuitar:hover {
+  background: var(--color-accent);
+  color: var(--color-hero-bg);
+}
+
+.pildoraFiltroActiva,
+.pildoraFiltroActiva:hover {
+  border-color: var(--color-hero-bg);
+  background: var(--color-hero-bg);
+  color: var(--color-sidebar-text);
+}
+
+.pildoraFiltroActiva .pildoraEtiqueta {
+  color: color-mix(in srgb, var(--color-sidebar-text) 75%, transparent);
+}
+
+.pildoraFiltroActiva .pildoraSelect {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .vitrinaSobretitulo,
+:global([data-theme='dark']) .pildoraSelect {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .pildoraFiltro {
+  border-color: var(--color-header-border);
+}
+
+:global([data-theme='dark']) .pildoraFiltro:hover,
+:global([data-theme='dark']) .pildoraFiltro:focus-within,
+:global([data-theme='dark']) .pildoraFiltroActiva {
+  border-color: var(--color-accent);
+}
+
+@media (max-width: 639px) {
+  .vitrinaControles {
+    width: 100%;
+  }
+
+  .pildoraFiltro {
+    flex: 1 1 100%;
+  }
+
+  .pildoraSelect {
+    flex: 1;
+    max-width: none;
   }
 }

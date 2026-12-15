@@ -4,7 +4,26 @@ import { listaMercadoInicial } from '@/features/planificacion/data/listaMercado'
 import { mercadoServicio } from '@/features/planificacion/services/mercadoServicio';
 import { SIMULATED_LATENCY_MS } from '@/core/api/api.config';
 
-let planes = structuredClone(menus);
+const CLAVE_PLANES = 'sazon.planificador.planes';
+
+const leerPlanesGuardados = () => {
+  try {
+    const guardados = JSON.parse(globalThis.localStorage?.getItem(CLAVE_PLANES) ?? 'null');
+    return Array.isArray(guardados) && guardados.length > 0 ? guardados : structuredClone(menus);
+  } catch {
+    return structuredClone(menus);
+  }
+};
+
+const guardarPlanes = (lista) => {
+  try {
+    globalThis.localStorage?.setItem(CLAVE_PLANES, JSON.stringify(lista));
+  } catch {
+    return;
+  }
+};
+
+let planes = leerPlanesGuardados();
 let listasPorPlan = new Map();
 let listaGeneral = structuredClone(listaMercadoInicial);
 
@@ -45,6 +64,7 @@ const guardarAsignaciones = (semana, transformar) => {
   const actual = buscarPlan(semana);
   const nuevo = { ...actual, asignaciones: transformar(actual.asignaciones) };
   planes = planes.map((item) => (item.id === nuevo.id ? nuevo : item));
+  guardarPlanes(planes);
   listasPorPlan.delete(nuevo.id);
   return responder(nuevo);
 };
@@ -91,12 +111,13 @@ export const planServicio = {
     const id = Math.max(0, ...planes.map((item) => item.id)) + 1;
     const nuevo = { id, semana: numero, nombre: nombreLimpio, asignaciones: [] };
     planes = [...planes, nuevo];
+    guardarPlanes(planes);
     return responder(nuevo);
   },
 
   async obtenerListaMercado(idPlan) {
     const plan = buscarPlanPorId(idPlan);
-    const clavePlan = plan?.id ?? Number(idPlan) ?? 0;
+    const clavePlan = plan?.id ?? (Number(idPlan) || 0);
 
     if (!listasPorPlan.has(clavePlan) && plan) {
       const consolidados = mercadoServicio.consolidar(plan);
@@ -112,7 +133,7 @@ export const planServicio = {
 
   async generarListaMercado(idPlan) {
     const plan = buscarPlanPorId(idPlan);
-    const clavePlan = plan?.id ?? Number(idPlan) ?? 0;
+    const clavePlan = plan?.id ?? (Number(idPlan) || 0);
     const consolidados = plan ? mercadoServicio.consolidar(plan) : [];
     const itemsNuevos =
       consolidados.length > 0 ? consolidados : structuredClone(listaGeneral);

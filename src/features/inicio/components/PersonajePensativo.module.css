@@ -1,0 +1,255 @@
+.inicio-personaje {
+  --inicio-piel: #c98d5f;
+  --inicio-piel-sombra: #a86f45;
+  --inicio-pelo: #2a1605;
+  --inicio-tela: #fbfaf2;
+  position: relative;
+  z-index: 3;
+  width: min(clamp(190px, 32vw, 360px), 40dvh);
+  margin: 0 auto;
+  transform: translateX(calc(var(--inicio-px, 0) * -10px));
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.inicio-figura {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.inicio-figura-3d {
+  visibility: hidden;
+}
+
+.inicio-sombra {
+  fill: rgba(42, 22, 5, 0.14);
+}
+
+.inicio-camisa {
+  fill: var(--inicio-tela);
+  stroke: rgba(42, 22, 5, 0.08);
+  stroke-width: 2;
+}
+
+.inicio-solapa {
+  fill: #ffffff;
+  stroke: rgba(42, 22, 5, 0.1);
+  stroke-width: 2;
+}
+
+.inicio-cruce {
+  fill: none;
+  stroke: rgba(42, 22, 5, 0.18);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.inicio-botones {
+  fill: #1b5a31;
+}
+
+.inicio-panuelo {
+  fill: var(--color-accent);
+  stroke: color-mix(in srgb, var(--color-accent) 70%, black);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.inicio-gorro {
+  fill: #ffffff;
+  stroke: rgba(42, 22, 5, 0.12);
+  stroke-width: 2;
+}
+
+.inicio-gorro-banda {
+  fill: #ecebdf;
+}
+
+.inicio-cuello-piel {
+  fill: var(--inicio-piel-sombra);
+}
+
+
+.inicio-cabeza {
+  transform-box: view-box;
+  transform-origin: 150px 168px;
+  transform: rotate(calc(var(--inicio-px, 0) * 5deg)) translateY(calc(var(--inicio-py, 0) * 3px));
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.inicio-piel {
+  fill: var(--inicio-piel);
+}
+
+.inicio-pelo {
+  fill: var(--inicio-pelo);
+}
+
+.inicio-ceja {
+  fill: none;
+  stroke: var(--inicio-pelo);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.inicio-ojo {
+  fill: #ffffff;
+}
+
+.inicio-pupilas {
+  fill: var(--inicio-pelo);
+  transform: translate(calc(2px + var(--inicio-px, 0) * 4px), calc(-3px + var(--inicio-py, 0) * 4px));
+  transition: transform 300ms ease-out;
+}
+
+.inicio-nariz {
+  fill: none;
+  stroke: var(--inicio-piel-sombra);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.inicio-mejilla {
+  fill: #e8735a;
+  opacity: 0.22;
+}
+
+.inicio-boca {
+  fill: none;
+  stroke: #7a3b22;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.inicio-brazo {
+  fill: none;
+  stroke: var(--inicio-tela);
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+.inicio-dedo {
+  fill: none;
+  stroke: var(--inicio-piel);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.inicio-burbuja {
+  position: absolute;
+  bottom: 98%;
+  left: 38%;
+  min-width: 9rem;
+  max-width: 15rem;
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.inicio-burbuja-texto {
+  display: inline-block;
+  animation: inicio-pensar-texto 350ms ease-out;
+}
+
+.inicio-nube {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.inicio-nube-media {
+  bottom: 90%;
+  left: 54%;
+  width: 16px;
+  height: 16px;
+}
+
+.inicio-nube-pequena {
+  bottom: 85%;
+  left: 52%;
+  width: 9px;
+  height: 9px;
+}
+
+.inicio-personaje-automatico .inicio-cabeza {
+  animation: inicio-dudar 7s ease-in-out infinite;
+}
+
+.inicio-personaje-automatico .inicio-pupilas {
+  animation: inicio-mirar 7s ease-in-out infinite;
+}
+
+@keyframes inicio-dudar {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes inicio-mirar {
+  0%,
+  100% {
+    transform: translate(-3px, -3px);
+  }
+
+  50% {
+    transform: translate(4px, -2px);
+  }
+}
+
+@keyframes inicio-pensar-texto {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .inicio-burbuja {
+    bottom: 72%;
+    left: 76%;
+    font-size: var(--text-base);
+  }
+
+  .inicio-nube-media {
+    bottom: 66%;
+    left: 71%;
+  }
+
+  .inicio-nube-pequena {
+    bottom: 61%;
+    left: 67%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-personaje,
+  .inicio-cabeza,
+  .inicio-pupilas {
+    transition: none;
+  }
+
+  .inicio-personaje-automatico .inicio-cabeza,
+  .inicio-personaje-automatico .inicio-pupilas,
+  .inicio-burbuja-texto {
+    animation: none;
+  }
+}

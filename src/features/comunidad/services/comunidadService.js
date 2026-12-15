@@ -1,5 +1,6 @@
 import axiosClient, { TOKEN_KEY, USER_KEY } from '@/core/api/axiosClient'
 import {
+  buscarReceta,
   COLECCIONES_COMUNIDAD,
   REPORTES_COMUNIDAD,
   RESENAS_COMUNIDAD,
@@ -8,14 +9,16 @@ import {
 } from '@/features/comunidad/services/comunidad'
 import { formatearResumen } from '@/features/comunidad/utils/formatearResumen'
 import { unificarVotos } from '@/features/comunidad/utils/unificarVotos'
+import {
+  CLAVE_FAVORITOS_COMUNIDAD,
+  favoritosRecetaService,
+} from '@/features/recetario/services/favoritosRecetaService'
 
 const RECURSO_FAVORITOS = '/favoritos'
 
 const ID_USUARIO_DEMO = '1'
 
 const LATENCIA_LOCAL_MS = import.meta.env.MODE === 'test' ? 0 : 350
-
-const favoritosLocales = new Map()
 
 const usaModoLocal = () => import.meta.env.VITE_COMUNIDAD_MODO !== 'api' || !import.meta.env.VITE_API_URL
 
@@ -44,10 +47,8 @@ function verificarConexionYSesion() {
   if (!localStorage.getItem(TOKEN_KEY)) throw new Error('La sesión expiró')
 }
 
-const favoritosDe = (idUsuario) => {
-  if (!favoritosLocales.has(idUsuario)) favoritosLocales.set(idUsuario, new Set())
-  return favoritosLocales.get(idUsuario)
-}
+const idsFavoritosLocales = () =>
+  favoritosRecetaService.favoritas.leerLocales().map((item) => item.recetaId)
 
 const zonaFavoritos = {
   async listarFavoritos() {
@@ -55,7 +56,7 @@ const zonaFavoritos = {
 
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
-      return [...favoritosDe(idUsuario)]
+      return idsFavoritosLocales()
     }
 
     try {
@@ -71,7 +72,7 @@ const zonaFavoritos = {
     const idUsuario = obtenerIdUsuarioActual()
 
     if (usaModoLocal()) {
-      return favoritosDe(idUsuario).has(String(idReceta))
+      return idsFavoritosLocales().includes(String(idReceta))
     }
 
     try {
@@ -92,10 +93,9 @@ const zonaFavoritos = {
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
       verificarConexionYSesion()
-      const guardadas = favoritosDe(idUsuario)
-      if (guardadas.has(id)) guardadas.delete(id)
-      else guardadas.add(id)
-      return { idReceta: id, esFavorito: guardadas.has(id) }
+      const receta = buscarReceta(id) ?? { id }
+      const { activa } = await favoritosRecetaService.favoritas.alternar({ ...receta, id })
+      return { idReceta: id, esFavorito: activa }
     }
 
     try {
@@ -118,7 +118,14 @@ const zonaFavoritos = {
 }
 
 export function reiniciarFavoritosLocales() {
-  favoritosLocales.clear()
+  localStorage.removeItem(CLAVE_FAVORITOS_COMUNIDAD)
+}
+
+export function suscribirFavoritos(callback) {
+  if (!usaModoLocal()) return () => {}
+  return favoritosRecetaService.favoritas.suscribirCambios((lista) =>
+    callback(lista.map((item) => item.recetaId)),
+  )
 }
 
 export const nombreDeUsuario = (idUsuario) =>
@@ -293,13 +300,52 @@ const zonaCalificaciones = {
   },
 }
 
-let coleccionesLocales = structuredClone(COLECCIONES_COMUNIDAD)
+const CLAVE_COLECCIONES = 'sazon.comunidad.colecciones'
+
+const leerColeccionesGuardadas = () => {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_COLECCIONES) ?? 'null')
+    if (Array.isArray(guardado?.colecciones) && Array.isArray(guardado?.sembrados)) return guardado
+  } catch {
+    return { colecciones: [], sembrados: [] }
+  }
+  return { colecciones: [], sembrados: [] }
+}
+
+const estadoInicialColecciones = leerColeccionesGuardadas()
+let coleccionesLocales = estadoInicialColecciones.colecciones
+let usuariosSembrados = estadoInicialColecciones.sembrados
+
+const guardarColecciones = () => {
+  try {
+    localStorage.setItem(
+      CLAVE_COLECCIONES,
+      JSON.stringify({ colecciones: coleccionesLocales, sembrados: usuariosSembrados }),
+    )
+  } catch {
+    return
+  }
+}
 
 export function reiniciarColeccionesLocales() {
-  coleccionesLocales = structuredClone(COLECCIONES_COMUNIDAD)
+  coleccionesLocales = []
+  usuariosSembrados = []
+  localStorage.removeItem(CLAVE_COLECCIONES)
 }
 
 const siguienteId = (lista) => lista.reduce((maximo, item) => Math.max(maximo, Number(item.id) || 0), 0) + 1
+
+const sembrarColeccionesDe = (idUsuario) => {
+  if (usuariosSembrados.includes(idUsuario)) return
+  const semilla = COLECCIONES_COMUNIDAD.map((coleccion, indice) => ({
+    ...structuredClone(coleccion),
+    id: siguienteId(coleccionesLocales) + indice,
+    idUsuario,
+  }))
+  coleccionesLocales = [...coleccionesLocales, ...semilla]
+  usuariosSembrados = [...usuariosSembrados, idUsuario]
+  guardarColecciones()
+}
 
 const conRecetaSinDuplicar = (recetas, idReceta) =>
   recetas.includes(Number(idReceta)) ? recetas : [...recetas, Number(idReceta)]
@@ -307,6 +353,7 @@ const conRecetaSinDuplicar = (recetas, idReceta) =>
 const sinReceta = (recetas, idReceta) => recetas.filter((id) => id !== Number(idReceta))
 
 const coleccionPropia = (idColeccion) => {
+  sembrarColeccionesDe(idUsuarioSesion())
   const coleccion = coleccionesLocales.find((actual) => actual.id === Number(idColeccion))
   if (!coleccion || coleccion.idUsuario !== idUsuarioSesion()) {
     throw new Error(`La colección ${idColeccion} no existe`)
@@ -318,6 +365,7 @@ const reemplazarColeccion = (actualizada) => {
   coleccionesLocales = coleccionesLocales.map((coleccion) =>
     coleccion.id === actualizada.id ? actualizada : coleccion,
   )
+  guardarColecciones()
   return structuredClone(actualizada)
 }
 
@@ -327,6 +375,7 @@ const zonaColecciones = {
 
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
+      sembrarColeccionesDe(idUsuario)
       return structuredClone(coleccionesLocales.filter((coleccion) => coleccion.idUsuario === idUsuario))
     }
 
@@ -345,8 +394,10 @@ const zonaColecciones = {
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
       verificarConexionYSesion()
+      sembrarColeccionesDe(nueva.idUsuario)
       const creada = { ...nueva, id: siguienteId(coleccionesLocales) }
       coleccionesLocales = [...coleccionesLocales, creada]
+      guardarColecciones()
       return structuredClone(creada)
     }
 
@@ -407,6 +458,7 @@ const zonaColecciones = {
       verificarConexionYSesion()
       const actual = coleccionPropia(idColeccion)
       coleccionesLocales = coleccionesLocales.filter((coleccion) => coleccion.id !== actual.id)
+      guardarColecciones()
       return actual.id
     }
 

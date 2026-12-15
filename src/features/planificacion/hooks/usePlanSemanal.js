@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { mostrarAviso } from '@/features/comunidad/utils/avisos';
 import { planServicio } from '@/features/planificacion/services/planServicio';
 import { organizarSemana } from '@/features/planificacion/utils/planUtils';
 
@@ -27,11 +28,17 @@ export function usePlanSemanal(semana) {
     };
   }, [semana]);
 
-  const ejecutar = async (accion) => {
+  const nombreReceta = (idReceta) => {
+    const receta = resultado.recetas.find((item) => String(item.id) === String(idReceta));
+    return receta?.nombre ? `«${receta.nombre}»` : 'La receta';
+  };
+
+  const ejecutar = async (accion, mensaje) => {
     try {
       setErrorAccion(null);
       const plan = await accion();
       setResultado((previo) => (previo.plan?.id === plan.id ? { ...previo, plan } : previo));
+      mostrarAviso(mensaje);
     } catch (error) {
       setErrorAccion(error.message);
     }
@@ -47,8 +54,13 @@ export function usePlanSemanal(semana) {
     cargando,
     error: cargando ? null : resultado.error,
     errorAccion,
-    agregar: (asignacion) => ejecutar(() => planServicio.agregarAsignacion(semana, asignacion)),
-    quitar: (indice) => ejecutar(() => planServicio.quitarAsignacion(semana, indice)),
-    vaciar: () => ejecutar(() => planServicio.vaciarPlan(semana)),
+    agregar: (asignacion) =>
+      ejecutar(
+        () => planServicio.agregarAsignacion(semana, asignacion),
+        `${nombreReceta(asignacion.idReceta)} se agregó al ${asignacion.dia} (${asignacion.tiempoComida}).`,
+      ),
+    quitar: (indice) =>
+      ejecutar(() => planServicio.quitarAsignacion(semana, indice), 'La receta se quitó del plan.'),
+    vaciar: () => ejecutar(() => planServicio.vaciarPlan(semana), `La semana ${semana} quedó vacía.`),
   };
 }

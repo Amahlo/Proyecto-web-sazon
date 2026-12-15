@@ -73,7 +73,6 @@
   font-size: var(--text-sm);
 }
 
-/* Selector rápido de tamaño de letra para lectura a distancia */
 .selectorTexto {
   display: inline-flex;
   align-items: center;
@@ -148,7 +147,6 @@
   color: var(--color-sidebar-text);
 }
 
-/* Cabecera compacta: miniatura + título + progreso + pasos en un solo bloque ligero */
 .cabeceraCompacta {
   display: grid;
   gap: var(--space-md);
@@ -370,7 +368,6 @@
   white-space: nowrap;
 }
 
-/* Barra flotante fija de temporizadores activos en otros pasos */
 .barraTemporizadoresFlotantes {
   position: fixed;
   bottom: var(--space-sm);
@@ -598,7 +595,6 @@
   min-width: 0;
 }
 
-/* Ingredientes del paso tipo libreta crema con separadores punteados y check */
 .cajaIngredientes {
   display: grid;
   gap: var(--space-sm);
@@ -788,7 +784,6 @@
   animation: aparecerSuave 180ms ease both;
 }
 
-/* Consejo de cocina: borde izquierdo sutil miel cálido (3px) */
 .tipChef {
   display: grid;
   gap: var(--space-xs);
@@ -958,4 +953,148 @@
   .tipTexto {
     font-size: calc(var(--text-base) * var(--escala-cocina, 1));
   }
+}
+
+.pagina {
+  max-width: 80rem;
+  padding-bottom: var(--space-xl);
+}
+
+.cabeceraCompacta {
+  position: relative;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--color-hero-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.cabeceraCompacta::before {
+  content: '';
+  position: absolute;
+  top: -6rem;
+  right: -4rem;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0.18;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.cabeceraCompacta > * {
+  position: relative;
+}
+
+.miniaturaMarco {
+  width: 5rem;
+  height: 5rem;
+  padding: 0;
+  border: 3px solid color-mix(in srgb, var(--color-accent) 75%, transparent);
+  border-radius: 1.25rem;
+  background: transparent;
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.25);
+}
+
+.miniaturaImagen {
+  border-radius: 1rem;
+}
+
+.etiquetaModo {
+  border-color: color-mix(in srgb, var(--color-sidebar-text) 20%, transparent);
+  background: color-mix(in srgb, var(--color-sidebar-text) 10%, transparent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.iconoModo {
+  color: var(--color-accent);
+}
+
+.tituloReceta {
+  color: var(--color-sidebar-text);
+  font-size: var(--text-2xl);
+}
+
+.progresoTexto {
+  color: color-mix(in srgb, var(--color-sidebar-text) 78%, transparent);
+}
+
+.progresoPorcentaje {
+  color: var(--color-accent);
+}
+
+.barraGeneral,
+.barraGeneral::-webkit-progress-bar {
+  height: 0.55rem;
+  background-color: color-mix(in srgb, var(--color-sidebar-text) 16%, transparent);
+}
+
+.barraGeneral::-webkit-progress-value {
+  background-color: var(--color-accent);
+}
+
+.barraGeneral::-moz-progress-bar {
+  background-color: var(--color-accent);
+}
+
+.stepBoton {
+  border-color: color-mix(in srgb, var(--color-sidebar-text) 20%, transparent);
+  background-color: color-mix(in srgb, var(--color-sidebar-text) 8%, transparent);
+  color: color-mix(in srgb, var(--color-sidebar-text) 82%, transparent);
+}
+
+.stepBoton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-sidebar-text);
+}
+
+.stepBoton:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.stepCompletado {
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent);
+}
+
+.stepActivo,
+.stepActivo:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-hero-bg);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.tarjetaPaso {
+  padding: 1.5rem;
+  border-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 1.75rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.contadorPaso {
+  background: color-mix(in srgb, var(--color-primary-light) 14%, transparent);
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:global([data-theme='dark']) .tarjetaPaso {
+  border-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+:global([data-theme='dark']) .contadorPaso {
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
 }

@@ -494,3 +494,14 @@
     transition: none;
   }
 }
+
+.tarjeta {
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+:global([data-theme='dark']) .tarjeta {
+  border-color: var(--color-header-border);
+}

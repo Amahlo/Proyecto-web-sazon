@@ -73,7 +73,7 @@ describe('HU 6.3.3 · favoritos entre vistas con React Router', () => {
 
     const favoritos = await screen.findByRole('list', { name: 'Mis favoritos' })
     const tarjeta = within(favoritos).getByRole('article', { name: TITULO })
-    await usuario.click(within(tarjeta).getByRole('button', { name: 'Quitar de favoritos' }))
+    await usuario.click(within(tarjeta).getByRole('button', { name: /^Quitar de favoritos/ }))
 
     expect(await screen.findByText('Tu colección empieza aquí')).toBeTruthy()
     await usuario.click(screen.getByRole('link', { name: 'Explorar recetas' }))
