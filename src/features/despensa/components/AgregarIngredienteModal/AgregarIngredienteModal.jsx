@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario'
 import styles from './AgregarIngredienteModal.module.css'
 
 const FORM_INICIAL = { nombreItem: '', cantidad: '' }
@@ -25,13 +26,8 @@ function AgregarIngredienteModal({ onSubmit, onClose, error = null }) {
   }
 
   return (
-    <div className={styles.overlay}>
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="agregar-ingrediente-titulo"
-      >
+    <VentanaFormulario etiqueta="Agregar ingrediente" onCerrar={onClose} compacta>
+      <div className={styles.modal}>
         <h2 id="agregar-ingrediente-titulo" className={styles.title}>
           Agregar ingrediente
         </h2>
@@ -91,7 +87,7 @@ function AgregarIngredienteModal({ onSubmit, onClose, error = null }) {
           </div>
         </form>
       </div>
-    </div>
+    </VentanaFormulario>
   )
 }
 

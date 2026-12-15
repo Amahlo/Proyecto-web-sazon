@@ -23,14 +23,12 @@ function DespensaPage() {
     empty,
     eliminandoId,
     editandoId,
-    aviso,
     puedeReintentar,
     agregarIngrediente,
     eliminarIngrediente,
     actualizarCantidad,
     reintentar,
     limpiarError,
-    cerrarAviso,
   } = useDespensa()
 
   const {
@@ -85,18 +83,6 @@ function DespensaPage() {
           </button>
         }
       />
-
-      <p className={styles.aviso} role="status">
-        {aviso ? (
-          <>
-            <span className={styles.avisoIcono} aria-hidden="true">✓</span>
-            {aviso}
-            <button type="button" className={styles.avisoCerrar} onClick={cerrarAviso} aria-label="Cerrar aviso">
-              ×
-            </button>
-          </>
-        ) : null}
-      </p>
 
       <div className={styles.zona}>
         <section className={styles.seccion} aria-labelledby="despensa-ingredientes-titulo">

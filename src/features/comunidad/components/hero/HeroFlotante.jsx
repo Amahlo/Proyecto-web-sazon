@@ -339,9 +339,6 @@ export default function HeroFlotante() {
         </Canvas>
         <div className={styles.velo} />
       </div>
-      <a href="https://poly.pizza" target="_blank" rel="noreferrer" className={styles.creditos}>
-        Modelos 3D: Poly Pizza · huevo por sirkitree y ají por jeremy (CC-BY 3.0)
-      </a>
     </>
   )
 }

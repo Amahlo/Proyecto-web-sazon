@@ -36,3 +36,85 @@
   color: var(--color-surface);
   font-weight: 600;
 }
+
+.perfil {
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.perfil > h2 {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+:global([data-theme='dark']) .perfil {
+  border-color: var(--color-header-border);
+}
+
+:global([data-theme='dark']) .perfil > h2 {
+  color: var(--color-accent);
+}
+
+.perfil > p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.nutricion-perfil-chip {
+  padding: 0.5rem 1rem;
+  border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+  background: var(--color-bg-main);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.nutricion-perfil-chip:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.nutricion-perfil-chip.activo {
+  border-color: var(--color-primary-light);
+  background: var(--color-primary-light);
+  color: var(--color-sidebar-text);
+}
+
+.nutricion-perfil-chip[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:global([data-theme='dark']) .nutricion-perfil-chip {
+  border-color: var(--color-header-border);
+  background: color-mix(in srgb, var(--color-bg-secondary) 85%, black);
+}
+
+:global([data-theme='dark']) .nutricion-perfil-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .nutricion-perfil-chip.activo {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-bg-main);
+}
+
+.perfil > .ayuda {
+  margin-top: -0.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

@@ -1,37 +1,230 @@
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
+.sombra {
+  filter: drop-shadow(0 8px 18px rgb(15 23 16 / 0.16)) drop-shadow(0 1px 2px rgb(15 23 16 / 0.12));
+  transition: transform var(--transition-normal);
 }
 
-.etiqueta {
+.sombra:hover {
+  transform: translateY(-2px) rotate(-0.4deg);
+}
+
+.cupon {
+  --muesca: 0.95rem;
+  --borde-talon: 7.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--borde-talon) 1fr;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  mask:
+    radial-gradient(circle at var(--borde-talon) 0, transparent var(--muesca), #000 calc(var(--muesca) + 0.5px))
+      top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--borde-talon) 100%, transparent var(--muesca), #000 calc(var(--muesca) + 0.5px))
+      bottom / 100% 51% no-repeat;
+}
+
+.talon {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 1.25rem 0.75rem;
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 60%),
+    var(--color-hero-bg);
+  color: var(--color-sidebar-text);
+  text-align: center;
+}
+
+.talon::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--muesca) + 0.35rem);
+  right: 0;
+  bottom: calc(var(--muesca) + 0.35rem);
+  border-right: 2px dashed color-mix(in srgb, var(--color-sidebar-text) 55%, transparent);
+}
+
+.marca {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.valor {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.off {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
   font-weight: 600;
 }
 
-.codigo {
-  letter-spacing: 0.04em;
+.cuerpo {
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--color-accent) 14%, transparent) 14px 15px
+    ),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 16%, #ffffff), #ffffff 70%);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.etiqueta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .badge {
-  padding: 0.2rem 0.6rem;
+  padding: 0.15rem 0.65rem;
   border-radius: var(--radius-full);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
+}
+
+.valido .badge {
+  background: var(--color-accent);
+  color: var(--color-hero-bg);
+}
+
+.codigo {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem 0.85rem;
+  overflow-wrap: anywhere;
+  border: 2px dashed var(--color-primary-light);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
 .descripcion {
   margin: 0;
-  line-height: 1.5;
-  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--color-text);
 }
 
-.meta,
-.errorTexto {
-  margin: 0;
+.nota {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
 }
 
-.errorTexto {
-  font-weight: 700;
+.expirado .talon {
+  background: color-mix(in srgb, var(--color-text-muted) 75%, var(--color-surface));
+}
+
+.expirado .valor {
+  color: var(--color-surface);
+  text-decoration: line-through;
+}
+
+.expirado .cuerpo {
+  background: color-mix(in srgb, var(--color-text-muted) 8%, var(--color-surface));
+}
+
+.expirado .codigo {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+.expirado .badge {
+  background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface));
+  color: var(--color-danger);
+}
+
+.sello {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  padding: 0.2rem 0.7rem;
+  border: 3px solid color-mix(in srgb, var(--color-danger) 70%, transparent);
+  border-radius: 0.5rem;
+  color: color-mix(in srgb, var(--color-danger) 75%, transparent);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateY(-50%) rotate(-12deg);
+  pointer-events: none;
+}
+
+:global([data-theme='dark']) .cuerpo {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--color-accent) 6%, transparent) 14px 15px
+    ),
+    var(--color-surface);
+}
+
+:global([data-theme='dark']) .codigo {
+  border-color: var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .talon {
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 60%),
+    color-mix(in srgb, var(--color-hero-bg) 70%, black);
+}
+
+:global([data-theme='dark']) .expirado .badge,
+:global([data-theme='dark']) .sello {
+  border-color: #ff8a80;
+  color: #ff8a80;
+}
+
+@media (max-width: 420px) {
+  .cupon {
+    --borde-talon: 6rem;
+  }
+
+  .valor {
+    font-size: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sombra {
+    transition: none;
+  }
+
+  .sombra:hover {
+    transform: none;
+  }
 }

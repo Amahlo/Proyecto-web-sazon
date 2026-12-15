@@ -134,7 +134,6 @@
   color: var(--color-danger);
 }
 
-/* ===== G1-PRE · Presentaciones · edición (HU 4.3) · inicio ===== */
 .rowEditing {
   background-color: color-mix(in srgb, var(--color-primary) 8%, transparent);
 }
@@ -156,4 +155,106 @@
   background-color: var(--color-bg-secondary);
   border-color: var(--color-primary);
 }
-/* ===== G1-PRE · Presentaciones · edición (HU 4.3) · fin ===== */
+
+.wrapper {
+  margin-top: 0;
+}
+
+.title {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.tableResponsive {
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-light) transparent;
+}
+
+.caption {
+  padding: 0.875rem 1.25rem;
+  font-size: var(--text-xs);
+}
+
+.th {
+  padding: 0.75rem 1.25rem;
+  background: var(--color-hero-bg);
+  color: var(--color-sidebar-text);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+}
+
+.td {
+  padding: 0.75rem 1.25rem;
+  color: var(--color-text);
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--color-primary-light) 8%, transparent);
+}
+
+.statusBadge {
+  padding: 0.25rem 0.7rem;
+  font-size: var(--text-xs);
+}
+
+.editButton {
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.35rem 0.9rem;
+  font-size: var(--text-xs);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.editButton:hover {
+  border-color: var(--color-primary-light);
+  background: var(--color-primary-light);
+  color: var(--color-sidebar-text);
+}
+
+.statusCard {
+  border-radius: 1.5rem;
+}
+
+:global([data-theme='dark']) .tableResponsive {
+  border-color: var(--color-header-border);
+}
+
+:global([data-theme='dark']) .title {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .editButton {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .th {
+  background: color-mix(in srgb, var(--color-hero-bg) 70%, black);
+}
+
+:global([data-theme='dark']) .row:hover {
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+:global([data-theme='dark']) .badgeAvailable {
+  color: var(--color-accent);
+}
+
+:global([data-theme='dark']) .editButton:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-main);
+}

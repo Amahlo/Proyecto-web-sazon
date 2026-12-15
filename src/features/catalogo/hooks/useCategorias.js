@@ -1,26 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
 import { productoServicio } from '@/features/catalogo/services/productoServicio'
 
-/**
- * Custom Hook para gestionar el listado, creación y consulta por ID de categorías de productos.
- * Encapsula estados de carga, creación, detalle, errores y manejo de registros inexistentes (null).
- *
- * @returns {{
- *   categorias: Array<{ idCategoria: number, nombreCategoria: string, descripcion?: string, activa?: boolean }>,
- *   isLoading: boolean,
- *   isCreating: boolean,
- *   error: string | null,
- *   isEmpty: boolean,
- *   categoriaSeleccionadaId: number | null,
- *   categoriaDetalle: { idCategoria: number, nombreCategoria: string, descripcion?: string, activa?: boolean } | null,
- *   isLoadingDetalle: boolean,
- *   errorDetalle: string | null,
- *   recargarCategorias: () => Promise<void>,
- *   crearCategoria: (nuevaCategoria: { idCategoria: number | string, nombreCategoria: string, descripcion?: string }) => Promise<object>,
- *   consultarCategoriaPorId: (id: number | string) => Promise<object | null>,
- *   limpiarDetalle: () => void
- * }}
- */
+const leerCategorias = async () => {
+  try {
+    const data = await productoServicio.listarCategorias()
+    return { lista: Array.isArray(data) ? data : [], mensaje: null }
+  } catch (err) {
+    return {
+      lista: [],
+      mensaje: err?.message || 'No fue posible cargar las categorías del catálogo.',
+    }
+  }
+}
+
 export function useCategorias() {
   const [categorias, setCategorias] = useState([])
   const [isLoading, setIsLoading] = useState(true)
@@ -32,24 +24,27 @@ export function useCategorias() {
   const [isLoadingDetalle, setIsLoadingDetalle] = useState(false)
   const [errorDetalle, setErrorDetalle] = useState(null)
 
+  const aplicarResultado = useCallback(({ lista, mensaje }) => {
+    setCategorias(lista)
+    setError(mensaje)
+    setIsLoading(false)
+  }, [])
+
   const cargarCategorias = useCallback(async () => {
     setIsLoading(true)
     setError(null)
-
-    try {
-      const data = await productoServicio.listarCategorias()
-      setCategorias(Array.isArray(data) ? data : [])
-    } catch (err) {
-      setError(err?.message || 'No fue posible cargar las categorías del catálogo.')
-      setCategorias([])
-    } finally {
-      setIsLoading(false)
-    }
-  }, [])
+    aplicarResultado(await leerCategorias())
+  }, [aplicarResultado])
 
   useEffect(() => {
-    cargarCategorias()
-  }, [cargarCategorias])
+    let activo = true
+    leerCategorias().then((resultado) => {
+      if (activo) aplicarResultado(resultado)
+    })
+    return () => {
+      activo = false
+    }
+  }, [aplicarResultado])
 
   const crearCategoria = useCallback(async (nuevaCategoria) => {
     setIsCreating(true)

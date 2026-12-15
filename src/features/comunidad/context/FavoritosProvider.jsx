@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FavoritosContext } from '@/features/comunidad/context/favoritosContextStore'
-import { comunidadService } from '@/features/comunidad/services/comunidadService'
+import { comunidadService, suscribirFavoritos } from '@/features/comunidad/services/comunidadService'
 
 export function FavoritosProvider({ idUsuario, children }) {
   const [ids, setIds] = useState([])
@@ -26,6 +26,8 @@ export function FavoritosProvider({ idUsuario, children }) {
       vigente = false
     }
   }, [idUsuario])
+
+  useEffect(() => suscribirFavoritos(setIds), [])
 
   const esFavorito = useCallback((idReceta) => ids.includes(String(idReceta)), [ids])
 

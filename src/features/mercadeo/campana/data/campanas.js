@@ -5,6 +5,7 @@ export const CAMPANAS_SEMILLA = [
         descripcion: 'Cocina 3 recetas con Doria y gana 150 puntos',
         puntos: 150,
         vigenciaHasta: '2026-12-30',
+        imagen: 'https://www.themealdb.com/images/media/meals/sutysw1468247559.jpg',
     },
     {
         id: 2,
@@ -12,6 +13,7 @@ export const CAMPANAS_SEMILLA = [
         descripcion: 'Prepara 2 postres con productos Noel y gana 80 puntos',
         puntos: 80,
         vigenciaHasta: '2026-12-15',
+        imagen: 'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
     },
     {
         id: 3,
@@ -19,6 +21,7 @@ export const CAMPANAS_SEMILLA = [
         descripcion: 'Comparte una receta navideña con la comunidad y gana 50 puntos',
         puntos: 50,
         vigenciaHasta: '2026-12-24',
+        imagen: 'https://www.themealdb.com/images/media/meals/ldnrm91576791881.jpg',
     },
     {
         id: 4,
@@ -26,6 +29,7 @@ export const CAMPANAS_SEMILLA = [
         descripcion: 'Comparte 2 recetas con Pietrán y gana 120 puntos',
         puntos: 120,
         vigenciaHasta: '2027-01-15',
+        imagen: 'https://www.themealdb.com/images/media/meals/vussxq1511882648.jpg',
     },
     {
         id: 5,
@@ -33,5 +37,6 @@ export const CAMPANAS_SEMILLA = [
         descripcion: 'Arma 5 loncheras con productos Jet y gana 100 puntos',
         puntos: 100,
         vigenciaHasta: '2027-02-28',
+        imagen: 'https://www.themealdb.com/images/media/meals/xutquv1505330523.jpg',
     },
 ]

@@ -1,0 +1,76 @@
+.tarjeta {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--color-hero-bg);
+  color: var(--color-sidebar-text);
+  box-shadow: var(--shadow-md);
+}
+
+.tarjeta::before {
+  position: absolute;
+  inset: -50% -30% auto auto;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 40%, transparent) 0%, transparent 65%);
+  content: '';
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.tarjeta > * {
+  position: relative;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.etiqueta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nivel {
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-hero-bg);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.puntos {
+  color: var(--color-sidebar-text);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.faltan,
+.estado {
+  color: color-mix(in srgb, var(--color-sidebar-text) 80%, transparent);
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: #ffb4a8;
+}
+
+:global([data-theme='dark']) .tarjeta {
+  border: 1px solid var(--color-header-border);
+}

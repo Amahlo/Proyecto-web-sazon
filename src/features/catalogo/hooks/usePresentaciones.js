@@ -1,42 +1,51 @@
 import { useCallback, useEffect, useState } from 'react'
 import { productoServicio } from '../services/productoServicio'
 
+const leerPresentaciones = async () => {
+  try {
+    const data = await productoServicio.listarPresentaciones()
+    return { lista: Array.isArray(data) ? data : [], mensaje: null }
+  } catch (err) {
+    return {
+      lista: [],
+      mensaje: err?.message || 'No fue posible cargar las presentaciones comerciales.',
+    }
+  }
+}
+
 export function usePresentaciones() {
   const [presentaciones, setPresentaciones] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const cargarPresentaciones = useCallback(async () => {
-    try {
-      setIsLoading(true)
-      setError(null)
-      const data = await productoServicio.listarPresentaciones()
-      setPresentaciones(Array.isArray(data) ? data : [])
-    } catch (err) {
-      setError(
-        err?.message ||
-          'No fue posible cargar las presentaciones comerciales.'
-      )
-    } finally {
-      setIsLoading(false)
-    }
+  const aplicarResultado = useCallback(({ lista, mensaje }) => {
+    if (mensaje) setError(mensaje)
+    else setPresentaciones(lista)
+    setIsLoading(false)
   }, [])
+
+  const cargarPresentaciones = useCallback(async () => {
+    setIsLoading(true)
+    setError(null)
+    aplicarResultado(await leerPresentaciones())
+  }, [aplicarResultado])
 
   useEffect(() => {
-    cargarPresentaciones()
-  }, [cargarPresentaciones])
+    let activo = true
+    leerPresentaciones().then((resultado) => {
+      if (activo) aplicarResultado(resultado)
+    })
+    return () => {
+      activo = false
+    }
+  }, [aplicarResultado])
 
   const registrarPresentacion = useCallback(async (datosPresentacion) => {
-    try {
-      const creada = await productoServicio.crearPresentacion(datosPresentacion)
-      setPresentaciones((prev) => [creada, ...prev])
-      return creada
-    } catch (err) {
-      throw err
-    }
+    const creada = await productoServicio.crearPresentacion(datosPresentacion)
+    setPresentaciones((prev) => [creada, ...prev])
+    return creada
   }, [])
 
-  // ===== G1-PRE · Presentaciones · edición (HU 4.3) · inicio =====
   const cargarPresentacionParaEdicion = useCallback(
     async (idPresentacion) => {
       return productoServicio.buscarPresentacionPorId(idPresentacion, presentaciones)
@@ -79,7 +88,6 @@ export function usePresentaciones() {
     },
     []
   )
-  // ===== G1-PRE · Presentaciones · edición (HU 4.3) · fin =====
 
   return {
     presentaciones,

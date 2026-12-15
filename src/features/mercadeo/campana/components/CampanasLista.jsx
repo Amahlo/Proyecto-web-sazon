@@ -46,6 +46,7 @@ function CampanasLista({ onPuntosGanados }) {
           idCampana={campana.id}
           titulo={campana.titulo}
           descripcion={campana.descripcion}
+          imagen={campana.imagen}
           puntos={campana.puntos}
           vigenciaHasta={campana.vigenciaHasta}
           participando={idsValidos.includes(campana.id)}

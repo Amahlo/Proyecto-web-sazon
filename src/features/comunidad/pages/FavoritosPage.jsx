@@ -6,6 +6,7 @@ import { IconoCorazon } from '@/features/comunidad/components/Iconos'
 import RejillaRecetas from '@/features/comunidad/components/RejillaRecetas'
 import ResumenFavoritos from '@/features/comunidad/components/ResumenFavoritos'
 import SeccionTitulo from '@/features/comunidad/components/SeccionTitulo'
+import { useFavoritasRecetario } from '@/features/comunidad/hooks/useFavoritasRecetario'
 import { useFavoritos } from '@/features/comunidad/hooks/useFavoritos'
 import { useRankingRecetas } from '@/features/comunidad/hooks/useRankingRecetas'
 import { RECETAS_COMUNIDAD } from '@/features/comunidad/services/comunidad'
@@ -19,14 +20,17 @@ function FavoritosPage() {
     () => RECETAS_COMUNIDAD.filter((receta) => ids.includes(String(receta.id))),
     [ids],
   )
+  const delRecetario = useFavoritasRecetario()
+  const total = favoritas.length + delRecetario.length
+  const todas = useMemo(() => [...favoritas, ...delRecetario], [favoritas, delRecetario])
   const { ranking } = useRankingRecetas(favoritas)
   const resumenes = useMemo(
     () => Object.fromEntries(ranking.map((item) => [item.receta.id, item.resumen])),
     [ranking],
   )
   const resumen = useMemo(
-    () => resumirFavoritos(favoritas.map((receta) => ({ receta, resumen: resumenes[receta.id] }))),
-    [favoritas, resumenes],
+    () => resumirFavoritos(todas.map((receta) => ({ receta, resumen: resumenes[receta.id] }))),
+    [todas, resumenes],
   )
 
   return (
@@ -44,11 +48,15 @@ function FavoritosPage() {
           id="favoritas-titulo"
           sobretitulo="Tu colección personal"
           titulo="Mis favoritos"
-          complemento={`${favoritas.length} de ${RECETAS_COMUNIDAD.length} recetas`}
+          complemento={
+            delRecetario.length > 0
+              ? `${favoritas.length} de Comunidad · ${delRecetario.length} del Recetario`
+              : `${favoritas.length} de ${RECETAS_COMUNIDAD.length} recetas`
+          }
         />
         {cargando && <EstadoVista tipo="cargando" mensaje="Cargando tus favoritos…" />}
         {error && <EstadoVista tipo="error" mensaje={error} />}
-        {!cargando && !error && favoritas.length === 0 && (
+        {!cargando && !error && total === 0 && (
           <EstadoVista
             tipo="vacio"
             titulo="Tu colección empieza aquí"
@@ -56,9 +64,9 @@ function FavoritosPage() {
             accion={<Link to="/comunidad/valoraciones">Explorar recetas</Link>}
           />
         )}
-        {!cargando && !error && favoritas.length > 0 && (
+        {!cargando && !error && total > 0 && (
           <RejillaRecetas
-            recetas={favoritas}
+            recetas={todas}
             resumenes={resumenes}
             etiqueta="Mis favoritos"
             relleno={{

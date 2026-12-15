@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario'
 import styles from './ProductForm.module.css'
 
 const ESTADO_INICIAL = {
@@ -17,10 +18,39 @@ const normalizar = (texto = '') =>
     .toLowerCase()
     .trim()
 
-/**
-- Formulario desplegable y controlado para el alta y edición de productos Nutresa
-- con validación de tipos HTML5 e integridad referencial de llaves foráneas.
- */
+const estadoDesdeProducto = (productoAEditar, marcas, categorias) => {
+  if (!productoAEditar) return ESTADO_INICIAL
+
+  const marcaEncontrada = (marcas || []).find(
+    (m) =>
+      Number(m.idMarca ?? m.id) === Number(productoAEditar.idMarca) ||
+      normalizar(m.nombreMarca ?? m.nombre) === normalizar(productoAEditar.marca),
+  )
+
+  const categoriaEncontrada = (categorias || []).find(
+    (c) =>
+      Number(c.idCategoria ?? c.id) === Number(productoAEditar.idCategoria) ||
+      normalizar(c.nombreCategoria ?? c.nombre) === normalizar(productoAEditar.categoria),
+  )
+
+  return {
+    nombre: productoAEditar.nombre || '',
+    idMarca: marcaEncontrada ? String(marcaEncontrada.idMarca ?? marcaEncontrada.id) : '',
+    idCategoria: categoriaEncontrada
+      ? String(categoriaEncontrada.idCategoria ?? categoriaEncontrada.id)
+      : '',
+    presentacionGramos: productoAEditar.presentacionGramos
+      ? String(productoAEditar.presentacionGramos)
+      : '500',
+    imagen:
+      typeof productoAEditar.imagen === 'string' &&
+      productoAEditar.imagen.startsWith('http')
+        ? productoAEditar.imagen
+        : '',
+    descripcion: productoAEditar.descripcion || '',
+  }
+}
+
 function ProductForm({
   marcas = [],
   categorias = [],
@@ -28,61 +58,28 @@ function ProductForm({
   productoAEditar = null,
   onActualizarProducto,
   onCancelarEdicion,
-  accionSecundaria = null,
+  abierto = false,
 }) {
-  const [abierto, setAbierto] = useState(false)
-  const [formData, setFormData] = useState(ESTADO_INICIAL)
+  const [origen, setOrigen] = useState({ producto: productoAEditar, marcas, categorias })
+  const [formData, setFormData] = useState(() =>
+    estadoDesdeProducto(productoAEditar, marcas, categorias),
+  )
   const [errores, setErrores] = useState({})
   const [enviando, setEnviando] = useState(false)
   const [mensajeEstado, setMensajeEstado] = useState(null)
 
   const esModoEdicion = Boolean(productoAEditar)
 
-  useEffect(() => {
-    if (!productoAEditar) return
-
-    const marcaEncontrada = (marcas || []).find(
-      (m) =>
-        Number(m.idMarca ?? m.id) === Number(productoAEditar.idMarca) ||
-        normalizar(m.nombreMarca ?? m.nombre) === normalizar(productoAEditar.marca),
-    )
-
-    const categoriaEncontrada = (categorias || []).find(
-      (c) =>
-        Number(c.idCategoria ?? c.id) === Number(productoAEditar.idCategoria) ||
-        normalizar(c.nombreCategoria ?? c.nombre) === normalizar(productoAEditar.categoria),
-    )
-
-    setFormData({
-      nombre: productoAEditar.nombre || '',
-      idMarca: marcaEncontrada ? String(marcaEncontrada.idMarca ?? marcaEncontrada.id) : '',
-      idCategoria: categoriaEncontrada
-        ? String(categoriaEncontrada.idCategoria ?? categoriaEncontrada.id)
-        : '',
-      presentacionGramos: productoAEditar.presentacionGramos
-        ? String(productoAEditar.presentacionGramos)
-        : '500',
-      imagen:
-        typeof productoAEditar.imagen === 'string' &&
-        productoAEditar.imagen.startsWith('http')
-          ? productoAEditar.imagen
-          : '',
-      descripcion: productoAEditar.descripcion || '',
-    })
-    setErrores({})
-    setMensajeEstado(null)
-    setAbierto(true)
-  }, [productoAEditar, marcas, categorias])
-
-  const handleAbrir = () => {
-    setFormData(ESTADO_INICIAL)
-    setErrores({})
-    setMensajeEstado(null)
-    setAbierto(true)
+  if (origen.producto !== productoAEditar || origen.marcas !== marcas || origen.categorias !== categorias) {
+    setOrigen({ producto: productoAEditar, marcas, categorias })
+    if (productoAEditar) {
+      setFormData(estadoDesdeProducto(productoAEditar, marcas, categorias))
+      setErrores({})
+      setMensajeEstado(null)
+    }
   }
 
   const handleCerrar = () => {
-    setAbierto(false)
     setFormData(ESTADO_INICIAL)
     setErrores({})
     setMensajeEstado(null)
@@ -187,18 +184,13 @@ function ProductForm({
     }
   }
 
-  if (!abierto) {
-    return (
-      <div className={styles.toggleBar}>
-        <button type="button" className={styles.openBtn} onClick={handleAbrir}>
-          + Agregar producto nuevo
-        </button>
-        {accionSecundaria}
-      </div>
-    )
-  }
+  if (!abierto) return null
 
   return (
+    <VentanaFormulario
+      etiqueta={esModoEdicion ? 'Editar producto' : 'Registrar nuevo producto'}
+      onCerrar={handleCerrar}
+    >
     <section className={styles.formCard} aria-labelledby="nuevo-producto-titulo">
       <header className={styles.formHeader}>
         <div>
@@ -211,15 +203,6 @@ function ProductForm({
               : 'Asocia el producto a una marca y categoría oficial del portafolio Nutresa.'}
           </p>
         </div>
-
-        <button
-          type="button"
-          className={styles.closeIconBtn}
-          onClick={handleCerrar}
-          aria-label="Cerrar formulario de producto"
-        >
-          ✕ Cerrar
-        </button>
       </header>
 
       {mensajeEstado ? (
@@ -384,6 +367,7 @@ function ProductForm({
         </div>
       </form>
     </section>
+    </VentanaFormulario>
   )
 }
 

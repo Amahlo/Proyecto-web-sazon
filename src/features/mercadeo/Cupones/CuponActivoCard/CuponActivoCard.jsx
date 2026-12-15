@@ -16,7 +16,7 @@ export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
           setCupon(data)
         }
       } catch {
-        // Si no hay cupón activo o falla la consulta inicial, no mostramos nada
+        if (activo) setCupon(null)
       } finally {
         if (activo) setCargando(false)
       }
@@ -28,7 +28,6 @@ export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
     }
   }, [])
 
-  // No mostrar nada mientras carga inicialmente ni cuando no hay cupón aplicado
   if (cargando && !cuponExterno) {
     return null
   }
@@ -48,18 +47,40 @@ export default function CuponActivoCard({ cuponExterno, estadoValidacion }) {
   const etiquetaEstado =
     validacionDelCupon?.estado || cuponActual.estado || (esValido ? 'Válido' : 'Expirado')
 
+  const descuento = cuponActual.descuento
+  const esPorcentaje = !cuponActual.tipo || cuponActual.tipo === 'porcentaje'
+  const valorDescuento = descuento ? (esPorcentaje ? `${descuento}%` : `$${descuento}`) : '%'
+
   return (
-    <article
-      className={`mercadeo-cupon-card ${esValido ? 'mercadeo-cupon-valido' : 'mercadeo-cupon-invalido'}`}
-    >
-      <div className={styles.header}>
-        <span className={styles.etiqueta}>Cupón aplicado:</span>
-        <strong className={styles.codigo}>{cuponActual.codigoCupon}</strong>
-        <span className={styles.badge}>{etiquetaEstado}</span>
-      </div>
-      {cuponActual.descripcion && (
-        <p className={styles.descripcion}>{cuponActual.descripcion}</p>
-      )}
-    </article>
+    <div className={styles.sombra}>
+      <article
+        className={`${styles.cupon} ${esValido ? styles.valido : styles.expirado}`}
+        aria-label={`Cupón ${cuponActual.codigoCupon}: ${etiquetaEstado}`}
+      >
+        <div className={styles.talon}>
+          <span className={styles.marca}>Sa·zón</span>
+          <strong className={styles.valor}>{valorDescuento}</strong>
+          <span className={styles.off}>de descuento</span>
+        </div>
+
+        <div className={styles.cuerpo}>
+          <div className={styles.cabecera}>
+            <span className={styles.etiqueta}>Cupón aplicado</span>
+            <span className={styles.badge}>{etiquetaEstado}</span>
+          </div>
+          <strong className={styles.codigo}>{cuponActual.codigoCupon}</strong>
+          {cuponActual.descripcion && <p className={styles.descripcion}>{cuponActual.descripcion}</p>}
+          <span className={styles.nota}>
+            {esValido ? 'Se descuenta en tu próxima compra' : 'Este cupón ya no se puede usar'}
+          </span>
+        </div>
+
+        {!esValido && (
+          <span className={styles.sello} aria-hidden="true">
+            Expirado
+          </span>
+        )}
+      </article>
+    </div>
   )
 }

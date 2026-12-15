@@ -3,7 +3,7 @@ import { useAuth } from '@/core/context/useAuth'
 import botonesStyles from '@/features/recetario/styles/recetarioBotones.module.css'
 import styles from './RecetaBtnNuevo.module.css'
 
-function RecetaBtnNuevo() {
+function RecetaBtnNuevo({ onAbrir }) {
   const { isAuthenticated } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -11,6 +11,11 @@ function RecetaBtnNuevo() {
   function handleClick() {
     if (!isAuthenticated) {
       navigate('/login', { state: { from: location.pathname } })
+      return
+    }
+
+    if (onAbrir) {
+      onAbrir()
       return
     }
 
@@ -22,6 +27,7 @@ function RecetaBtnNuevo() {
       className={`${botonesStyles.boton} ${botonesStyles.botonPrimario} ${styles['receta-btn-nuevo']}`}
       onClick={handleClick}
       type="button"
+      aria-haspopup={onAbrir ? 'dialog' : undefined}
     >
       <span aria-hidden="true">+</span>
       Nueva receta

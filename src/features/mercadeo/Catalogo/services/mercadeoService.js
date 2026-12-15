@@ -4,28 +4,28 @@ const RECOMPENSAS_MOCK = [
     nombre: 'Café de la casa',
     descripcion: 'Un café artesanal recién molido, cortesía de Sazón.',
     costoPuntos: 120,
-    imagen: 'https://placehold.co/400x240?text=Caf%C3%A9',
+    imagen: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80',
   },
   {
     id: 2,
     nombre: 'Postre del día',
     descripcion: 'Elige tu postre favorito: tres leches, brownie o flan de coco.',
     costoPuntos: 250,
-    imagen: 'https://placehold.co/400x240?text=Postre',
+    imagen: 'https://www.themealdb.com/images/media/meals/yypvst1511386427.jpg',
   },
   {
     id: 3,
     nombre: 'Cena para dos',
     descripcion: 'Menú completo con entrada, plato fuerte y bebida para dos personas.',
     costoPuntos: 900,
-    imagen: 'https://placehold.co/400x240?text=Cena',
+    imagen: 'https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg',
   },
   {
     id: 4,
     nombre: 'Descuento del 20 %',
     descripcion: 'Cupón válido en tu próxima compra de la despensa virtual.',
     costoPuntos: 400,
-    imagen: 'https://placehold.co/400x240?text=20%25',
+    imagen: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80',
   },
 ];
 

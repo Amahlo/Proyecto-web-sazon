@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useInclinacion3D } from '@/features/comunidad/hooks/useInclinacion3D'
 import styles from './ProductCard.module.css'
 
-/**
- * Tarjeta semántica de producto para la vitrina del catálogo Nutresa
- * con menú desplegable de 3 puntos para editar y eliminar.
- */
 function ProductCard({
   id,
   nombre = '',
@@ -17,6 +14,7 @@ function ProductCard({
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const menuRef = useRef(null)
+  const inclinacion = useInclinacion3D(5)
   const altText = `${nombre} de la marca ${marca}, categoría ${categoria}`
 
   useEffect(() => {
@@ -60,7 +58,11 @@ function ProductCard({
   }
 
   return (
-    <article className={`${styles.catalogoProductoTarjeta} catalogo-producto-tarjeta`}>
+    <article
+      className={`${styles.catalogoProductoTarjeta} catalogo-producto-tarjeta`}
+      data-menu-abierto={menuAbierto}
+      {...inclinacion}
+    >
       {onEditar || onEliminar ? (
         <div className={styles.menuContainer} ref={menuRef}>
           <button

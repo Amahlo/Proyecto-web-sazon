@@ -19,6 +19,8 @@ import {
 } from '@/features/recetario/components/IconosRecetario/IconosRecetario'
 import RecetaBtnNuevo from '@/features/recetario/components/RecetaBtnNuevo/RecetaBtnNuevo'
 import RecetaBuscador from '@/features/recetario/components/RecetaBuscador/RecetaBuscador'
+import EditorReceta from '@/features/recetario/components/EditorReceta/EditorReceta'
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario'
 import TarjetaInclinable from '@/features/recetario/components/TarjetaInclinable/TarjetaInclinable'
 import useFavoritosRecetas from '@/features/recetario/hooks/useFavoritosRecetas'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
@@ -124,6 +126,14 @@ function RecetarioPage() {
   const [categoriaRapida, setCategoriaRapida] = useState('todos')
   const [busqueda, setBusqueda] = useState('')
   const [imagenesFallidas, setImagenesFallidas] = useState({})
+  const [editorAbierto, setEditorAbierto] = useState(false)
+  const [avisoGuardado, setAvisoGuardado] = useState('')
+
+  function alGuardarReceta() {
+    setEditorAbierto(false)
+    setAvisoGuardado('Receta guardada correctamente.')
+    cargarRecetas()
+  }
 
   useEffect(() => {
     cargarRecetas()
@@ -195,21 +205,43 @@ function RecetarioPage() {
                 <span>· Comunidad</span>
               </Link>
             )}
-            <RecetaBtnNuevo />
+            <RecetaBtnNuevo onAbrir={() => setEditorAbierto(true)} />
           </div>
         }
       />
 
+      {avisoGuardado && <Alerta tipo="success">{avisoGuardado}</Alerta>}
       {error && <Alerta tipo="error">{error}</Alerta>}
+
+      {editorAbierto && (
+        <VentanaFormulario etiqueta="Nueva receta" onCerrar={() => setEditorAbierto(false)} amplia>
+          <div className={styles.ventanaReceta}>
+            <EditorReceta
+              onGuardado={alGuardarReceta}
+              cabecera={(totalIngredientes) => (
+                <header className={styles.ventanaCabecera}>
+                  <p className={styles.ventanaSobretitulo}>Sa·zón · Recetario</p>
+                  <h2 className={styles.ventanaTitulo}>Nueva receta</h2>
+                  <p className={styles.ventanaDescripcion}>
+                    Completa la información para crear tu receta ·{' '}
+                    {totalIngredientes} {totalIngredientes === 1 ? 'ingrediente' : 'ingredientes'}
+                  </p>
+                </header>
+              )}
+            />
+          </div>
+        </VentanaFormulario>
+      )}
       {isLoading && <p role="status">Cargando recetas...</p>}
 
       {!isLoading && !error && recetas.length > 0 && (
         <div className={styles.filtrosSeccion}>
-          <RecetaBuscador termino={busqueda} onChangeTermino={setBusqueda} />
-          <div className={filtroStyles.filtrosPanel} aria-label="Filtros de recetas">
+          <div className={filtroStyles.barra} role="search" aria-label="Buscar y filtrar recetas">
+            <RecetaBuscador termino={busqueda} onChangeTermino={setBusqueda} integrado />
+            <span className={filtroStyles.separador} aria-hidden="true" />
             <div className={filtroStyles.filtrosControles}>
               <label className={filtroStyles.filtroGrupo}>
-                <span className={filtroStyles.filtroEtiqueta}>Tiempo</span>
+                <span className={filtroStyles.filtroEtiqueta}>Tiempo:</span>
                 <select
                   className={filtroStyles.filtroSelect}
                   value={filtroTiempo}
@@ -223,7 +255,7 @@ function RecetarioPage() {
               </label>
 
               <label className={filtroStyles.filtroGrupo}>
-                <span className={filtroStyles.filtroEtiqueta}>Dificultad</span>
+                <span className={filtroStyles.filtroEtiqueta}>Dificultad:</span>
                 <select
                   className={filtroStyles.filtroSelect}
                   value={filtroDificultad}

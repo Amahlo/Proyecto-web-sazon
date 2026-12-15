@@ -1,23 +1,35 @@
-const formatearNumero = (valor) => new Intl.NumberFormat('es-CO').format(Number(valor) || 0);
+import styles from './ListaMercado.module.css';
 
-export default function ResumenMercado({ resumen }) {
-  const { recetas = 0, enDespensa = 0, porComprar = 0, comprados = 0 } = resumen ?? {};
+const formatear = (valor) => new Intl.NumberFormat('es-CO').format(Number(valor) || 0);
 
-  const tarjetas = [
-    { etiqueta: 'Recetas del plan', valor: formatearNumero(recetas) },
-    { etiqueta: 'Ya en despensa', valor: `${formatearNumero(enDespensa)} ítems` },
-    { etiqueta: 'Por comprar', valor: `${formatearNumero(porComprar)} ítems` },
-    { etiqueta: 'Comprados', valor: `${formatearNumero(comprados)} ítems` },
-  ];
+export default function ResumenMercado({ total = 0, comprados = 0, recetas = 0, enDespensa = 0 }) {
+  const porcentaje = total > 0 ? Math.round((comprados / total) * 100) : 0;
+  const completo = total > 0 && comprados === total;
 
   return (
-    <dl className="planificador-stats" aria-label="Resumen de la lista de mercado">
-      {tarjetas.map((tarjeta) => (
-        <div key={tarjeta.etiqueta} className="planificador-tarjeta planificador-resumen-card">
-          <dt>{tarjeta.etiqueta}</dt>
-          <dd>{tarjeta.valor}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className={styles.progreso}>
+      <div className={styles.progresoCabecera}>
+        <p className={styles.progresoTitulo}>
+          <strong>{formatear(comprados)}</strong> de {formatear(total)} comprados
+        </p>
+        <p className={styles.progresoEstado}>
+          {completo ? '¡Mercado completo!' : `${formatear(total - comprados)} por comprar`}
+        </p>
+      </div>
+      <div
+        className={styles.barra}
+        role="progressbar"
+        aria-label="Progreso del mercado"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={porcentaje}
+      >
+        <span className={styles.barraRelleno} style={{ width: `${porcentaje}%` }} />
+      </div>
+      <ul className={styles.progresoDatos}>
+        <li>{formatear(recetas)} recetas del plan</li>
+        <li>{formatear(enDespensa)} ya en tu despensa</li>
+      </ul>
+    </div>
   );
 }

@@ -1,6 +1,49 @@
 # Sazón
 
+> ⚠️ **Aviso de uso educativo (sin fines de lucro):** Este proyecto es de carácter educativo y no tiene fines comerciales. El uso de nombres, marcas, identidad visual y referencias comerciales del Grupo Nutresa se realiza exclusivamente con propósitos académicos. Todos los derechos de marca y uso comercial pertenecen a sus propietarios. Si se considera que este proyecto infringe normas de uso de marca o propiedad intelectual, será modificado o desmontado a solicitud de los propietarios.
+
 Aplicación web construida con **React**, **Vite** y **JavaScript**, diseñada bajo una arquitectura modular (**Core + Features**) para permitir el trabajo paralelo y escalable de múltiples equipos de desarrollo.
+
+---
+
+##  Participantes del Proyecto
+
+### Estudiantes
+
+- Ávila Rodríguez Jorge Andres
+- Botero Giraldo José Manuel
+- Cardenas Obando Julian David
+- Chaves Rivero Jorge Alexander
+- Ciro Naranjo Verónica
+- Correa Builes Jose David
+- Cruz Osorio Cristian Camilo
+- David Piedrahita Andrés Felipe
+- Gomez Aguilar Miguel
+- Graciano Valderrama Marlon
+- Hernandez Misas Deerly Jharik
+- Hincapié Usuga Johann Felipe
+- Isaza Vásquez Juan Felipe
+- Loaiza García Luis Fernando
+- Lombana Osorio Catalina
+- Muñoz Tobon Estefania
+- Ocampo Vargas Santiago
+- Ortega Pertuz Katherin
+- Pérez Higuita Hernán Darío
+- Reinoso Bonilla Deily Yuliana
+- Rivera Acosta José Javier
+- Samudio Urán Miguel Ángel
+- Tique Marin Carlos Duvan
+- Urrego Escobar Maria Paz
+- Valencia Estrada Juan Camilo
+- Valencia Martinez José David
+- Vélez Hurtado Andrés
+- Zambrano Colon Diogenes Gregorio
+
+### Docente
+
+- Jaime Zapata
+- Juan Jose Gallego 
+- Santiago Yosa González
 
 ---
 
