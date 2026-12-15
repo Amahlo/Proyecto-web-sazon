@@ -193,8 +193,8 @@ describe('Reportes y moderación', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
 
     await irAPestana(usuario, 'Moderación')
-    const tabla = await screen.findByRole('table')
-    const fila = within(tabla).getByText('Contenido duplicado').closest('tr')
+    const listaReportes = await screen.findByRole('list', { name: 'Reportes' })
+    const fila = within(listaReportes).getByText('Contenido duplicado').closest('article')
     expect(within(fila).getByText('pendiente')).toBeTruthy()
     expect(within(fila).getByText('Pasta Penne Doria con Rodajas Ranchera Zenú')).toBeTruthy()
   })
@@ -204,11 +204,12 @@ describe('Reportes y moderación', () => {
     renderizarEn('/comunidad/moderacion')
 
     const resumen = await screen.findByRole('list', { name: 'Resumen de reportes' })
-    await screen.findByRole('table')
+    await screen.findByRole('list', { name: 'Reportes' })
     expect(within(resumen).getByText('Pendientes').previousElementSibling.textContent).toBe('3')
 
     await usuario.click(screen.getByRole('button', { name: 'Bloquear reporte #1' }))
 
+    await usuario.click(await screen.findByRole('button', { name: /^Bloqueados/ }))
     expect(await screen.findByText('bloqueado')).toBeTruthy()
     expect(within(resumen).getByText('Pendientes').previousElementSibling.textContent).toBe('2')
     expect(within(resumen).getByText('Bloqueados').previousElementSibling.textContent).toBe('1')
