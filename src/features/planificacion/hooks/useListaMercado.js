@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { mercadoServicio } from '../services/mercadoServicio';
 import { planServicio } from '../services/planServicio';
+import { mostrarAviso } from '@/features/comunidad/utils/avisos';
 
 const conEstadoItem = (items, idItem, comprado) =>
   items.map((item) =>
@@ -60,7 +61,6 @@ export function useListaMercado(idPlan) {
   });
   const [procesando, setProcesando] = useState(false);
   const [errorAccion, setErrorAccion] = useState(null);
-  const [exito, setExito] = useState(null);
 
   useEffect(() => {
     let activo = true;
@@ -126,7 +126,6 @@ export function useListaMercado(idPlan) {
   const generar = useCallback(async () => {
     setProcesando(true);
     setErrorAccion(null);
-    setExito(null);
     try {
       const datosRaw =
         typeof planServicio.generarListaMercado === 'function'
@@ -146,7 +145,7 @@ export function useListaMercado(idPlan) {
       });
 
       const formateador = new Intl.NumberFormat('es-CO');
-      setExito(
+      mostrarAviso(
         `Lista generada: ${formateador.format(datos.resumen.porComprar)} ítems por comprar de ${formateador.format(datos.resumen.recetas)} recetas del plan.`,
       );
     } catch (err) {
@@ -220,7 +219,6 @@ export function useListaMercado(idPlan) {
     items: resultado.lista.items,
     cargando: cargandoInicial || procesando,
     error: errorAccion || (cargandoInicial ? null : resultado.error),
-    exito,
     generar,
     recargar,
     cambiarEstadoItem,
