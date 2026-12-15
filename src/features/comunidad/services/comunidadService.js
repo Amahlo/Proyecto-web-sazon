@@ -300,13 +300,52 @@ const zonaCalificaciones = {
   },
 }
 
-let coleccionesLocales = structuredClone(COLECCIONES_COMUNIDAD)
+const CLAVE_COLECCIONES = 'sazon.comunidad.colecciones'
+
+const leerColeccionesGuardadas = () => {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE_COLECCIONES) ?? 'null')
+    if (Array.isArray(guardado?.colecciones) && Array.isArray(guardado?.sembrados)) return guardado
+  } catch {
+    return { colecciones: [], sembrados: [] }
+  }
+  return { colecciones: [], sembrados: [] }
+}
+
+const estadoInicialColecciones = leerColeccionesGuardadas()
+let coleccionesLocales = estadoInicialColecciones.colecciones
+let usuariosSembrados = estadoInicialColecciones.sembrados
+
+const guardarColecciones = () => {
+  try {
+    localStorage.setItem(
+      CLAVE_COLECCIONES,
+      JSON.stringify({ colecciones: coleccionesLocales, sembrados: usuariosSembrados }),
+    )
+  } catch {
+    return
+  }
+}
 
 export function reiniciarColeccionesLocales() {
-  coleccionesLocales = structuredClone(COLECCIONES_COMUNIDAD)
+  coleccionesLocales = []
+  usuariosSembrados = []
+  localStorage.removeItem(CLAVE_COLECCIONES)
 }
 
 const siguienteId = (lista) => lista.reduce((maximo, item) => Math.max(maximo, Number(item.id) || 0), 0) + 1
+
+const sembrarColeccionesDe = (idUsuario) => {
+  if (usuariosSembrados.includes(idUsuario)) return
+  const semilla = COLECCIONES_COMUNIDAD.map((coleccion, indice) => ({
+    ...structuredClone(coleccion),
+    id: siguienteId(coleccionesLocales) + indice,
+    idUsuario,
+  }))
+  coleccionesLocales = [...coleccionesLocales, ...semilla]
+  usuariosSembrados = [...usuariosSembrados, idUsuario]
+  guardarColecciones()
+}
 
 const conRecetaSinDuplicar = (recetas, idReceta) =>
   recetas.includes(Number(idReceta)) ? recetas : [...recetas, Number(idReceta)]
@@ -314,6 +353,7 @@ const conRecetaSinDuplicar = (recetas, idReceta) =>
 const sinReceta = (recetas, idReceta) => recetas.filter((id) => id !== Number(idReceta))
 
 const coleccionPropia = (idColeccion) => {
+  sembrarColeccionesDe(idUsuarioSesion())
   const coleccion = coleccionesLocales.find((actual) => actual.id === Number(idColeccion))
   if (!coleccion || coleccion.idUsuario !== idUsuarioSesion()) {
     throw new Error(`La colección ${idColeccion} no existe`)
@@ -325,6 +365,7 @@ const reemplazarColeccion = (actualizada) => {
   coleccionesLocales = coleccionesLocales.map((coleccion) =>
     coleccion.id === actualizada.id ? actualizada : coleccion,
   )
+  guardarColecciones()
   return structuredClone(actualizada)
 }
 
@@ -334,6 +375,7 @@ const zonaColecciones = {
 
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
+      sembrarColeccionesDe(idUsuario)
       return structuredClone(coleccionesLocales.filter((coleccion) => coleccion.idUsuario === idUsuario))
     }
 
@@ -352,8 +394,10 @@ const zonaColecciones = {
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
       verificarConexionYSesion()
+      sembrarColeccionesDe(nueva.idUsuario)
       const creada = { ...nueva, id: siguienteId(coleccionesLocales) }
       coleccionesLocales = [...coleccionesLocales, creada]
+      guardarColecciones()
       return structuredClone(creada)
     }
 
@@ -414,6 +458,7 @@ const zonaColecciones = {
       verificarConexionYSesion()
       const actual = coleccionPropia(idColeccion)
       coleccionesLocales = coleccionesLocales.filter((coleccion) => coleccion.id !== actual.id)
+      guardarColecciones()
       return actual.id
     }
 
