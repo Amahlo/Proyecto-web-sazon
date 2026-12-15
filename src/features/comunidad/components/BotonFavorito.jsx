@@ -1,7 +1,7 @@
 import { IconoCorazon } from '@/features/comunidad/components/Iconos'
 import styles from './BotonFavorito.module.css'
 
-function BotonFavorito({ esFavorito = false, onToggle, deshabilitado = false, compacto = false }) {
+function BotonFavorito({ esFavorito = false, onToggle, deshabilitado = false, compacto = false, nombre }) {
   const clases = [
     styles['comunidad-btn-favorito'],
     esFavorito && styles['comunidad-btn-favorito--activo'],
@@ -9,13 +9,15 @@ function BotonFavorito({ esFavorito = false, onToggle, deshabilitado = false, co
   ]
     .filter(Boolean)
     .join(' ')
+  const accion = esFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos'
+  const etiqueta = compacto && nombre ? `${accion}: ${nombre}` : accion
 
   return (
     <button
       type="button"
       className={clases}
       aria-pressed={esFavorito}
-      aria-label={esFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+      aria-label={etiqueta}
       onClick={onToggle}
       disabled={deshabilitado}
     >

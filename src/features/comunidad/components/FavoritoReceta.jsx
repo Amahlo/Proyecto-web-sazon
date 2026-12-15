@@ -7,7 +7,7 @@ function FavoritoReceta({ idReceta, nombre, compacto = false }) {
 
   return (
     <div className={styles.contenedor}>
-      <BotonFavorito esFavorito={esFavorito} onToggle={alternar} deshabilitado={pendiente} compacto={compacto} />
+      <BotonFavorito esFavorito={esFavorito} onToggle={alternar} deshabilitado={pendiente} compacto={compacto} nombre={nombre} />
       {error && (
         <p className={styles.error} role="alert">
           {error}
