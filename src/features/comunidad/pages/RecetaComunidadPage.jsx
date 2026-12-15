@@ -42,7 +42,7 @@ function DetalleReceta({ receta }) {
           <div className={styles.acciones}>
             <ModalColeccion idReceta={receta.id} nombreReceta={receta.nombre} />
             <ModalReporte tipo="receta" idContenido={receta.id} idReceta={receta.id} descripcion={receta.nombre} />
-            <FavoritoReceta idReceta={receta.id} />
+            <FavoritoReceta idReceta={receta.id} nombre={receta.nombre} />
           </div>
         }
         aside={

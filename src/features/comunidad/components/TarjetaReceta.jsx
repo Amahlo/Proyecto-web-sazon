@@ -19,7 +19,7 @@ function TarjetaReceta({ receta, resumen, puesto }) {
           <span className={styles.marca}>{receta.marca}</span>
         </div>
         <div className={styles.favorito}>
-          <FavoritoReceta idReceta={receta.id} compacto />
+          <FavoritoReceta idReceta={receta.id} nombre={receta.nombre} compacto />
         </div>
         <div className={styles.datos}>
           <span className={styles.dato}>
