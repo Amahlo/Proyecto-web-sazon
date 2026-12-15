@@ -17,7 +17,6 @@ function leerEstado() {
 
 export const obtenerPuntosUsuario = async () => {
   try {
-    // Simulo un pequeño delay para que la tarjeta muestre el estado de carga
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
     const puntos = PUNTOS_BASE + leerEstado().puntosGanados;
@@ -30,7 +29,7 @@ export const obtenerPuntosUsuario = async () => {
     };
   } catch (error) {
     console.error("Error al traer los puntos:", error);
-    throw new Error("No se pudieron cargar los puntos.");
+    throw new Error("No se pudieron cargar los puntos.", { cause: error });
   }
 };
 
