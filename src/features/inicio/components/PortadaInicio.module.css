@@ -1,0 +1,134 @@
+.inicio-portada {
+  --inicio-fondo-centro: #1b5a31;
+  --inicio-fondo-borde: #0a2614;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 105%, var(--inicio-fondo-centro) 0%, var(--inicio-fondo-borde) 100%);
+}
+
+.inicio-texto {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  width: min(100% - 2 * var(--space-lg), 34rem);
+  margin: 17dvh auto var(--space-xl);
+  text-align: center;
+}
+
+.inicio-texto::before {
+  content: '';
+  position: absolute;
+  inset: -20% -15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--inicio-fondo-centro) 35%, transparent);
+  opacity: 0.85;
+}
+
+.inicio-antetitulo {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-text) 88%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.inicio-titulo {
+  margin: 0;
+  color: var(--color-green-night);
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.inicio-descripcion {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.inicio-cta {
+  margin-top: var(--space-sm);
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-dark-brown);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--color-accent) 80%, black);
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.inicio-cta:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--color-accent) 85%, white);
+}
+
+.inicio-cta:focus-visible {
+  outline: 3px solid var(--color-green-night);
+  outline-offset: 3px;
+}
+
+.inicio-productos {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.inicio-pie {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.inicio-creditos {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-md);
+  z-index: 3;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+
+.inicio-creditos:hover,
+.inicio-creditos:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .inicio-texto {
+    margin-top: clamp(6rem, 22dvh, 14rem);
+  }
+
+  .inicio-descripcion {
+    font-size: var(--text-base);
+  }
+
+  .inicio-creditos {
+    top: auto;
+    bottom: var(--space-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-cta {
+    transition: none;
+  }
+}
