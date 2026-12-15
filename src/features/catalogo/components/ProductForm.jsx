@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import VentanaCatalogo from '@/features/catalogo/components/VentanaCatalogo'
 import styles from './ProductForm.module.css'
 
 const ESTADO_INICIAL = {
@@ -17,10 +18,6 @@ const normalizar = (texto = '') =>
     .toLowerCase()
     .trim()
 
-/**
-- Formulario desplegable y controlado para el alta y edición de productos Nutresa
-- con validación de tipos HTML5 e integridad referencial de llaves foráneas.
- */
 function ProductForm({
   marcas = [],
   categorias = [],
@@ -28,9 +25,8 @@ function ProductForm({
   productoAEditar = null,
   onActualizarProducto,
   onCancelarEdicion,
-  accionSecundaria = null,
+  abierto = false,
 }) {
-  const [abierto, setAbierto] = useState(false)
   const [formData, setFormData] = useState(ESTADO_INICIAL)
   const [errores, setErrores] = useState({})
   const [enviando, setEnviando] = useState(false)
@@ -71,18 +67,9 @@ function ProductForm({
     })
     setErrores({})
     setMensajeEstado(null)
-    setAbierto(true)
   }, [productoAEditar, marcas, categorias])
 
-  const handleAbrir = () => {
-    setFormData(ESTADO_INICIAL)
-    setErrores({})
-    setMensajeEstado(null)
-    setAbierto(true)
-  }
-
   const handleCerrar = () => {
-    setAbierto(false)
     setFormData(ESTADO_INICIAL)
     setErrores({})
     setMensajeEstado(null)
@@ -187,18 +174,13 @@ function ProductForm({
     }
   }
 
-  if (!abierto) {
-    return (
-      <div className={styles.toggleBar}>
-        <button type="button" className={styles.openBtn} onClick={handleAbrir}>
-          + Agregar producto nuevo
-        </button>
-        {accionSecundaria}
-      </div>
-    )
-  }
+  if (!abierto) return null
 
   return (
+    <VentanaCatalogo
+      etiqueta={esModoEdicion ? 'Editar producto' : 'Registrar nuevo producto'}
+      onCerrar={handleCerrar}
+    >
     <section className={styles.formCard} aria-labelledby="nuevo-producto-titulo">
       <header className={styles.formHeader}>
         <div>
@@ -211,15 +193,6 @@ function ProductForm({
               : 'Asocia el producto a una marca y categoría oficial del portafolio Nutresa.'}
           </p>
         </div>
-
-        <button
-          type="button"
-          className={styles.closeIconBtn}
-          onClick={handleCerrar}
-          aria-label="Cerrar formulario de producto"
-        >
-          ✕ Cerrar
-        </button>
       </header>
 
       {mensajeEstado ? (
@@ -384,6 +357,7 @@ function ProductForm({
         </div>
       </form>
     </section>
+    </VentanaCatalogo>
   )
 }
 
