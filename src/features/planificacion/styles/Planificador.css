@@ -395,6 +395,14 @@ button.planificador-item:hover:not(:disabled) { border-color: var(--color-primar
 }
 .planificador-modal__caja label { font-family: var(--font-body); margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 700; }
 .planificador-modal__caja .planificador-btn { align-self: stretch; text-align: center; }
+.planificador-modal__caja--ventana {
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
 
 .planificador-estado {
   display: flex;
