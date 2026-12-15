@@ -1,16 +1,16 @@
 
 import { useMemo, useState } from 'react'
 import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
-import { IconoCarpeta } from '@/features/comunidad/components/Iconos'
-import SeccionTitulo from '@/features/comunidad/components/SeccionTitulo'
+import { IconoCarpeta, IconoCerrar } from '@/features/comunidad/components/Iconos'
 import PresentacionesTabla from '@/features/catalogo/components/PresentacionesTabla'
 import PresentacionForm from '@/features/catalogo/components/PresentacionForm'
 import PresentacionEditarForm from '@/features/catalogo/components/PresentacionEditarForm'
 import { usePresentaciones } from '@/features/catalogo/hooks/usePresentaciones'
 import ProductCard from '@/features/catalogo/components/ProductCard'
 import ProductForm from '@/features/catalogo/components/ProductForm'
-import productFormStyles from '@/features/catalogo/components/ProductForm.module.css'
+import VentanaCatalogo from '@/features/catalogo/components/VentanaCatalogo'
 import { useCatalogo } from '@/features/catalogo/hooks/useCatalogo'
+import { productoTienePresentacion } from '@/features/catalogo/utils/coincidePresentacion'
 import CategoriaList from '@/features/catalogo/components/CategoriaList'
 import { useCategorias } from '@/features/catalogo/hooks/useCategorias'
 import MarcaFiltro from '@/features/catalogo/components/MarcaFiltro'
@@ -52,9 +52,15 @@ function CatalogoPage() {
 
   const [productoEditando, setProductoEditando] = useState(null)
 
+  const [formProductoAbierto, setFormProductoAbierto] = useState(false)
+
   const handleSeleccionarParaEditar = (producto) => {
     setProductoEditando(producto)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const cerrarFormProducto = () => {
+    setFormProductoAbierto(false)
+    setProductoEditando(null)
   }
 
   const handleEliminarProducto = async (id) => {
@@ -202,7 +208,14 @@ function CatalogoPage() {
 
         const presEnNombre = normalizarTexto(producto.nombre).includes(presNorm)
 
-        return presSimple || presEnArray || presEnNombre
+        const presEnTabla = productoTienePresentacion(
+          producto,
+          presentaciones,
+          presentacionSeleccionada,
+          obtenerTextoPresentacion,
+        )
+
+        return presSimple || presEnArray || presEnNombre || presEnTabla
       })
 
   const productosFiltrados = productosPorPresentacion.filter((producto) => {
@@ -292,15 +305,25 @@ function CatalogoPage() {
     productosFiltrados.length === 0
   const catalogoVacio = !hayFiltrosActivos && (!productos || productos.length === 0)
 
-  const botonAgregarPresentacion = (
-    <button
-      type="button"
-      onClick={() => setMostrarFormPresentacion((prev) => !prev)}
-      className={productFormStyles.openBtn}
-      aria-expanded={mostrarFormPresentacion}
-    >
-      {mostrarFormPresentacion ? '✕ Ocultar formulario' : '+ Agregar presentación'}
-    </button>
+  const accionesEncabezado = (
+    <div className={styles.accionesHero}>
+      <button
+        type="button"
+        className={styles.botonHero}
+        onClick={() => setFormProductoAbierto(true)}
+        aria-haspopup="dialog"
+      >
+        + Agregar producto
+      </button>
+      <button
+        type="button"
+        className={styles.botonHero}
+        onClick={() => setMostrarFormPresentacion(true)}
+        aria-haspopup="dialog"
+      >
+        + Agregar presentación
+      </button>
+    </div>
   )
 
   return (
@@ -317,6 +340,7 @@ function CatalogoPage() {
             detalle="del portafolio Grupo Nutresa"
           />
         }
+        accion={accionesEncabezado}
       />
 
       <ProductForm
@@ -325,50 +349,15 @@ function CatalogoPage() {
         onCrearProducto={agregarProducto}
         productoAEditar={productoEditando}
         onActualizarProducto={editarProducto}
-        onCancelarEdicion={() => setProductoEditando(null)}
-        accionSecundaria={botonAgregarPresentacion}
+        onCancelarEdicion={cerrarFormProducto}
+        abierto={formProductoAbierto || Boolean(productoEditando)}
       />
 
       {mostrarFormPresentacion ? (
-        <PresentacionForm onCrearPresentacion={registrarPresentacion} />
+        <VentanaCatalogo etiqueta="Registrar nueva presentación" onCerrar={() => setMostrarFormPresentacion(false)}>
+          <PresentacionForm onCrearPresentacion={registrarPresentacion} />
+        </VentanaCatalogo>
       ) : null}
-
-      <form
-        className={`catalogo-filtro-panel ${styles.filtroPanel}`}
-        aria-label="Filtro por presentación del catálogo"
-        onSubmit={(e) => e.preventDefault()}
-      >
-        <div className={styles.filtroControlesRow}>
-          <div className={styles.filtroCampo}>
-            <label htmlFor="filtro-presentacion-select" className={styles.filtroLabel}>
-              Filtrar por presentación
-            </label>
-            <select
-              id="filtro-presentacion-select"
-              className={styles.filtroSelect}
-              value={presentacionSeleccionada}
-              onChange={(e) => setPresentacionSeleccionada(e.target.value)}
-            >
-              <option value="">Todas las presentaciones</option>
-              {opcionesPresentaciones.map((pres) => (
-                <option key={pres} value={pres}>
-                  {pres}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {hayFiltrosActivos ? (
-            <button
-              type="button"
-              className={styles.btnLimpiarFiltros}
-              onClick={limpiarTodosLosFiltros}
-            >
-              Limpiar filtros
-            </button>
-          ) : null}
-        </div>
-      </form>
 
       {isLoading ? (
         <article className={styles.statusCard} role="status">
@@ -388,6 +377,61 @@ function CatalogoPage() {
         </article>
       ) : null}
 
+      {!isLoading && !error && !catalogoVacio ? (
+        <div className={styles.vitrinaEncabezado}>
+          <div>
+            <p className={styles.vitrinaSobretitulo}>Vitrina</p>
+            <h2 id="catalogo-vitrina-titulo" className={styles.vitrinaTitulo}>
+              Productos Nutresa
+            </h2>
+          </div>
+
+          <div className={styles.vitrinaControles}>
+            <div
+              className={`${styles.pildoraFiltro} ${presentacionSeleccionada ? styles.pildoraFiltroActiva : ''}`}
+            >
+              <label htmlFor="filtro-presentacion-select" className={styles.pildoraEtiqueta}>
+                Presentación:
+              </label>
+              <select
+                id="filtro-presentacion-select"
+                className={styles.pildoraSelect}
+                value={presentacionSeleccionada}
+                onChange={(e) => setPresentacionSeleccionada(e.target.value)}
+              >
+                <option value="">Todas</option>
+                {opcionesPresentaciones.map((pres) => (
+                  <option key={pres} value={pres}>
+                    {pres}
+                  </option>
+                ))}
+              </select>
+              {presentacionSeleccionada ? (
+                <button
+                  type="button"
+                  className={styles.pildoraQuitar}
+                  onClick={() => setPresentacionSeleccionada('')}
+                  aria-label="Quitar filtro de presentación"
+                >
+                  <IconoCerrar tamano={12} />
+                </button>
+              ) : null}
+            </div>
+
+            {hayFiltrosActivos ? (
+              <button type="button" className={styles.btnLimpiarFiltros} onClick={limpiarTodosLosFiltros}>
+                Limpiar filtros
+              </button>
+            ) : null}
+
+            <span className={styles.vitrinaConteo}>
+              {respuestaPaginada.totalElements}{' '}
+              {respuestaPaginada.totalElements === 1 ? 'producto' : 'productos'}
+            </span>
+          </div>
+        </div>
+      ) : null}
+
       {!isLoading && !error && sinResultadosPorMarca ? (
         <article className={styles.statusCard} role="alert">
           No hay productos para los filtros seleccionados.
@@ -402,12 +446,6 @@ function CatalogoPage() {
 
       {!isLoading && !error && respuestaPaginada.content.length > 0 ? (
         <>
-          <SeccionTitulo
-            id="catalogo-vitrina-titulo"
-            sobretitulo="Vitrina"
-            titulo="Productos Nutresa"
-            complemento={`${respuestaPaginada.totalElements} ${respuestaPaginada.totalElements === 1 ? 'producto' : 'productos'}`}
-          />
           <div className={styles.vitrinaGrid}>
             {respuestaPaginada.content.map((producto) => (
               <ProductCard
