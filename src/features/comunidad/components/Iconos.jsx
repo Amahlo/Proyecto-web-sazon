@@ -266,3 +266,19 @@ export function IconoChevron(props) {
     </Icono>
   )
 }
+
+export function IconoPlato(props) {
+  return (
+    <Icono {...props}>
+      <circle cx="13" cy="12" r="8" /><circle cx="13" cy="12" r="4" /><path d="M3 4v6M3 14v6M1.5 4v3.5a1.5 1.5 0 0 0 3 0V4" />
+    </Icono>
+  )
+}
+
+export function IconoTaza(props) {
+  return (
+    <Icono {...props}>
+      <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" /><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" /><path d="M8 3v3M12 3v3" />
+    </Icono>
+  )
+}

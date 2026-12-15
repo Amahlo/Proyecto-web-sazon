@@ -1,12 +1,12 @@
 .fondo {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 1100;
   display: grid;
   place-items: center;
   padding: var(--space-md);
-  background: rgb(15 23 16 / 0.55);
-  backdrop-filter: blur(3px);
+  background: rgb(15 23 16 / 0.5);
+  backdrop-filter: blur(8px);
 }
 
 .comunidad-dialogo {

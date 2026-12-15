@@ -8,6 +8,7 @@ import NuevoPlanModal from '@/features/planificacion/components/NuevoPlanModal';
 import PestanasPlanificador from '@/features/planificacion/components/PestanasPlanificador';
 import ListaMercado from '@/features/planificacion/components/ListaMercado';
 import { usePlanSemanal } from '@/features/planificacion/hooks/usePlanSemanal';
+import { mostrarAviso } from '@/features/comunidad/utils/avisos';
 import '@/features/planificacion/styles/Planificador.css';
 
 export default function PlanSemanalPage() {
@@ -41,8 +42,15 @@ export default function PlanSemanalPage() {
           onCrear={() => setModalAbierto(true)}
         />
       )}
-      {plan && vista === 'cronograma' && <CronogramaDiario dias={dias} />}
-      {vista === 'historial' && <HistorialPlanes semanaActiva={semana} onCargar={abrirSemana} />}
+      {plan && vista === 'cronograma' && (
+        <CronogramaDiario dias={dias} recetas={recetas} onAgregar={agregar} onQuitar={quitar} />
+      )}
+      {vista === 'historial' && <HistorialPlanes
+          semanaActiva={semana}
+          recetas={recetas}
+          onCargar={abrirSemana}
+          onCrear={() => setModalAbierto(true)}
+        />}
       {plan && vista === 'mercado' && <ListaMercado idPlan={plan.id} />}
 
       {modalAbierto && (
@@ -51,6 +59,7 @@ export default function PlanSemanalPage() {
           onCreado={(nuevo) => {
             setModalAbierto(false);
             abrirSemana(nuevo.semana);
+            mostrarAviso(`Plan «${nuevo.nombre}» creado para la semana ${nuevo.semana}.`);
           }}
         />
       )}

@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useTeclaEscape } from '@/features/planificacion/hooks/useTeclaEscape';
+import VentanaFormulario from '@/features/comunidad/components/VentanaFormulario';
 import { planServicio } from '@/features/planificacion/services/planServicio';
 
 export default function NuevoPlanModal({ onCerrar, onCreado }) {
   const [datos, setDatos] = useState({ nombre: '', semana: '' });
   const [error, setError] = useState(null);
   const [creando, setCreando] = useState(false);
-  useTeclaEscape(onCerrar);
 
   const cambiar = (e) => setDatos({ ...datos, [e.target.name]: e.target.value });
 
@@ -22,8 +21,8 @@ export default function NuevoPlanModal({ onCerrar, onCreado }) {
   };
 
   return (
-    <div className="planificador-modal">
-      <form className="planificador-modal__caja" role="dialog" aria-modal="true" aria-labelledby="nuevo-plan" onSubmit={enviar} noValidate>
+    <VentanaFormulario etiqueta="Nuevo plan semanal" onCerrar={onCerrar} compacta>
+      <form className="planificador-modal__caja planificador-modal__caja--ventana" onSubmit={enviar} noValidate>
         <p className="planificador-sobretitulo">Planificador</p>
         <h2 id="nuevo-plan">Nuevo plan semanal</h2>
         <label htmlFor="plan-nombre">Nombre del plan</label>
@@ -38,6 +37,6 @@ export default function NuevoPlanModal({ onCerrar, onCreado }) {
           Cancelar
         </button>
       </form>
-    </div>
+    </VentanaFormulario>
   );
 }

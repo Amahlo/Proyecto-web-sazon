@@ -6,7 +6,7 @@ import styles from './VentanaFormulario.module.css'
 const ENFOCABLES =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-function VentanaFormulario({ etiqueta, onCerrar, amplia = false, children }) {
+function VentanaFormulario({ etiqueta, onCerrar, amplia = false, compacta = false, children }) {
   const ventanaRef = useRef(null)
   const onCerrarRef = useRef(onCerrar)
 
@@ -48,7 +48,7 @@ function VentanaFormulario({ etiqueta, onCerrar, amplia = false, children }) {
     <div className={styles.fondo} onClick={onCerrar} role="presentation">
       <div
         ref={ventanaRef}
-        className={`${styles.ventana} ${amplia ? styles.amplia : ''}`}
+        className={`${styles.ventana} ${amplia ? styles.amplia : ''} ${compacta ? styles.compacta : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={etiqueta}
