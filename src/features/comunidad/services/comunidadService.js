@@ -1,5 +1,6 @@
 import axiosClient, { TOKEN_KEY, USER_KEY } from '@/core/api/axiosClient'
 import {
+  buscarReceta,
   COLECCIONES_COMUNIDAD,
   REPORTES_COMUNIDAD,
   RESENAS_COMUNIDAD,
@@ -8,14 +9,16 @@ import {
 } from '@/features/comunidad/services/comunidad'
 import { formatearResumen } from '@/features/comunidad/utils/formatearResumen'
 import { unificarVotos } from '@/features/comunidad/utils/unificarVotos'
+import {
+  CLAVE_FAVORITOS_COMUNIDAD,
+  favoritosRecetaService,
+} from '@/features/recetario/services/favoritosRecetaService'
 
 const RECURSO_FAVORITOS = '/favoritos'
 
 const ID_USUARIO_DEMO = '1'
 
 const LATENCIA_LOCAL_MS = import.meta.env.MODE === 'test' ? 0 : 350
-
-const favoritosLocales = new Map()
 
 const usaModoLocal = () => import.meta.env.VITE_COMUNIDAD_MODO !== 'api' || !import.meta.env.VITE_API_URL
 
@@ -44,10 +47,8 @@ function verificarConexionYSesion() {
   if (!localStorage.getItem(TOKEN_KEY)) throw new Error('La sesión expiró')
 }
 
-const favoritosDe = (idUsuario) => {
-  if (!favoritosLocales.has(idUsuario)) favoritosLocales.set(idUsuario, new Set())
-  return favoritosLocales.get(idUsuario)
-}
+const idsFavoritosLocales = () =>
+  favoritosRecetaService.favoritas.leerLocales().map((item) => item.recetaId)
 
 const zonaFavoritos = {
   async listarFavoritos() {
@@ -55,7 +56,7 @@ const zonaFavoritos = {
 
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
-      return [...favoritosDe(idUsuario)]
+      return idsFavoritosLocales()
     }
 
     try {
@@ -71,7 +72,7 @@ const zonaFavoritos = {
     const idUsuario = obtenerIdUsuarioActual()
 
     if (usaModoLocal()) {
-      return favoritosDe(idUsuario).has(String(idReceta))
+      return idsFavoritosLocales().includes(String(idReceta))
     }
 
     try {
@@ -92,10 +93,9 @@ const zonaFavoritos = {
     if (usaModoLocal()) {
       await esperar(LATENCIA_LOCAL_MS)
       verificarConexionYSesion()
-      const guardadas = favoritosDe(idUsuario)
-      if (guardadas.has(id)) guardadas.delete(id)
-      else guardadas.add(id)
-      return { idReceta: id, esFavorito: guardadas.has(id) }
+      const receta = buscarReceta(id) ?? { id }
+      const { activa } = await favoritosRecetaService.favoritas.alternar({ ...receta, id })
+      return { idReceta: id, esFavorito: activa }
     }
 
     try {
@@ -118,7 +118,14 @@ const zonaFavoritos = {
 }
 
 export function reiniciarFavoritosLocales() {
-  favoritosLocales.clear()
+  localStorage.removeItem(CLAVE_FAVORITOS_COMUNIDAD)
+}
+
+export function suscribirFavoritos(callback) {
+  if (!usaModoLocal()) return () => {}
+  return favoritosRecetaService.favoritas.suscribirCambios((lista) =>
+    callback(lista.map((item) => item.recetaId)),
+  )
 }
 
 export const nombreDeUsuario = (idUsuario) =>
