@@ -1,10 +1,10 @@
 import styles from './AvisosNutricionales.module.css'
 
-export default function AvisosNutricionales({ avisos = [] }) {
+export default function AvisosNutricionales({ avisos = [], tono = 'claro' }) {
   if (avisos.length === 0) return null
 
   return (
-    <div className={styles['nutricion-aviso-lista']}>
+    <div className={`${styles['nutricion-aviso-lista']} ${tono === 'oscuro' ? styles.oscuro : ''}`}>
       {avisos.map(({ clave, mensaje, sugerencia }) => (
         <article key={clave} className={styles['nutricion-aviso-card']} role="alert">
           <span className={styles['nutricion-aviso-icono']} role="img" aria-label="Advertencia">
