@@ -31,7 +31,9 @@ import {
 } from '@/features/comunidad/components/Iconos'
 import AvisoGlobal from '@/features/comunidad/components/AvisoGlobal'
 import CampanaAvisos from '@/features/notificaciones/components/CampanaAvisos'
+import AvatarChef from '@/features/profile/components/AvatarChef'
 import MenuPerfil from '@/features/profile/components/MenuPerfil'
+import { useProfile } from '@/features/profile/hooks/useProfile'
 import styles from './AuthLayout.module.css'
 
 const SIDEBAR_PIN_KEY = 'sazon.sidebar.pinned'
@@ -58,6 +60,20 @@ const navItems = [
   { label: 'Campañas y Puntos', path: '/mercadeo', private: true, Icon: IconoRegalo },
 ]
 
+const footerColumns = [
+  {
+    titulo: 'Planea y cocina',
+    rutas: ['/catalogo', '/recetario', '/despensa', '/planificacion'],
+  },
+  {
+    titulo: 'Tu cuenta',
+    rutas: ['/perfil', '/nutricion', '/comunidad', '/mercadeo'],
+  },
+].map((columna) => ({
+  ...columna,
+  enlaces: columna.rutas.map((ruta) => navItems.find((item) => item.path === ruta)),
+}))
+
 const breadcrumbMap = {
   perfil: { label: 'Mi Perfil', Icon: IconoUsuario },
   catalogo: { label: 'Catálogo Nutresa', Icon: IconoBolsa },
@@ -73,6 +89,7 @@ const breadcrumbMap = {
 function AuthLayout() {
   const { terminoBusqueda, setTerminoBusqueda } = useSearch()
   const { isAuthenticated, user, theme, toggleTheme } = useAuth()
+  const { profile } = useProfile()
   const location = useLocation()
   const navigate = useNavigate()
   const [openSidebarPath, setOpenSidebarPath] = useState(null)
@@ -261,8 +278,8 @@ function AuthLayout() {
         <div className={styles.sidebarFooter}>
           {isAuthenticated ? (
             <Link to="/perfil" className={styles.userCard} onClick={() => !isPinned && closeSidebar()}>
-              <span className={styles.userAvatar} aria-hidden>
-                <IconoUsuario tamano={18} />
+              <span className={`${styles.userAvatar} ${styles.userAvatarChef}`} aria-hidden>
+                <AvatarChef genero={profile?.genero} />
               </span>
               <span className={styles.userText}>
                 <strong>{userName || 'Mi perfil'}</strong>
@@ -318,17 +335,45 @@ function AuthLayout() {
 
       <footer className={styles.footer}>
         <div className={styles.footerContent}>
-          <div className={styles.footerText}>
-            <strong>Equipo de Desarrollo Sa·zón</strong>
-            <p>Copyright © 2026 Grupo Nutresa · Todos los derechos reservados</p>
+          <div className={styles.footerBrand}>
+            <span className={styles.footerLogo}>
+              <img src={tazaIcon} alt="" />
+              <strong>Sa·zón</strong>
+            </span>
+            <p>Recetas, despensa, planificador y comunidad para cocinar en casa con las marcas de Grupo Nutresa.</p>
           </div>
-          <div className={styles.logoRow} aria-label="Marcas Nutresa">
-            {brandLogos.map((logo) => (
-              <div key={logo.alt} className={styles.logoChip}>
-                <img src={logo.src} alt={logo.alt} />
-              </div>
-            ))}
+
+          {footerColumns.map((columna) => (
+            <nav key={columna.titulo} className={styles.footerColumn} aria-label={columna.titulo}>
+              <h2 className={styles.footerTitle}>{columna.titulo}</h2>
+              <ul>
+                {columna.enlaces.map(({ label, path, Icon }) => (
+                  <li key={path}>
+                    <Link to={path} className={styles.footerLink}>
+                      <Icon tamano={14} />
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className={styles.footerColumn}>
+            <h2 className={styles.footerTitle}>Marcas Nutresa</h2>
+            <div className={styles.logoRow} aria-label="Marcas Nutresa">
+              {brandLogos.map((logo) => (
+                <div key={logo.alt} className={styles.logoChip}>
+                  <img src={logo.src} alt={logo.alt} />
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
+
+        <div className={styles.footerBottom}>
+          <span>Equipo de Desarrollo Sa·zón</span>
+          <span>Copyright © 2026 Grupo Nutresa · Todos los derechos reservados</span>
         </div>
       </footer>
     </div>
