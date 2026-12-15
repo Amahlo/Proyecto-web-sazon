@@ -2,16 +2,20 @@ import { Link, useParams } from 'react-router-dom'
 import EncabezadoComunidad from '@/features/comunidad/components/EncabezadoComunidad'
 import EstadoVista from '@/features/comunidad/components/EstadoVista'
 import FavoritoReceta from '@/features/comunidad/components/FavoritoReceta'
+import GaleriaComunidad from '@/features/comunidad/components/GaleriaComunidad'
 import FormularioComentario from '@/features/comunidad/components/FormularioComentario'
 import ImagenReceta from '@/features/comunidad/components/ImagenReceta'
+import { IconoBolsa, IconoCanasta, IconoPersonas, IconoPlato, IconoReloj } from '@/features/comunidad/components/Iconos'
 import ListaComentarios from '@/features/comunidad/components/ListaComentarios'
 import ModalColeccion from '@/features/comunidad/components/ModalColeccion'
 import ModalReporte from '@/features/comunidad/components/ModalReporte'
+import RejillaRecetas from '@/features/comunidad/components/RejillaRecetas'
 import ResumenEstrellas from '@/features/comunidad/components/ResumenEstrellas'
 import SeccionTitulo from '@/features/comunidad/components/SeccionTitulo'
 import { SECCION_INICIAL } from '@/features/comunidad/data/seccionesComunidad'
 import { useResenasReceta } from '@/features/comunidad/hooks/useResenasReceta'
-import { buscarReceta } from '@/features/comunidad/services/comunidad'
+import { RECETAS_COMUNIDAD, buscarReceta } from '@/features/comunidad/services/comunidad'
+import { recetasParecidas } from '@/features/comunidad/utils/recetasParecidas'
 import comun from './PaginaComunidad.module.css'
 import styles from './RecetaComunidadPage.module.css'
 
@@ -31,13 +35,21 @@ function DetalleReceta({ receta }) {
     eliminarResena,
     idUsuarioActual,
   } = useResenasReceta(receta.id)
+  const parecidas = recetasParecidas(receta, RECETAS_COMUNIDAD)
+  const datos = [
+    { clave: 'tiempo', Icono: IconoReloj, texto: receta.tiempo },
+    { clave: 'porciones', Icono: IconoPersonas, texto: `${receta.porciones} porciones` },
+    { clave: 'categoria', Icono: IconoPlato, texto: receta.categoria },
+    { clave: 'marca', Icono: IconoBolsa, texto: receta.marca },
+    { clave: 'ahorro', Icono: IconoCanasta, texto: receta.ahorro ? `Ahorro ${receta.ahorro}` : '' },
+  ].filter((dato) => dato.texto)
 
   return (
     <section className={comun.pagina}>
       <EncabezadoComunidad
         etiqueta={`${receta.marca} · ${receta.categoria}`}
         titulo={receta.nombre}
-        descripcion={`${receta.descripcion} ${receta.tiempo} · ${receta.porciones} porciones.`}
+        descripcion={receta.descripcion}
         accion={
           <div className={styles.acciones}>
             <ModalColeccion idReceta={receta.id} nombreReceta={receta.nombre} />
@@ -56,9 +68,24 @@ function DetalleReceta({ receta }) {
           </figure>
         }
       />
-      <Link to={RUTA_VOLVER} className={styles.volver}>
-        ← Volver a las recetas
-      </Link>
+      <div className={styles.barraDatos}>
+        <Link to={RUTA_VOLVER} className={styles.volver}>
+          ← Volver a las recetas
+        </Link>
+        <ul className={styles.pastillas} aria-label="Datos de la receta">
+          {datos.map(({ clave, Icono, texto }) => (
+            <li key={clave} className={styles.pastilla}>
+              <Icono tamano={15} />
+              {texto}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section className={comun.seccion} aria-labelledby="galeria-titulo">
+        <SeccionTitulo id="galeria-titulo" sobretitulo="Así les quedó" titulo="Fotos de la comunidad" />
+        <GaleriaComunidad comentarios={comentarios} />
+      </section>
 
       <section className={styles.valoraciones} aria-labelledby="valoraciones-titulo">
         <div className={comun.seccion}>
@@ -92,6 +119,13 @@ function DetalleReceta({ receta }) {
           }}
         />
       </section>
+
+      {parecidas.length > 0 && (
+        <section className={comun.seccion} aria-labelledby="parecidas-titulo">
+          <SeccionTitulo id="parecidas-titulo" sobretitulo="Sigue explorando" titulo="Recetas parecidas" />
+          <RejillaRecetas recetas={parecidas} etiqueta="Recetas parecidas" />
+        </section>
+      )}
     </section>
   )
 }
