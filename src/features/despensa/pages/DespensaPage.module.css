@@ -1,6 +1,11 @@
 .module {
   display: grid;
   gap: 1.75rem;
+  width: 100%;
+  max-width: 80rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: var(--space-xl);
 }
 
 .seccion {
