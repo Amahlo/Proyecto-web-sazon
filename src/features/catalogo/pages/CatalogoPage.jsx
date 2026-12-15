@@ -1,5 +1,6 @@
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import EncabezadoComunidad, { PanelDato } from '@/features/comunidad/components/EncabezadoComunidad'
 import { IconoCarpeta, IconoCerrar } from '@/features/comunidad/components/Iconos'
 import PresentacionesTabla from '@/features/catalogo/components/PresentacionesTabla'
@@ -13,6 +14,7 @@ import { mostrarAviso } from '@/features/comunidad/utils/avisos'
 import { useCatalogo } from '@/features/catalogo/hooks/useCatalogo'
 import { productoTienePresentacion } from '@/features/catalogo/utils/coincidePresentacion'
 import CategoriaList from '@/features/catalogo/components/CategoriaList'
+import { categoriaDelMaestro } from '@/features/catalogo/utils/categoriasCatalogo'
 import { useCategorias } from '@/features/catalogo/hooks/useCategorias'
 import MarcaFiltro from '@/features/catalogo/components/MarcaFiltro'
 import { useMarcas } from '@/features/catalogo/hooks/useMarcas'
@@ -96,6 +98,20 @@ function CatalogoPage() {
     consultarCategoriaPorId,
     limpiarDetalle: limpiarDetalleCategoria,
   } = useCategorias()
+
+  const [parametros] = useSearchParams()
+  const slugCategoria = parametros.get('categoria')
+  const slugAplicado = useRef(null)
+
+  useEffect(() => {
+    if (!slugCategoria || slugAplicado.current === slugCategoria) return
+    const categoria = categoriaDelMaestro(slugCategoria, categorias)
+    if (!categoria) return
+    slugAplicado.current = slugCategoria
+    if (Number(categoriaSeleccionadaId) !== Number(categoria.idCategoria)) {
+      consultarCategoriaPorId(categoria.idCategoria)
+    }
+  }, [slugCategoria, categorias, categoriaSeleccionadaId, consultarCategoriaPorId])
 
   const siguienteIdCategoria =
     (categorias || []).reduce((max, c) => Math.max(max, Number(c.idCategoria) || 0), 0) + 1
