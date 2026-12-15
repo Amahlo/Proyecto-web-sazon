@@ -9,7 +9,7 @@ import { TOKEN_KEY, USER_KEY } from '@/core/api/axiosClient'
 
 const THEME_KEY = 'sazon.theme'
 
-const getInitialTheme = () => localStorage.getItem(THEME_KEY) || 'light'
+const getInitialTheme = () => localStorage.getItem(THEME_KEY) || 'dark'
 
 const getInitialUser = () => {
   const raw = localStorage.getItem(USER_KEY)
